@@ -8169,6 +8169,7 @@ func _combat_build_enemy(monster_id: String) -> Dictionary:
 		"armor": int(m.get("armor", 0)),
 		"attacks": m.get("attacks", []),
 		"san_loss": str(m.get("san_loss", "0/1")),
+		"dist": 2,
 		"enemy_stunned": 0,
 		"enemy_revealed": false
 	}
@@ -8194,6 +8195,7 @@ func _combat_sync_enemy_to_top_level() -> void:
 	combat_state["armor"] = int(e.get("armor", 0))
 	combat_state["attacks"] = e.get("attacks", [])
 	combat_state["san_loss"] = str(e.get("san_loss", "0/1"))
+	combat_state["enemy_dist"] = int(e.get("dist", 2))
 	combat_state["enemy_stunned"] = int(e.get("enemy_stunned", 0))
 	combat_state["enemy_revealed"] = bool(e.get("enemy_revealed", false))
 
@@ -8207,10 +8209,81 @@ func _combat_sync_top_level_to_enemy() -> void:
 	var e: Dictionary = enemies[idx]
 	e["hp"] = int(combat_state.get("hp", e.get("hp", 0)))
 	e["max_hp"] = int(combat_state.get("max_hp", e.get("max_hp", 1)))
+	e["dist"] = int(combat_state.get("enemy_dist", e.get("dist", 2)))
 	e["enemy_stunned"] = int(combat_state.get("enemy_stunned", e.get("enemy_stunned", 0)))
 	e["enemy_revealed"] = bool(combat_state.get("enemy_revealed", e.get("enemy_revealed", false)))
 	enemies[idx] = e
 	combat_state["enemies"] = enemies
+
+func _combat_party_for_distance() -> Array:
+	var out: Array = []
+	if not companions.is_empty():
+		out = companions
+	elif not companion.is_empty():
+		out = [companion]
+	return out
+
+func _combat_ally_key(c: Dictionary) -> String:
+	var cid := str(c.get("id", "")).strip_edges()
+	if cid != "":
+		return cid
+	return "name:" + str(c.get("name", "同伴"))
+
+func _combat_ally_distance(c: Dictionary) -> int:
+	var dists: Dictionary = combat_state.get("ally_distances", {})
+	return clampi(int(dists.get(_combat_ally_key(c), 2)), 0, 30)
+
+func _combat_set_ally_distance(c: Dictionary, d: int) -> void:
+	var dists: Dictionary = combat_state.get("ally_distances", {})
+	dists[_combat_ally_key(c)] = clampi(d, 0, 30)
+	combat_state["ally_distances"] = dists
+
+func _combat_player_distance() -> int:
+	return clampi(int(combat_state.get("player_dist", 2)), 0, 30)
+
+func _combat_enemy_distance() -> int:
+	return clampi(int(combat_state.get("enemy_dist", 2)), 0, 30)
+
+func _combat_enemy_distance_at(idx: int) -> int:
+	var enemies: Array = combat_state.get("enemies", [])
+	if idx < 0 or idx >= enemies.size():
+		return 2
+	return clampi(int((enemies[idx] as Dictionary).get("dist", 2)), 0, 30)
+
+func _combat_gap(a: int, b: int) -> int:
+	return maxi(0, a + b)
+
+func _combat_weapon_reach(weapon: Dictionary, actor: Dictionary = {}) -> int:
+	# 近身武器（接觸）以雙方距離 2 內視為可交手，其餘依基本射程
+	var wr := _weapon_range_yards(weapon, actor)
+	var r := str(weapon.get("base_range", "接觸")).strip_edges()
+	if r == "接觸" or r == "":
+		return maxi(2, wr)
+	return wr
+
+func _combat_distance_text(actor_dist: int, enemy_dist: int, reach: int) -> String:
+	var gap := _combat_gap(actor_dist, enemy_dist)
+	if gap <= reach:
+		return "距離 %d（%d＋%d）／射程 %d，可攻擊" % [gap, actor_dist, enemy_dist, reach]
+	return "距離 %d（%d＋%d）／射程 %d，超出射程" % [gap, actor_dist, enemy_dist, reach]
+
+func _combat_distance_line() -> String:
+	var mine: Array[String] = []
+	mine.append("你 %d" % _combat_player_distance())
+	for c0 in _combat_party_for_distance():
+		if not (c0 is Dictionary):
+			continue
+		var c: Dictionary = c0
+		if int(c.get("hp", 0)) <= 0:
+			continue
+		mine.append("%s %d" % [str(c.get("name", "同伴")), _combat_ally_distance(c)])
+	var foes: Array[String] = []
+	var enemies: Array = combat_state.get("enemies", [])
+	for i in range(enemies.size()):
+		var e: Dictionary = enemies[i]
+		var dead := int(e.get("hp", 0)) <= 0
+		foes.append("%s %d%s" % [str(e.get("name", "敵人")), _combat_enemy_distance_at(i), "（倒下）" if dead else ""])
+	return "距離位置　我方：%s　敵方：%s" % ["｜".join(mine), "、".join(foes)]
 
 func _combat_living_enemies() -> Array:
 	var out: Array = []
@@ -8362,12 +8435,17 @@ func _start_combat(monster_id, intro_text: String, can_flee: bool = true, next_e
 		"next_event_on_win": next_event_on_win,
 		"round": 1,
 		"player_dodging": false,
-		"distance": 4,
+		"player_dist": 2,
+		"enemy_dist": 2,
+		"ally_distances": {},
 		"enemies": enemies,
 		"enemy_index": 0,
 		"turn_pos": -1,
 		"reactions_used_this_round": 0
 	}
+	for c0 in _combat_party_for_distance():
+		if c0 is Dictionary:
+			_combat_set_ally_distance(c0, 2)
 	_combat_sync_enemy_to_top_level()
 	_log(intro_text)
 	_combat_show_enemy_portraits()
@@ -8376,6 +8454,8 @@ func _start_combat(monster_id, intro_text: String, can_flee: bool = true, next_e
 		var e: Dictionary = e0
 		names.append("%s(HP %d/%d)" % [str(e.get("name","敵人")), int(e.get("hp",0)), int(e.get("max_hp",0))])
 	_log("[b]戰鬥開始！[/b] 敵人：%s" % "、".join(names))
+	_log("[color=#8ecae6]%s[/color]" % _combat_distance_line())
+	_log("[color=#adb5bd]每人初始距離 2：靠近 -2、後退 +2（最小 0）。攻擊時「我方距離＋敵方距離」為雙方實際距離，超過武器射程就打不到。[/color]")
 	_combat_refresh_turn_order()
 	_combat_log_turn_order()
 	if auto_round:
@@ -8398,8 +8478,7 @@ func _combat_round() -> void:
 	_clear_choices()
 	var cname := str(combat_state.get("name", "敵人"))
 	var w := _equipped_weapon()
-	var wr := _weapon_range_yards(w)
-	var dist := int(combat_state.get("distance", 1))
+	var wr := _combat_weapon_reach(w)
 	var p_hp := int(investigator.get("hp", 0))
 	var p_max := int(investigator.get("max_hp", 0))
 	var p_san := int(investigator.get("san", 0))
@@ -8408,13 +8487,15 @@ func _combat_round() -> void:
 	var living_txt := ""
 	if int((combat_state.get("enemies", []) as Array).size()) > 1:
 		living_txt = "（剩餘敵人 %d）" % living.size()
-	_log("[b]第 %d 回合[/b] - %s HP %d/%d%s　距離 %d 呎　你 HP %d/%d SAN %d/%d　武器：%s（射程 %d）" % [
+	_log("[b]第 %d 回合[/b] - %s HP %d/%d%s　你 HP %d/%d SAN %d/%d　武器：%s（射程 %d）" % [
 		int(combat_state.get("round", 1)),
 		cname, int(combat_state.get("hp",0)), int(combat_state.get("max_hp",0)),
 		living_txt,
-		dist, p_hp, p_max, p_san, p_smax,
+		p_hp, p_max, p_san, p_smax,
 		str(w.get("name","徒手")), wr
 	])
+	_log("[color=#8ecae6]%s[/color]" % _combat_distance_line())
+	_log("[color=#adb5bd]目前目標：%s　%s[/color]" % [cname, _combat_distance_text(_combat_player_distance(), _combat_enemy_distance(), wr)])
 
 	if bool(investigator.get("unconscious", false)) or p_hp <= 0:
 		if bool(investigator.get("dying", false)):
@@ -8427,12 +8508,18 @@ func _combat_round() -> void:
 		_add_choice("昏迷中，跳過回合（由同伴行動）", _after_player_combat_action)
 		return
 
-	_add_choice("攻擊（%s）" % str(w.get("skill","格鬥(鬥毆)")), func(): _combat_player_attack(false))
-	_add_choice("瞄準要害攻擊（%s，-20）" % str(w.get("skill","格鬥(鬥毆)")), func(): _combat_player_attack(true))
+	if living.size() > 1:
+		_add_choice("【距離】" + _combat_distance_line(), func(): pass, true, 0, "", [], Color("#3f5a6b"))
+		_add_choice("攻擊（%s）→ 選擇目標" % str(w.get("skill","格鬥(鬥毆)")), func(): _combat_player_choose_attack_target(false))
+		_add_choice("瞄準要害攻擊（%s，-20）→ 選擇目標" % str(w.get("skill","格鬥(鬥毆)")), func(): _combat_player_choose_attack_target(true))
+	else:
+		_add_choice("【距離】" + _combat_distance_line(), func(): pass, true, 0, "", [], Color("#3f5a6b"))
+		_add_choice("攻擊（%s）" % str(w.get("skill","格鬥(鬥毆)")), func(): _combat_player_attack(false))
+		_add_choice("瞄準要害攻擊（%s，-20）" % str(w.get("skill","格鬥(鬥毆)")), func(): _combat_player_attack(true))
 	if not _known_spells().is_empty():
 		_add_choice("施放法術", func(): _show_spell_cast_menu(true))
-	_add_choice("移動拉近（-2 呎）", _combat_player_move_closer, false, -1, "", [], Color("#5f8f5b"))
-	_add_choice("移動拉開（+2 呎）", _combat_player_move_away, false, -1, "", [], Color("#5f8f5b"))
+	_add_choice("靠近（距離 -2：你 %d → %d）" % [_combat_player_distance(), maxi(0, _combat_player_distance() - 2)], _combat_player_move_closer, false, -1, "", [], Color("#5f8f5b"))
+	_add_choice("後退（距離 +2：你 %d → %d）" % [_combat_player_distance(), mini(30, _combat_player_distance() + 2)], _combat_player_move_away, false, -1, "", [], Color("#5f8f5b"))
 	_add_choice("閃避（本回合優先嘗試閃避敵人攻擊）", _combat_player_dodge)
 	if _skill_value("急救") >= 30 and int(investigator.get("hp",0)) < int(investigator.get("max_hp",0)):
 		_add_choice("急救（檢定回復少量HP）", _combat_player_first_aid, false, -1, "急救")
@@ -8464,30 +8551,63 @@ func _combat_roll_damage(dmg: String) -> int:
 
 func _combat_player_move_closer() -> void:
 	if not bool(combat_state.get("active", false)): return
-	var dist := int(combat_state.get("distance", 1))
-	dist = maxi(1, dist - 2)
-	combat_state["distance"] = dist
-	_log("你向%s接近，距離變為 %d 碼。" % [str(combat_state.get("name","敵人")), dist])
+	var before := _combat_player_distance()
+	var dist := maxi(0, before - 2)
+	combat_state["player_dist"] = dist
+	var cname := str(combat_state.get("name","敵人"))
+	_log("你向%s靠近：你的距離 %d → %d，與%s的實際距離 %d。" % [cname, before, dist, cname, _combat_gap(dist, _combat_enemy_distance())])
 	_after_player_combat_action()
 
 func _combat_player_move_away() -> void:
 	if not bool(combat_state.get("active", false)): return
-	var dist := int(combat_state.get("distance", 1))
-	dist = mini(30, dist + 2)
-	combat_state["distance"] = dist
-	_log("你拉開與%s的距離，距離變為 %d 碼。" % [str(combat_state.get("name","敵人")), dist])
+	var before := _combat_player_distance()
+	var dist := mini(30, before + 2)
+	combat_state["player_dist"] = dist
+	var cname := str(combat_state.get("name","敵人"))
+	_log("你拉開與%s的距離：你的距離 %d → %d，雙方實際距離 %d。" % [cname, before, dist, _combat_gap(dist, _combat_enemy_distance())])
 	_after_player_combat_action()
 
-func _combat_player_attack(aim_head: bool = false) -> void:
+func _combat_player_choose_attack_target(aim_head: bool) -> void:
 	if not bool(combat_state.get("active", false)): return
+	_ensure_weapon_state()
+	var w := _equipped_weapon()
+	var reach := _combat_weapon_reach(w)
+	var adist := _combat_player_distance()
+	_clear_choices()
+	_log("[b]選擇攻擊目標[/b]（你目前距離 %d，武器：%s，射程 %d）" % [adist, str(w.get("name","徒手")), reach])
+	var enemies: Array = combat_state.get("enemies", [])
+	var any := false
+	for i in range(enemies.size()):
+		var e: Dictionary = enemies[i]
+		if int(e.get("hp", 0)) <= 0:
+			continue
+		any = true
+		var idx := i
+		var gap := _combat_gap(adist, _combat_enemy_distance_at(idx))
+		var reach_txt := "可攻擊" if gap <= reach else "超出射程"
+		_add_choice("%s（距離 %d／射程 %d，%s）" % [str(e.get("name","敵人")), gap, reach, reach_txt], func(): _combat_player_attack(aim_head, idx), false, -1, "", [], Color("#c77d3b") if gap <= reach else Color("#777777"))
+	if not any:
+		_log("沒有可攻擊的目標。")
+		_combat_round()
+		return
+	_add_choice("取消，回到戰鬥指令", _combat_round, false, -1, "", [], Color("#adb5bd"))
+
+func _combat_player_attack(aim_head: bool = false, target_index: int = -1) -> void:
+	if not bool(combat_state.get("active", false)): return
+	if target_index >= 0:
+		var enemies_check: Array = combat_state.get("enemies", [])
+		if target_index < enemies_check.size() and int((enemies_check[target_index] as Dictionary).get("hp", 0)) > 0:
+			_combat_sync_top_level_to_enemy()
+			combat_state["enemy_index"] = target_index
+			_combat_sync_enemy_to_top_level()
 	_ensure_weapon_state()
 	var w := _equipped_weapon()
 	var wname := str(w.get("name", "徒手"))
 	var wsk := str(w.get("skill", "格鬥(鬥毆)"))
-	var wr := _weapon_range_yards(w)
-	var dist := int(combat_state.get("distance", 1))
-	if dist > wr:
-		_log("距離 %d 碼超出%s的射程（%d），攻擊無法命中。你需要先接近。" % [dist, wname, wr])
+	var reach := _combat_weapon_reach(w)
+	var gap := _combat_gap(_combat_player_distance(), _combat_enemy_distance())
+	if gap > reach:
+		_log("雙方距離 %d（你 %d ＋ %s %d）超出%s的射程（%d），攻擊無法命中。你需要先接近。" % [gap, _combat_player_distance(), str(combat_state.get("name","敵人")), _combat_enemy_distance(), wname, reach])
 		_after_player_combat_action()
 		return
 	var aim_penalty := -20 if aim_head else 0
@@ -8755,7 +8875,7 @@ func _companion_try_rescue_protagonist() -> bool:
 		return true
 	return false
 
-func _companion_combat_attack(aim_head: bool = false) -> void:
+func _companion_combat_attack(aim_head: bool = false, target_index: int = -1) -> void:
 	if not bool(combat_state.get("active", false)): return
 	if not _companion_can_act(): return
 	if int(combat_state.get("hp", 0)) <= 0 and not bool(investigator.get("unconscious", false)):
@@ -8765,25 +8885,28 @@ func _companion_combat_attack(aim_head: bool = false) -> void:
 		if _companion_try_rescue_protagonist():
 			return
 	if int(combat_state.get("hp", 0)) <= 0: return
+	if target_index >= 0:
+		var enemies_check: Array = combat_state.get("enemies", [])
+		if target_index < enemies_check.size() and int((enemies_check[target_index] as Dictionary).get("hp", 0)) > 0:
+			_combat_sync_top_level_to_enemy()
+			combat_state["enemy_index"] = target_index
+			_combat_sync_enemy_to_top_level()
 	_ensure_companion_inventory_state()
 	var cname := str(companion.get("name", "同行者"))
-	var dist := int(combat_state.get("distance", 1))
 	var ceq: Dictionary = companion.get("equipment", {})
 	var cw_id := str(ceq.get("weapon", companion.get("equipped_weapon", "unarmed")))
 	var w := _get_weapon(cw_id)
 	if w.is_empty():
 		w = _get_weapon("unarmed")
 		cw_id = "unarmed"
-	var wr := _weapon_range_yards(w, companion)
+	var reach := _combat_weapon_reach(w, companion)
+	var adist := _combat_ally_distance(companion)
+	var gap := _combat_gap(adist, _combat_enemy_distance())
 	var skill_name := str(w.get("skill", "格鬥(鬥毆)"))
 	var skill_val := _companion_skill_value(skill_name)
 	# if companion has better combat skill matching weapon type, allow fallback? keep simple: use weapon skill
-	var is_ranged := skill_name.begins_with("射擊")
-	if not is_ranged and dist > 1:
-		_log("[color=#90be6d]%s 執行攻擊指令：目標超出近戰距離，無法出手（請先拉近距離）。[/color]" % cname)
-		return
-	if is_ranged and dist > wr:
-		_log("[color=#90be6d]%s 執行攻擊指令：距離過遠（%d碼，武器射程 %d），無法射擊（請先拉近距離）。[/color]" % [cname, dist, wr])
+	if gap > reach:
+		_log("[color=#90be6d]%s 執行攻擊指令：雙方距離 %d（%s %d ＋ %s %d）超出%s射程（%d），無法出手（請先靠近）。[/color]" % [cname, gap, cname, adist, str(combat_state.get("name","敵人")), _combat_enemy_distance(), str(w.get("name","徒手")), reach])
 		return
 	var aim_penalty := -20 if aim_head else 0
 	var roll := _roll_d100()
@@ -8848,6 +8971,36 @@ func _after_player_combat_action() -> void:
 	# 行動結束，交給先攻排程推進到下一位
 	_combat_advance_turn()
 
+func _combat_companion_choose_attack_target(aim_head: bool) -> void:
+	if not bool(combat_state.get("active", false)): return
+	var cname := str(companion.get("name", "同伴"))
+	var w := _get_weapon(str(companion.get("equipped_weapon", companion.get("equipment", {}).get("weapon", "unarmed"))))
+	if w.is_empty():
+		w = _get_weapon("unarmed")
+	var reach := _combat_weapon_reach(w, companion)
+	var adist := _combat_ally_distance(companion)
+	_clear_choices()
+	_log("[b]%s 選擇攻擊目標[/b]（%s 目前距離 %d，武器：%s，射程 %d）" % [cname, cname, adist, str(w.get("name","徒手")), reach])
+	var enemies: Array = combat_state.get("enemies", [])
+	var any := false
+	for i in range(enemies.size()):
+		var e: Dictionary = enemies[i]
+		if int(e.get("hp", 0)) <= 0:
+			continue
+		any = true
+		var idx := i
+		var gap := _combat_gap(adist, _combat_enemy_distance_at(idx))
+		var reach_txt := "可攻擊" if gap <= reach else "超出射程"
+		_add_choice("%s（距離 %d／射程 %d，%s）" % [str(e.get("name","敵人")), gap, reach, reach_txt], func():
+			_companion_combat_attack(aim_head, idx)
+			_after_player_combat_action()
+		, false, -1, "", [], Color("#c77d3b") if gap <= reach else Color("#777777"))
+	if not any:
+		_log("沒有可攻擊的目標。")
+		_after_player_combat_action()
+		return
+	_add_choice("取消，回到戰鬥指令", _combat_companion_round, false, -1, "", [], Color("#adb5bd"))
+
 func _combat_companion_round() -> void:
 	if not bool(combat_state.get("active", false)):
 		return
@@ -8867,8 +9020,8 @@ func _combat_companion_round() -> void:
 	var w := _get_weapon(str(companion.get("equipped_weapon", companion.get("equipment", {}).get("weapon", "unarmed"))))
 	if w.is_empty():
 		w = _get_weapon("unarmed")
-	var wr := _weapon_range_yards(w, companion)
-	var dist := int(combat_state.get("distance", 1))
+	var wr := _combat_weapon_reach(w, companion)
+	var adist := _combat_ally_distance(companion)
 	var p_hp := int(investigator.get("hp", 0))
 	var c_hp := int(companion.get("hp", 0))
 	var c_max := int(companion.get("max_hp", 0))
@@ -8876,14 +9029,16 @@ func _combat_companion_round() -> void:
 	var living_txt := ""
 	if int((combat_state.get("enemies", []) as Array).size()) > 1:
 		living_txt = "（剩餘敵人 %d）" % living.size()
-	_log("[b]第 %d 回合（%s 行動）[/b] - %s HP %d/%d%s　距離 %d 碼　%s HP %d/%d　武器：%s（射程 %d）" % [
+	_log("[b]第 %d 回合（%s 行動）[/b] - %s HP %d/%d%s　%s HP %d/%d　武器：%s（射程 %d）" % [
 		int(combat_state.get("round", 1)),
 		cname,
 		str(combat_state.get("name","敵人")), int(combat_state.get("hp",0)), int(combat_state.get("max_hp",0)),
 		living_txt,
-		dist, cname, c_hp, c_max,
+		cname, c_hp, c_max,
 		str(w.get("name","徒手")), wr
 	])
+	_log("[color=#8ecae6]%s[/color]" % _combat_distance_line())
+	_log("[color=#adb5bd]目前目標：%s　%s[/color]" % [str(combat_state.get("name","敵人")), _combat_distance_text(adist, _combat_enemy_distance(), wr)])
 
 	if not _companion_can_act():
 		_add_choice("%s 無法行動，跳過" % cname, _after_player_combat_action)
@@ -8899,24 +9054,36 @@ func _combat_companion_round() -> void:
 			_after_player_combat_action()
 		, false, -1, "", [], Color("#90be6d"))
 
-	_add_choice("攻擊（%s）" % str(w.get("skill","格鬥(鬥毆)")), func():
-		_companion_combat_attack()
-		_after_player_combat_action()
-	)
-	_add_choice("瞄準要害攻擊（%s，-20）" % str(w.get("skill","格鬥(鬥毆)")), func():
-		_companion_combat_attack(true)
-		_after_player_combat_action()
-	)
-	_add_choice("拉近距離（-2 碼）", func():
-		var d := maxi(1, int(combat_state.get("distance", 1)) - 2)
-		combat_state["distance"] = d
-		_log("%s 向%s靠近，距離變為 %d 碼。" % [cname, str(combat_state.get("name","敵人")), d])
+	if living.size() > 1:
+		_add_choice("【距離】" + _combat_distance_line(), func(): pass, true, 0, "", [], Color("#3f5a6b"))
+		_add_choice("攻擊（%s）→ 選擇目標" % str(w.get("skill","格鬥(鬥毆)")), func():
+			_combat_companion_choose_attack_target(false)
+		)
+		_add_choice("瞄準要害攻擊（%s，-20）→ 選擇目標" % str(w.get("skill","格鬥(鬥毆)")), func():
+			_combat_companion_choose_attack_target(true)
+		)
+	else:
+		_add_choice("【距離】" + _combat_distance_line(), func(): pass, true, 0, "", [], Color("#3f5a6b"))
+		_add_choice("攻擊（%s）" % str(w.get("skill","格鬥(鬥毆)")), func():
+			_companion_combat_attack()
+			_after_player_combat_action()
+		)
+		_add_choice("瞄準要害攻擊（%s，-20）" % str(w.get("skill","格鬥(鬥毆)")), func():
+			_companion_combat_attack(true)
+			_after_player_combat_action()
+		)
+	_add_choice("靠近（距離 -2：%s %d → %d）" % [cname, adist, maxi(0, adist - 2)], func():
+		var before := _combat_ally_distance(companion)
+		var d := maxi(0, before - 2)
+		_combat_set_ally_distance(companion, d)
+		_log("%s 向%s靠近：%s 的距離 %d → %d，雙方實際距離 %d。" % [cname, str(combat_state.get("name","敵人")), cname, before, d, _combat_gap(d, _combat_enemy_distance())])
 		_after_player_combat_action()
 	, false, -1, "", [], Color("#5f8f5b"))
-	_add_choice("拉開距離（+2 碼）", func():
-		var d := mini(30, int(combat_state.get("distance", 1)) + 2)
-		combat_state["distance"] = d
-		_log("%s 拉開與%s的距離，距離變為 %d 碼。" % [cname, str(combat_state.get("name","敵人")), d])
+	_add_choice("後退（距離 +2：%s %d → %d）" % [cname, adist, mini(30, adist + 2)], func():
+		var before := _combat_ally_distance(companion)
+		var d := mini(30, before + 2)
+		_combat_set_ally_distance(companion, d)
+		_log("%s 拉開與%s的距離：%s 的距離 %d → %d，雙方實際距離 %d。" % [cname, str(combat_state.get("name","敵人")), cname, before, d, _combat_gap(d, _combat_enemy_distance())])
 		_after_player_combat_action()
 	, false, -1, "", [], Color("#5f8f5b"))
 	_add_choice("閃避（預備）", func():
@@ -9039,7 +9206,6 @@ func _combat_enemy_turn() -> void:
 		_combat_sync_top_level_to_enemy()
 		_log("[color=#90be6d]%s 仍處於震懾/束縛，本回合無法有效行動。[/color]" % cname)
 		return
-	var dist := int(combat_state.get("distance", 1))
 	var attacks: Array = combat_state.get("attacks", [])
 	if attacks.is_empty():
 		attacks = [{"name":"攻擊","skill":40,"damage":"1d4","desc":"攻擊"}]
@@ -9054,11 +9220,27 @@ func _combat_enemy_turn() -> void:
 		var rr := str(atk.get("base_range", atk.get("range", "10 碼"))).strip_edges()
 		atk_range = _weapon_range_yards({"base_range": rr, "category":"firearm", "name": atk_name})
 	else:
-		atk_range = 1
-	if dist > atk_range:
-		dist = maxi(1, dist - 2)
-		combat_state["distance"] = dist
-		_log("[color=#f4a261]%s 向你逼近[/color]（準備%s，射程 %d 碼），距離變為 %d 碼。" % [cname, atk_name, atk_range, dist])
+		var rr2 := str(atk.get("base_range", atk.get("range", "接觸"))).strip_edges()
+		atk_range = _combat_weapon_reach({"base_range": rr2, "category":"melee", "name": atk_name})
+	var enemy_dist := _combat_enemy_distance()
+	var player_dist := _combat_player_distance()
+	var gap := _combat_gap(enemy_dist, player_dist)
+	if gap > atk_range:
+		var moved_text := ""
+		var old_ed := enemy_dist
+		var old_pd := player_dist
+		if enemy_dist > 0:
+			enemy_dist = maxi(0, enemy_dist - 2)
+			combat_state["enemy_dist"] = enemy_dist
+			_combat_sync_top_level_to_enemy()
+			moved_text = "%s 的距離 %d → %d" % [cname, old_ed, enemy_dist]
+		elif player_dist > 0:
+			player_dist = maxi(0, player_dist - 2)
+			combat_state["player_dist"] = player_dist
+			moved_text = "你的距離 %d → %d（被逼退）" % [old_pd, player_dist]
+		else:
+			moved_text = "雙方已貼身"
+		_log("[color=#f4a261]%s 向你逼近[/color]（準備%s，射程 %d）：%s，雙方實際距離 %d。" % [cname, atk_name, atk_range, moved_text, _combat_gap(enemy_dist, player_dist)])
 		return
 	var atk_skill := int(atk.get("skill", 40))
 	var roll := _roll_d100()

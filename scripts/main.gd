@@ -813,6 +813,305 @@ const WEAPON_DATABASE := [
 		"malfunction": "98",
 		"notes": "屬於重武器技能，爆炸範圍內傷害隨距離遞減"
 	}
+,
+	# --- 補齊武器（由武器資料.txt 匯入） ---
+	{
+		"id": "brass_knuckles",
+		"name": "黃銅指虎（Brass Knuckles）",
+		"category": "melee",
+		"skill": "格鬥(鬥毆)",
+		"damage": "1D3+1+DB",
+		"base_range": "接觸",
+		"attacks_per_round": "1",
+		"penetration": false,
+		"ammo": "",
+		"malfunction": "",
+		"price": "$1",
+		"notes": "CoC 7e 核心武器：鈍器，不貫穿。"
+	},
+	{
+		"id": "bullwhip",
+		"name": "長鞭（Bullwhip）",
+		"category": "melee",
+		"skill": "格鬥(鞭子)",
+		"damage": "1D3+半DB",
+		"base_range": "3 碼（10 英尺）",
+		"attacks_per_round": "1",
+		"penetration": false,
+		"ammo": "",
+		"malfunction": "",
+		"price": "$5",
+		"notes": "CoC 7e 核心武器：可及 10 英尺（約 3 碼／2 格），傷害加一半DB；可用於纏繞或繳械（KP 裁定）。"
+	},
+	{
+		"id": "burning_torch",
+		"name": "燃燒火把（Burning Torch）",
+		"category": "melee",
+		"skill": "格鬥(鬥毆)",
+		"damage": "1D6+燃燒",
+		"base_range": "接觸",
+		"attacks_per_round": "1",
+		"penetration": false,
+		"ammo": "",
+		"malfunction": "",
+		"burn": true,
+		"price": "$0.05",
+		"notes": "CoC 7e 核心武器：命中後目標需過 LUCK 檢定避免著火，後續每回合受燃燒傷害並倍增直到熄滅。"
+	},
+	{
+		"id": "blackjack",
+		"name": "短棍／皮棍（Blackjack / Cosh）",
+		"category": "melee",
+		"skill": "格鬥(鬥毆)",
+		"damage": "1D8+DB",
+		"base_range": "接觸",
+		"attacks_per_round": "1",
+		"penetration": false,
+		"ammo": "",
+		"malfunction": "",
+		"price": "$2",
+		"notes": "CoC 7e 核心武器：鈍器，不貫穿；常見於偷襲或制伏。"
+	},
+	{
+		"id": "hatchet_sickle",
+		"name": "手斧／鐮刀（Hatchet / Sickle）",
+		"category": "melee",
+		"skill": "格鬥(斧頭)",
+		"damage": "1D6+1+DB",
+		"base_range": "接觸",
+		"attacks_per_round": "1",
+		"penetration": true,
+		"impaling": true,
+		"ammo": "",
+		"malfunction": "",
+		"price": "$3",
+		"notes": "CoC 7e 核心武器：可貫穿，極限成功追加一組傷害骰。"
+	},
+	{
+		"id": "knife_medium",
+		"name": "中型刀械（雕刻刀等）",
+		"category": "melee",
+		"skill": "格鬥(鬥毆)",
+		"damage": "1D4+2+DB",
+		"base_range": "接觸",
+		"attacks_per_round": "1",
+		"penetration": true,
+		"impaling": true,
+		"ammo": "",
+		"malfunction": "",
+		"price": "$2",
+		"notes": "CoC 7e 核心武器：可貫穿；介於小型刀與大型刀之間。"
+	},
+	{
+		"id": "garrote",
+		"name": "絞索（Garrote）",
+		"category": "melee",
+		"skill": "格鬥(絞索)",
+		"damage": "1D6+DB",
+		"base_range": "接觸",
+		"attacks_per_round": "1",
+		"penetration": false,
+		"ammo": "",
+		"malfunction": "",
+		"price": "$0.50",
+		"notes": "CoC 7e 核心武器：命中後目標須以格鬥戰技檢定掙脫，否則每回合持續受 1D6 傷害；僅對人類或類似生物有效。"
+	},
+	{
+		"id": "nunchaku",
+		"name": "雙節棍（Nunchaku）",
+		"category": "melee",
+		"skill": "格鬥(連枷)",
+		"damage": "1D8+DB",
+		"base_range": "接觸",
+		"attacks_per_round": "1",
+		"penetration": false,
+		"ammo": "",
+		"malfunction": "",
+		"price": "$1",
+		"notes": "CoC 7e 核心武器：鈍器，不貫穿。"
+	},
+	{
+		"id": "spear",
+		"name": "長矛／騎兵矛（Spear）",
+		"category": "melee",
+		"skill": "格鬥(矛)",
+		"damage": "1D8+1",
+		"base_range": "接觸",
+		"attacks_per_round": "1",
+		"penetration": true,
+		"impaling": true,
+		"ammo": "",
+		"malfunction": "",
+		"price": "$25",
+		"notes": "CoC 7e 核心武器：不加DB，可貫穿；騎兵長矛可用於衝鋒（KP 裁定）。"
+	},
+	{
+		"id": "thrown_rock",
+		"name": "投擲石塊",
+		"category": "throwing",
+		"skill": "投擲",
+		"damage": "1D4+半DB",
+		"base_range": "STR/5 碼",
+		"attacks_per_round": "1",
+		"penetration": false,
+		"ammo": "投擲後可拾回",
+		"malfunction": "",
+		"notes": "CoC 7e：隨手撿起的石塊，投擲技能，傷害 1D4+半DB，射程 STR/5 碼；鈍器不貫穿，極限成功造成最大傷害。"
+	},
+	{
+		"id": "shuriken",
+		"name": "手裏劍",
+		"category": "throwing",
+		"skill": "投擲",
+		"damage": "1D3+半DB",
+		"base_range": "STR/5 碼",
+		"attacks_per_round": "2",
+		"penetration": false,
+		"impaling": true,
+		"ammo": "一次性",
+		"malfunction": "100",
+		"notes": "CoC 7e：投擲技能，傷害 1D3+半DB，射程 STR/5 碼，每回合最多 2 枚；One Use，擲出後消耗。"
+	},
+	{
+		"id": "derringer_25",
+		"name": ".25 掌心雷（Derringer，1 管）",
+		"category": "firearm",
+		"skill": "射擊(手槍)",
+		"damage": "1D6",
+		"base_range": "3 碼",
+		"attacks_per_round": "1",
+		"penetration": false,
+		"ammo": "1",
+		"malfunction": "100",
+		"price": "$12",
+		"notes": "CoC 7e 核心武器：袖珍隱藏用單發手槍，射程僅 3 碼；裝填慢。"
+	},
+	{
+		"id": "luger_p08",
+		"name": "P08 魯格手槍（9mm）",
+		"category": "firearm",
+		"skill": "射擊(手槍)",
+		"damage": "1D10",
+		"base_range": "15 碼",
+		"attacks_per_round": "1 (3)",
+		"penetration": false,
+		"ammo": "8",
+		"malfunction": "99",
+		"price": "$75",
+		"notes": "CoC 7e 核心武器：德國軍用手槍，彈匣 8 發，故障值 99。"
+	},
+	{
+		"id": "revolver_45",
+		"name": ".45 左輪手槍",
+		"category": "firearm",
+		"skill": "射擊(手槍)",
+		"damage": "1D10+2",
+		"base_range": "15 碼",
+		"attacks_per_round": "1 (3)",
+		"penetration": false,
+		"ammo": "6",
+		"malfunction": "100",
+		"price": "$30",
+		"notes": "CoC 7e 核心武器：六發轉輪，威力大、可靠度高。"
+	},
+	{
+		"id": "martini_henry_45",
+		"name": ".45 馬提尼-亨利步槍",
+		"category": "firearm",
+		"skill": "射擊(步槍)",
+		"damage": "1D8+1D6+3",
+		"base_range": "80 碼",
+		"attacks_per_round": "1/3",
+		"penetration": false,
+		"ammo": "1",
+		"malfunction": "100",
+		"price": "$20",
+		"notes": "CoC 7e 核心武器：單發裝填，每 3 回合可精準射擊 1 次。"
+	},
+	{
+		"id": "moran_air_rifle",
+		"name": "莫蘭上校氣步槍（Col. Moran's Air Rifle）",
+		"category": "firearm",
+		"skill": "射擊(步槍)",
+		"damage": "2D6+1",
+		"base_range": "20 碼",
+		"attacks_per_round": "1/3",
+		"penetration": false,
+		"ammo": "1",
+		"malfunction": "88",
+		"price": "$200",
+		"notes": "CoC 7e 核心武器：壓縮空氣推進，射擊近乎無聲；每 3 回合 1 發，故障值 88。"
+	},
+	{
+		"id": "shotgun_12_2b",
+		"name": "12 號口徑雙管霰彈槍（2 管）",
+		"category": "firearm",
+		"skill": "射擊(霰彈槍)",
+		"damage": "4D6 / 2D6 / 1D6",
+		"base_range": "10 / 20 / 50 碼",
+		"attacks_per_round": "1 或 2",
+		"penetration": false,
+		"ammo": "2",
+		"malfunction": "100",
+		"price": "$40",
+		"notes": "CoC 7e 核心武器：雙管可同回合各射 1 發；對同一目標第二發不承受懲罰骰，對不同目標則承受 1 顆懲罰骰。"
+	},
+	{
+		"id": "bergmann_mp18",
+		"name": "伯格曼 MP18 / MP28 衝鋒槍",
+		"category": "firearm",
+		"skill": "射擊(衝鋒槍)",
+		"damage": "1D10",
+		"base_range": "20 碼",
+		"attacks_per_round": "1 (2) 或全自動",
+		"penetration": false,
+		"ammo": "20 / 30 / 32",
+		"malfunction": "96",
+		"price": "$1,000",
+		"notes": "CoC 7e 核心武器：一戰德軍衝鋒槍，彈匣 20/30/32 發。"
+	},
+	{
+		"id": "bren_gun",
+		"name": "布倫輕機槍（Bren Gun）",
+		"category": "firearm",
+		"skill": "射擊(機槍)",
+		"damage": "2D6+4",
+		"base_range": "110 碼",
+		"attacks_per_round": "1 或全自動",
+		"penetration": false,
+		"ammo": "30 / 100",
+		"malfunction": "96",
+		"price": "$3,000",
+		"notes": "CoC 7e 核心武器：彈匣 30 發或彈鼓 100 發，可單發或全自動。"
+	},
+	{
+		"id": "lewis_gun",
+		"name": "路易士機槍（Mark I Lewis Gun）",
+		"category": "firearm",
+		"skill": "射擊(機槍)",
+		"damage": "2D6+4",
+		"base_range": "110 碼",
+		"attacks_per_round": "全自動",
+		"penetration": false,
+		"ammo": "47 / 97 彈盤",
+		"malfunction": "96",
+		"price": "$3,000",
+		"notes": "CoC 7e 核心武器：頂置彈盤 47 或 97 發，全自動射擊。"
+	},
+	{
+		"id": "vickers_303",
+		"name": "維克斯 .303 機槍（Vickers .303）",
+		"category": "firearm",
+		"skill": "射擊(機槍)",
+		"damage": "2D6+4",
+		"base_range": "110 碼",
+		"attacks_per_round": "全自動",
+		"penetration": false,
+		"ammo": "250 彈鏈",
+		"malfunction": "100",
+		"price": "N/A",
+		"notes": "CoC 7e 核心武器：一戰英軍制式重機槍，250 發彈鏈；原表故障值標為 N/A（此處以 100 代替）。"
+	}
 ]
 
 const ARMOR_DATABASE := [
@@ -2152,8 +2451,36 @@ const MAX_WAREHOUSE_SLOTS := 100
 # UI
 var title_label: Label
 var status_label: Label
+var hud_party_box: HBoxContainer = null
 var log_box: RichTextLabel
 var choices_box: VBoxContainer
+
+# Combat map (50x50 yards, real distance)
+const COMBAT_FIELD_YARDS := 50.0
+const COMBAT_SCALE_BASE := 12.0
+const COMBAT_TOKEN_RADIUS_YARDS := 1.2
+const COMBAT_TOKEN_COLLISION_YARDS := 0.4
+const COMBAT_MIN_ZOOM := 0.5
+const COMBAT_MAX_ZOOM := 3.75
+
+var combat_overlay: Control = null
+var combat_field: Control = null
+var _combat_tex_cache: Dictionary = {}
+var combat_banner_label: Label = null
+var combat_turn_portrait: TextureRect = null
+var combat_sub_label: Label = null
+var combat_order_box: VBoxContainer = null
+var combat_combat_log: RichTextLabel = null
+var combat_party_status_box: HBoxContainer = null
+var combat_hint_label: Label = null
+var _combat_hover_pos: Vector2 = Vector2(-1, -1)
+var _combat_zoom: float = COMBAT_MAX_ZOOM
+var _combat_pan: Vector2 = Vector2.ZERO
+var _combat_dragging: bool = false
+var _combat_drag_moved: bool = false
+var _combat_drag_press_global: Vector2 = Vector2.ZERO
+var _combat_drag_start_pan: Vector2 = Vector2.ZERO
+
 var creation_panel: PanelContainer
 var creation_action_bar: HBoxContainer
 var creation_name: LineEdit
@@ -2172,6 +2499,7 @@ var sheet_tab_bar: HBoxContainer
 var sheet_page: int = 0
 var equip_window: Window
 var equip_content: VBoxContainer
+var equip_panel_tab: String = "player"
 var warehouse_window: Window
 var warehouse_content: VBoxContainer
 var map_window: Window
@@ -2206,6 +2534,7 @@ var intro_dialog_text: RichTextLabel
 var intro_hint_label: Label
 var intro_segments: Array = []
 var intro_segment_index: int = 0
+var intro_segments_quote_split: bool = false
 var intro_image_index: int = 0
 var intro_busy: bool = false
 var intro_auto_timer: float = 0.0
@@ -2308,6 +2637,11 @@ func _scenario_list() -> Array:
 			"id": "whispers_fogport_drug",
 			"name": "暗巷低語：靜謐之藥",
 			"desc": "夜梟鎮接連出現記憶空白與夢囈患者。艾琳·卡特醫生委託你追查名為「蒼白之露」的非法藥物與一名可能與藥物有關的患者的下落，這一切或許與當地謎樣宗教團體的活動有關。"
+		},
+		{
+			"id": "combat_test_range",
+			"name": "戰鬥測試場",
+			"desc": "測試用劇本：開場自帶 3 名隊友，可重複戰鬥，提供免費武器商/道具商與恢復場所。"
 		}
 	]
 
@@ -2315,7 +2649,7 @@ func _is_map_scenario(sid: String = "") -> bool:
 	var id := sid
 	if id == "":
 		id = selected_scenario_id
-	return id in ["fog_harbor_house", "tomb_robber_case", "fog_harbor_mystery", "ancient_shrine_dream", "whispers_fogport_drug"]
+	return id in ["fog_harbor_house", "tomb_robber_case", "fog_harbor_mystery", "ancient_shrine_dream", "whispers_fogport_drug", "combat_test_range"]
 
 func _house_map_title() -> String:
 	if selected_scenario_id == "tomb_robber_case":
@@ -2326,6 +2660,8 @@ func _house_map_title() -> String:
 		return "幽林古社"
 	if selected_scenario_id == "whispers_fogport_drug":
 		return "夜梟鎮"
+	if selected_scenario_id == "combat_test_range":
+		return "測試場"
 	return "舊屋"
 
 func _house_map_total_events() -> int:
@@ -2344,6 +2680,8 @@ func _house_map_escape_landmark() -> String:
 		return "torii_gate"
 	if selected_scenario_id == "whispers_fogport_drug":
 		return ""
+	if selected_scenario_id == "combat_test_range":
+		return "test_entry"
 	return "entrance_hall"
 
 func _get_scenario() -> Dictionary:
@@ -2678,6 +3016,8 @@ func _resume_suspended_run() -> void:
 			house_map_state["landmarks"] = _ancient_shrine_dream_landmarks()
 		elif selected_scenario_id == "whispers_fogport_drug":
 			house_map_state["landmarks"] = _whispers_fogport_drug_landmarks()
+		elif selected_scenario_id == "combat_test_range":
+			house_map_state["landmarks"] = _combat_test_range_landmarks()
 		else:
 			house_map_state["landmarks"] = _fog_house_landmarks()
 		if not house_map_state.has("triggered"):
@@ -3278,12 +3618,14 @@ func _build_ui() -> void:
 	header.add_child(header_v)
 
 	title_label = Label.new()
-	title_label.text = "幻想事件簿"
-	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title_label.add_theme_font_size_override("font_size", 30)
-	title_label.add_theme_color_override("font_color", UI_ACCENT_GOLD)
+	title_label.text = ""
+	title_label.visible = false
 	header_v.add_child(title_label)
 
+	hud_party_box = HBoxContainer.new()
+	hud_party_box.add_theme_constant_override("separation", 12)
+	hud_party_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header_v.add_child(hud_party_box)
 	var header_rule := HSeparator.new()
 	header_rule.modulate = Color(0.56, 0.68, 0.80, 0.28)
 	header_rule.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -3381,7 +3723,7 @@ func _build_ui() -> void:
 					var local_mouse: Vector2 = map_clip.get_local_mouse_position()
 					map_display.scale = Vector2(new_scale, new_scale)
 					map_display.position = local_mouse - (local_mouse - map_display.position) * (new_scale / old_scale)
-				map_clip.accept_event()
+				map_clip.get_viewport().set_input_as_handled()
 		elif event is InputEventMouseMotion and _map_dragging:
 			var mm := event as InputEventMouseMotion
 			map_display.position = _map_display_origin + (mm.global_position - _map_drag_origin)
@@ -4050,10 +4392,24 @@ func _add_choice(text: String, cb: Callable, disabled: bool = false, time_cost: 
 	choices_box.add_child(b)
 
 func _get_investigator_portrait() -> String:
-	var g := str(investigator.get("gender", "male"))
-	if g == "female":
-		return "res://assets/portraits/female_default_framed.png"
-	return "res://assets/portraits/male_default_framed.png"
+	var p := str(investigator.get("portrait", "")).strip_edges()
+	if p != "":
+		return p
+	return _default_portrait_for_gender(str(investigator.get("gender", "male")))
+
+func _default_portrait_for_gender(gender: String) -> String:
+	if gender == "female":
+		return "res://assets/portraits/default_female_silhouette.png"
+	return "res://assets/portraits/default_male_silhouette.png"
+
+func _portrait_for_character(ch: Dictionary) -> String:
+	if ch.is_empty():
+		return ""
+	var p := str(ch.get("portrait", "")).strip_edges()
+	if p != "":
+		return p
+	# Use gender when available; companions without gender default to male silhouette.
+	return _default_portrait_for_gender(str(ch.get("gender", "male")))
 
 func _portrait_bbcode(path: String, size: int = 216, frame: String = "#8b6a3f") -> String:
 	if path == "":
@@ -4064,6 +4420,9 @@ func _portrait_bbcode(path: String, size: int = 216, frame: String = "#8b6a3f") 
 func _log(text: String) -> void:
 	log_box.append_text(text + "\n\n")
 	log_box.scroll_to_line(log_box.get_line_count() - 1)
+	if combat_combat_log != null and combat_overlay != null and combat_overlay.visible:
+		combat_combat_log.append_text(text + "\n")
+		combat_combat_log.scroll_to_line(combat_combat_log.get_line_count() - 1)
 
 func _log_with_portrait(portrait: String, text: String, size: int = 216) -> void:
 	if portrait == "":
@@ -4405,6 +4764,45 @@ func _show_weapon_panel() -> void:
 	for c in equip_content.get_children():
 		c.queue_free()
 
+	# tabs
+	var tabs := HBoxContainer.new()
+	tabs.add_theme_constant_override("separation", 6)
+	equip_content.add_child(tabs)
+	var tab_player := Button.new()
+	tab_player.text = "調查員"
+	tab_player.custom_minimum_size = Vector2(120, 36)
+	_style_button(tab_player, Color("#6b7a4f") if equip_panel_tab == "player" else Color("#445066"))
+	tab_player.pressed.connect(func():
+		equip_panel_tab = "player"
+		_show_weapon_panel()
+	)
+	tabs.add_child(tab_player)
+	if not companions.is_empty():
+		_sync_primary_companion()
+		for i in range(companions.size()):
+			var cd: Dictionary = companions[i]
+			var cid := str(cd.get("id", ""))
+			var cname_tab := str(cd.get("name", "同行者%d" % (i+1)))
+			var btab := Button.new()
+			btab.text = cname_tab
+			btab.custom_minimum_size = Vector2(140, 36)
+			var selected_tab := (equip_panel_tab == cid)
+			_style_button(btab, Color("#4f7899") if selected_tab else Color("#445066"))
+			btab.pressed.connect(func(_cid=cid, idx=i):
+				equip_panel_tab = _cid
+				companion_selected_index = idx
+				_sync_primary_companion()
+				_show_weapon_panel()
+			)
+			tabs.add_child(btab)
+		var found_tab := (equip_panel_tab == "player")
+		for cd2 in companions:
+			if str((cd2 as Dictionary).get("id","")) == equip_panel_tab:
+				found_tab = true
+				break
+		if not found_tab:
+			equip_panel_tab = "player"
+
 	var _make_section := func(title: String, accent: Color) -> VBoxContainer:
 		var panel := PanelContainer.new()
 		var sb := StyleBoxFlat.new()
@@ -4441,350 +4839,403 @@ func _show_weapon_panel() -> void:
 		l.add_theme_color_override("font_color", color)
 		parent.add_child(l)
 
-	# status
-	var status_sec: VBoxContainer = _make_section.call("目前狀態", Color("#f4d35e"))
-	_add_info.call(status_sec, "調查員：%s  |  職業：%s" % [str(investigator.get("name","")), str(investigator.get("occupation_name", investigator.get("occupation","")))], Color("#e8dcc0"), 15)
-	_ensure_investigator_finances()
-	var _fin_prof2 := _current_finance_profile()
-	_add_info.call(status_sec, "信用評級：%d（範圍 %d-%d）" % [_credit_rating_value(), _credit_rating_min(), _credit_rating_max()], Color("#dce6ef"), 14)
-	_add_info.call(status_sec, "現金 $%d｜資產 $%d" % [_cash(), _assets_value()], Color("#dce6ef"), 14)
-	if not can_switch:
-		var reason := "戰鬥中無法切換裝備。" if bool(combat_state.get("active", false)) else "目前僅供檢視裝備資訊，請在地圖/非戰鬥狀態切換裝備。"
-		_add_info.call(status_sec, reason, Color("#f4a261"), 14)
+	if equip_panel_tab == "player":
+		# status
+		var status_sec: VBoxContainer = _make_section.call("目前狀態", Color("#f4d35e"))
+		_add_info.call(status_sec, "調查員：%s  |  職業：%s" % [str(investigator.get("name","")), str(investigator.get("occupation_name", investigator.get("occupation","")))], Color("#e8dcc0"), 15)
+		_ensure_investigator_finances()
+		var _fin_prof2 := _current_finance_profile()
+		_add_info.call(status_sec, "信用評級：%d（範圍 %d-%d）" % [_credit_rating_value(), _credit_rating_min(), _credit_rating_max()], Color("#dce6ef"), 14)
+		_add_info.call(status_sec, "現金 $%d｜資產 $%d" % [_cash(), _assets_value()], Color("#dce6ef"), 14)
+		if not can_switch:
+			var reason := "戰鬥中無法切換裝備。" if bool(combat_state.get("active", false)) else "目前僅供檢視裝備資訊，請在地圖/非戰鬥狀態切換裝備。"
+			_add_info.call(status_sec, reason, Color("#f4a261"), 14)
 
-	# slots
-	var slots_sec: VBoxContainer = _make_section.call("裝備欄位", Color("#90be6d"))
-	var wname := _weapon_display_name(str(eq.get("weapon", eqw)))
-	_add_info.call(slots_sec, "武器：%s" % wname)
-	# body armor
-	if eq_body_id == "":
-		_add_info.call(slots_sec, "身體護甲：（空）")
-	else:
-		var eab := _get_armor(eq_body_id)
-		if eab.is_empty():
-			_add_info.call(slots_sec, "身體護甲：%s" % eq_body_id)
+		# slots
+		var slots_sec: VBoxContainer = _make_section.call("裝備欄位", Color("#90be6d"))
+		var wname := _weapon_display_name(str(eq.get("weapon", eqw)))
+		_add_info.call(slots_sec, "武器：%s" % wname)
+		# body armor
+		if eq_body_id == "":
+			_add_info.call(slots_sec, "身體護甲：（空）")
 		else:
-			_add_info.call(slots_sec, "身體護甲：%s（護甲值 %d，%s）" % [str(eab.get("name","")), int(eab.get("armor",0)), str(eab.get("type",""))])
-			_add_info.call(slots_sec, "備註：%s" % str(eab.get("notes","")), Color("#adb5bd"), 13)
-	# head armor
-	if eq_head_id == "":
-		_add_info.call(slots_sec, "頭部護甲：（空）")
-	else:
-		var eah := _get_armor(eq_head_id)
-		if eah.is_empty():
-			_add_info.call(slots_sec, "頭部護甲：%s" % eq_head_id)
-		else:
-			_add_info.call(slots_sec, "頭部護甲：%s（護甲值 %d，%s）" % [str(eah.get("name","")), int(eah.get("armor",0)), str(eah.get("type",""))])
-			_add_info.call(slots_sec, "備註：%s" % str(eah.get("notes","")), Color("#adb5bd"), 13)
-	_add_info.call(slots_sec, "飾品：%s" % (str(eq.get("accessory","")) if str(eq.get("accessory","")) != "" else "（空）"))
-
-	# weapons
-	var wep_sec: VBoxContainer = _make_section.call("持有武器", Color("#7aa2b8"))
-	for wid in owned:
-		var w := _get_weapon(str(wid))
-		if w.is_empty():
-			continue
-		var wid_s := str(wid)
-		var is_eq := wid_s == eqw
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
-		wep_sec.add_child(row)
-		var info_v := VBoxContainer.new()
-		info_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		info_v.add_theme_constant_override("separation", 2)
-		row.add_child(info_v)
-		_add_info.call(info_v, "%s%s" % [str(w.get("name","")), "（已裝備）" if is_eq else ""], Color("#ffd166") if is_eq else Color("#dce6ef"), 15)
-		_add_info.call(info_v, "技能:%s  傷害:%s  射程:%s" % [str(w.get("skill","")), str(w.get("damage","")), str(w.get("base_range",""))], Color("#adb5bd"), 13)
-		var btn := Button.new()
-		btn.text = "已裝備" if is_eq else "裝備"
-		btn.disabled = is_eq or (not can_switch)
-		btn.custom_minimum_size = Vector2(96, 34)
-		_style_button(btn, Color("#5f8f5b") if not is_eq else Color("#555555"))
-		btn.pressed.connect(func(id=wid_s): _equip_weapon(id))
-		row.add_child(btn)
-		if not companion.is_empty():
-			var give_w := Button.new()
-			var can_give_w := (not is_eq) and wid_s != "unarmed"
-			give_w.text = "給同行者"
-			give_w.disabled = not can_give_w
-			give_w.custom_minimum_size = Vector2(84, 34)
-			_style_button(give_w, Color("#4f7899") if can_give_w else Color("#555555"))
-			give_w.pressed.connect(func(id=wid_s): _transfer_item_player_to_companion(id))
-			row.add_child(give_w)
-
-	# armors
-	var arm_sec: VBoxContainer = _make_section.call("持有防具", Color("#c9a86a"))
-	if owned_armors.is_empty():
-		_add_info.call(arm_sec, "（無）", Color("#adb5bd"))
-	else:
-		for aid in owned_armors:
-			var a := _get_armor(str(aid))
-			if a.is_empty():
-				continue
-			var aid_s := str(aid)
-			var eq_slot := ""
-			if aid_s == eq_head_id:
-				eq_slot = "head"
-			elif aid_s == eq_body_id:
-				eq_slot = "body"
-			var is_eq_a := eq_slot != ""
-			var eq_label := ""
-			if eq_slot == "head":
-				eq_label = "（已裝備-頭部）"
-			elif eq_slot == "body":
-				eq_label = "（已裝備-身體）"
-			var row_a := HBoxContainer.new()
-			row_a.add_theme_constant_override("separation", 10)
-			arm_sec.add_child(row_a)
-			var info_a := VBoxContainer.new()
-			info_a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			info_a.add_theme_constant_override("separation", 2)
-			row_a.add_child(info_a)
-			_add_info.call(info_a, "%s%s" % [str(a.get("name","")), eq_label], Color("#ffd166") if is_eq_a else Color("#dce6ef"), 15)
-			_add_info.call(info_a, "護甲:%d  類型:%s" % [int(a.get("armor",0)), str(a.get("type",""))], Color("#adb5bd"), 13)
-			_add_info.call(info_a, str(a.get("notes","")), Color("#8fa3b5"), 12)
-			var btn_a := Button.new()
-			btn_a.text = "已裝備" if is_eq_a else "裝備"
-			btn_a.disabled = is_eq_a or (not can_switch)
-			btn_a.custom_minimum_size = Vector2(96, 34)
-			_style_button(btn_a, Color("#5f8f5b") if not is_eq_a else Color("#555555"))
-			btn_a.pressed.connect(func(id=aid_s): _equip_armor(id))
-			row_a.add_child(btn_a)
-			if not companion.is_empty():
-				var give_a := Button.new()
-				give_a.text = "給同行者"
-				give_a.disabled = is_eq_a
-				give_a.custom_minimum_size = Vector2(84, 34)
-				_style_button(give_a, Color("#4f7899") if not is_eq_a else Color("#555555"))
-				give_a.pressed.connect(func(id=aid_s): _transfer_item_player_to_companion(id))
-				row_a.add_child(give_a)
-		if eq_body_id != "":
-			var unequip_body_btn := Button.new()
-			unequip_body_btn.text = "卸下身體護甲"
-			unequip_body_btn.disabled = not can_switch
-			unequip_body_btn.custom_minimum_size = Vector2(0, 36)
-			_style_button(unequip_body_btn, Color("#8a5a5a"))
-			unequip_body_btn.pressed.connect(func(): _equip_armor("", "body"))
-			arm_sec.add_child(unequip_body_btn)
-		if eq_head_id != "":
-			var unequip_head_btn := Button.new()
-			unequip_head_btn.text = "卸下頭部護甲"
-			unequip_head_btn.disabled = not can_switch
-			unequip_head_btn.custom_minimum_size = Vector2(0, 36)
-			_style_button(unequip_head_btn, Color("#8a5a5a"))
-			unequip_head_btn.pressed.connect(func(): _equip_armor("", "head"))
-			arm_sec.add_child(unequip_head_btn)
-
-	# items
-	var item_sec: VBoxContainer = _make_section.call("道具欄位（%d/%d）" % [items.size(), max_slots], Color("#b497d6"))
-	if items.is_empty():
-		_add_info.call(item_sec, "（空）", Color("#adb5bd"))
-	else:
-		for i in range(items.size()):
-			var iid := str(items[i])
-			var g := _get_gear(iid)
-			var row_i := HBoxContainer.new()
-			row_i.add_theme_constant_override("separation", 8)
-			item_sec.add_child(row_i)
-			var idx_l := Label.new()
-			idx_l.text = "%d." % (i + 1)
-			idx_l.custom_minimum_size = Vector2(28, 0)
-			idx_l.add_theme_color_override("font_color", Color("#8fa3b5"))
-			row_i.add_child(idx_l)
-			var info_i := VBoxContainer.new()
-			info_i.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			info_i.add_theme_constant_override("separation", 1)
-			row_i.add_child(info_i)
-			var is_key_item := _is_key_progress_item(iid)
-			if g.is_empty():
-				var iname := _gear_display_name(iid)
-				if is_key_item:
-					iname += "（關鍵物品）"
-				_add_info.call(info_i, iname, Color("#f4d35e") if is_key_item else Color("#dce6ef"), 14)
+			var eab := _get_armor(eq_body_id)
+			if eab.is_empty():
+				_add_info.call(slots_sec, "身體護甲：%s" % eq_body_id)
 			else:
-				var iname2 := str(g.get("name", iid))
-				if is_key_item:
-					iname2 += "（關鍵物品）"
-				_add_info.call(info_i, iname2, Color("#f4d35e") if is_key_item else Color("#dce6ef"), 14)
-				var meta := str(g.get("type",""))
-				var notes := str(g.get("notes",""))
-				if notes != "":
-					meta += "  ·  " + notes
-				_add_info.call(info_i, meta, Color("#8fa3b5"), 12)
-			if not companion.is_empty():
-				var give_btn := Button.new()
-				var can_give := not is_key_item
-				give_btn.text = "關鍵不可換" if is_key_item else "給同行者"
-				give_btn.disabled = not can_give
-				give_btn.custom_minimum_size = Vector2(84, 34)
-				_style_button(give_btn, Color("#555555") if not can_give else Color("#4f7899"))
-				if can_give:
-					give_btn.pressed.connect(func(id=iid): _transfer_item_player_to_companion(id))
-				row_i.add_child(give_btn)
-			var discard_btn := Button.new()
-			discard_btn.text = "不可丟棄" if is_key_item else "丟棄"
-			discard_btn.disabled = is_key_item
-			discard_btn.custom_minimum_size = Vector2(84, 34)
-			_style_button(discard_btn, Color("#6b6b6b") if is_key_item else Color("#8a4a4a"))
-			if not is_key_item:
-				discard_btn.pressed.connect(func(idx=i): _warehouse_discard_body_item(idx))
-			row_i.add_child(discard_btn)
-
-	# companion
-	if not companion.is_empty() or not companions.is_empty():
-		_sync_primary_companion()
-		_ensure_companion_inventory_state()
-		var cname := str(companion.get("name", "同行者"))
-		var citems: Array = companion.get("items", [])
-		var cws: Array = companion.get("weapons", [])
-		var cars: Array = companion.get("armors", [])
-		var ceq: Dictionary = companion.get("equipment", {})
-		var cmax := int(companion.get("max_item_slots", 8))
-		var ceqw := str(ceq.get("weapon", companion.get("equipped_weapon", "unarmed")))
-		var ceq_head := str(ceq.get("armor_head", ""))
-		var ceq_body := str(ceq.get("armor_body", ""))
-
-		var comp_sec: VBoxContainer = _make_section.call("同行者：%s" % cname, Color("#a8dadc"))
-		if companions.size() > 1:
-			var sel_row := HBoxContainer.new()
-			sel_row.add_theme_constant_override("separation", 8)
-			var sel_info := Label.new()
-			sel_info.text = "同行者管理（%d/%d）：%s" % [companion_selected_index + 1, companions.size(), cname]
-			sel_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			sel_info.add_theme_font_size_override("font_size", 14)
-			sel_info.add_theme_color_override("font_color", Color("#dce6ef"))
-			sel_row.add_child(sel_info)
-			var prev_btn := Button.new()
-			prev_btn.text = "上一位"
-			prev_btn.custom_minimum_size = Vector2(84, 34)
-			_style_button(prev_btn, Color("#4f7899"))
-			prev_btn.pressed.connect(func():
-				companion_selected_index = (companion_selected_index - 1 + companions.size()) % companions.size()
-				_sync_primary_companion()
-				_show_weapon_panel()
-			)
-			sel_row.add_child(prev_btn)
-			var next_btn := Button.new()
-			next_btn.text = "下一位"
-			next_btn.custom_minimum_size = Vector2(84, 34)
-			_style_button(next_btn, Color("#4f7899"))
-			next_btn.pressed.connect(func():
-				companion_selected_index = (companion_selected_index + 1) % companions.size()
-				_sync_primary_companion()
-				_show_weapon_panel()
-			)
-			sel_row.add_child(next_btn)
-			comp_sec.add_child(sel_row)
-		_add_info.call(comp_sec, "HP %d/%d  SAN %d/%d  物品欄 %d/%d" % [int(companion.get("hp",0)), int(companion.get("max_hp",0)), int(companion.get("san",0)), int(companion.get("max_san",0)), citems.size(), cmax], Color("#dce6ef"), 14)
-		var cwname := _weapon_display_name(ceqw)
-		_add_info.call(comp_sec, "武器：%s" % cwname)
-		if ceq_body == "":
-			_add_info.call(comp_sec, "身體護甲：（空）")
+				_add_info.call(slots_sec, "身體護甲：%s（護甲值 %d，%s）" % [str(eab.get("name","")), int(eab.get("armor",0)), str(eab.get("type",""))])
+				_add_info.call(slots_sec, "備註：%s" % str(eab.get("notes","")), Color("#adb5bd"), 13)
+		# head armor
+		if eq_head_id == "":
+			_add_info.call(slots_sec, "頭部護甲：（空）")
 		else:
-			var cab := _get_armor(ceq_body)
-			_add_info.call(comp_sec, "身體護甲：%s（護甲值 %d）" % [str(cab.get("name", ceq_body)), int(cab.get("armor",0))] if not cab.is_empty() else "身體護甲：%s" % ceq_body)
-		if ceq_head == "":
-			_add_info.call(comp_sec, "頭部護甲：（空）")
-		else:
-			var cah := _get_armor(ceq_head)
-			_add_info.call(comp_sec, "頭部護甲：%s（護甲值 %d）" % [str(cah.get("name", ceq_head)), int(cah.get("armor",0))] if not cah.is_empty() else "頭部護甲：%s" % ceq_head)
+			var eah := _get_armor(eq_head_id)
+			if eah.is_empty():
+				_add_info.call(slots_sec, "頭部護甲：%s" % eq_head_id)
+			else:
+				_add_info.call(slots_sec, "頭部護甲：%s（護甲值 %d，%s）" % [str(eah.get("name","")), int(eah.get("armor",0)), str(eah.get("type",""))])
+				_add_info.call(slots_sec, "備註：%s" % str(eah.get("notes","")), Color("#adb5bd"), 13)
+		_add_info.call(slots_sec, "飾品：%s" % (str(eq.get("accessory","")) if str(eq.get("accessory","")) != "" else "（空）"))
 
-		_add_info.call(comp_sec, "— 持有武器 —", Color("#7aa2b8"), 14)
-		for wid in cws:
+		# weapons
+		var wep_sec: VBoxContainer = _make_section.call("持有武器", Color("#7aa2b8"))
+		for wid in owned:
 			var w := _get_weapon(str(wid))
-			if w.is_empty(): continue
+			if w.is_empty():
+				continue
 			var wid_s := str(wid)
-			var is_eq := wid_s == ceqw
+			var is_eq := wid_s == eqw
 			var row := HBoxContainer.new()
-			row.add_theme_constant_override("separation", 8)
-			comp_sec.add_child(row)
+			row.add_theme_constant_override("separation", 10)
+			wep_sec.add_child(row)
 			var info_v := VBoxContainer.new()
 			info_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			info_v.add_theme_constant_override("separation", 2)
 			row.add_child(info_v)
-			_add_info.call(info_v, "%s%s" % [str(w.get("name","")), "（已裝備）" if is_eq else ""], Color("#ffd166") if is_eq else Color("#dce6ef"), 14)
-			var eqb := Button.new()
-			eqb.text = "已裝備" if is_eq else "裝備"
-			eqb.disabled = is_eq or (not can_switch)
-			eqb.custom_minimum_size = Vector2(72, 32)
-			_style_button(eqb, Color("#5f8f5b") if not is_eq else Color("#555555"))
-			eqb.pressed.connect(func(id=wid_s): _companion_equip_weapon(id))
-			row.add_child(eqb)
-			var takeb := Button.new()
-			takeb.text = "給主角"
-			var can_take_w := (not is_eq) and (wid_s != "unarmed")
-			takeb.disabled = not can_take_w
-			takeb.custom_minimum_size = Vector2(72, 32)
-			_style_button(takeb, Color("#4f7899") if can_take_w else Color("#555555"))
-			takeb.pressed.connect(func(id=wid_s): _transfer_item_companion_to_player(id))
-			row.add_child(takeb)
+			_add_info.call(info_v, "%s%s" % [str(w.get("name","")), "（已裝備）" if is_eq else ""], Color("#ffd166") if is_eq else Color("#dce6ef"), 15)
+			_add_info.call(info_v, "技能:%s  傷害:%s  射程:%s" % [str(w.get("skill","")), str(w.get("damage","")), str(w.get("base_range",""))], Color("#adb5bd"), 13)
+			var btn := Button.new()
+			btn.text = "已裝備" if is_eq else "裝備"
+			btn.disabled = is_eq or (not can_switch)
+			btn.custom_minimum_size = Vector2(96, 34)
+			_style_button(btn, Color("#5f8f5b") if not is_eq else Color("#555555"))
+			btn.pressed.connect(func(id=wid_s): _equip_weapon(id))
+			row.add_child(btn)
+			if not companions.is_empty():
+				var can_give_w := (not is_eq) and wid_s != "unarmed"
+				var give_w := OptionButton.new()
+				give_w.custom_minimum_size = Vector2(140, 34)
+				give_w.add_item("給予隊友…", 0)
+				give_w.set_item_metadata(0, "")
+				give_w.set_item_disabled(0, true)
+				for ci in range(companions.size()):
+					var cd: Dictionary = companions[ci]
+					give_w.add_item(str(cd.get("name", "隊友%d" % (ci+1))), ci + 1)
+					give_w.set_item_metadata(ci + 1, str(cd.get("id", "")))
+				give_w.selected = 0
+				give_w.disabled = (not can_give_w) or companions.is_empty()
+				give_w.item_selected.connect(func(idx, id=wid_s, ob=give_w):
+					if idx <= 0:
+						return
+					var cid := str(ob.get_item_metadata(idx))
+					ob.selected = 0
+					_transfer_item_player_to_companion_to_id(id, cid)
+				)
+				row.add_child(give_w)
 
-		_add_info.call(comp_sec, "— 持有防具 —", Color("#c9a86a"), 14)
-		if cars.is_empty():
-			_add_info.call(comp_sec, "（無）", Color("#adb5bd"), 13)
-		for aid in cars:
-			var a := _get_armor(str(aid))
-			if a.is_empty(): continue
-			var aid_s := str(aid)
-			var eq_slot := ""
-			if aid_s == ceq_head: eq_slot = "head"
-			elif aid_s == ceq_body: eq_slot = "body"
-			var is_eq_a := eq_slot != ""
-			var eq_label := ""
-			if eq_slot == "head": eq_label = "（已裝備-頭部）"
-			elif eq_slot == "body": eq_label = "（已裝備-身體）"
-			var row_a := HBoxContainer.new()
-			row_a.add_theme_constant_override("separation", 8)
-			comp_sec.add_child(row_a)
-			var info_a := VBoxContainer.new()
-			info_a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			row_a.add_child(info_a)
-			_add_info.call(info_a, "%s%s 護甲:%d" % [str(a.get("name","")), eq_label, int(a.get("armor",0))], Color("#ffd166") if is_eq_a else Color("#dce6ef"), 14)
-			var eqab := Button.new()
-			eqab.text = "已裝備" if is_eq_a else "裝備"
-			eqab.disabled = is_eq_a or (not can_switch)
-			eqab.custom_minimum_size = Vector2(72, 32)
-			_style_button(eqab, Color("#5f8f5b") if not is_eq_a else Color("#555555"))
-			eqab.pressed.connect(func(id=aid_s): _companion_equip_armor(id))
-			row_a.add_child(eqab)
-			var unb := Button.new()
-			unb.text = "卸下"
-			unb.disabled = (not is_eq_a) or (not can_switch)
-			unb.custom_minimum_size = Vector2(56, 32)
-			_style_button(unb, Color("#8a5a5a") if is_eq_a else Color("#555555"))
-			unb.pressed.connect(func(s=eq_slot): _companion_equip_armor("", s))
-			row_a.add_child(unb)
-			var takeab := Button.new()
-			takeab.text = "給主角"
-			takeab.disabled = is_eq_a
-			takeab.custom_minimum_size = Vector2(72, 32)
-			_style_button(takeab, Color("#4f7899") if not is_eq_a else Color("#555555"))
-			takeab.pressed.connect(func(id=aid_s): _transfer_item_companion_to_player(id))
-			row_a.add_child(takeab)
-
-		_add_info.call(comp_sec, "— 物品欄 —", Color("#b497d6"), 14)
-		if citems.is_empty():
-			_add_info.call(comp_sec, "（空）", Color("#adb5bd"), 13)
+		# armors
+		var arm_sec: VBoxContainer = _make_section.call("持有防具", Color("#c9a86a"))
+		if owned_armors.is_empty():
+			_add_info.call(arm_sec, "（無）", Color("#adb5bd"))
 		else:
-			for i in range(citems.size()):
-				var iid := str(citems[i])
+			for aid in owned_armors:
+				var a := _get_armor(str(aid))
+				if a.is_empty():
+					continue
+				var aid_s := str(aid)
+				var eq_slot := ""
+				if aid_s == eq_head_id:
+					eq_slot = "head"
+				elif aid_s == eq_body_id:
+					eq_slot = "body"
+				var is_eq_a := eq_slot != ""
+				var eq_label := ""
+				if eq_slot == "head":
+					eq_label = "（已裝備-頭部）"
+				elif eq_slot == "body":
+					eq_label = "（已裝備-身體）"
+				var row_a := HBoxContainer.new()
+				row_a.add_theme_constant_override("separation", 10)
+				arm_sec.add_child(row_a)
+				var info_a := VBoxContainer.new()
+				info_a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				info_a.add_theme_constant_override("separation", 2)
+				row_a.add_child(info_a)
+				_add_info.call(info_a, "%s%s" % [str(a.get("name","")), eq_label], Color("#ffd166") if is_eq_a else Color("#dce6ef"), 15)
+				_add_info.call(info_a, "護甲:%d  類型:%s" % [int(a.get("armor",0)), str(a.get("type",""))], Color("#adb5bd"), 13)
+				_add_info.call(info_a, str(a.get("notes","")), Color("#8fa3b5"), 12)
+				var btn_a := Button.new()
+				btn_a.text = "已裝備" if is_eq_a else "裝備"
+				btn_a.disabled = is_eq_a or (not can_switch)
+				btn_a.custom_minimum_size = Vector2(96, 34)
+				_style_button(btn_a, Color("#5f8f5b") if not is_eq_a else Color("#555555"))
+				btn_a.pressed.connect(func(id=aid_s): _equip_armor(id))
+				row_a.add_child(btn_a)
+				if not companions.is_empty():
+					var give_a := OptionButton.new()
+					give_a.custom_minimum_size = Vector2(140, 34)
+					give_a.add_item("給予隊友…", 0)
+					give_a.set_item_metadata(0, "")
+					give_a.set_item_disabled(0, true)
+					for ci in range(companions.size()):
+						var cd: Dictionary = companions[ci]
+						give_a.add_item(str(cd.get("name", "隊友%d" % (ci+1))), ci + 1)
+						give_a.set_item_metadata(ci + 1, str(cd.get("id", "")))
+					give_a.selected = 0
+					give_a.disabled = is_eq_a or companions.is_empty()
+					give_a.item_selected.connect(func(idx, id=aid_s, ob=give_a):
+						if idx <= 0:
+							return
+						var cid := str(ob.get_item_metadata(idx))
+						ob.selected = 0
+						_transfer_item_player_to_companion_to_id(id, cid)
+					)
+					row_a.add_child(give_a)
+			if eq_body_id != "":
+				var unequip_body_btn := Button.new()
+				unequip_body_btn.text = "卸下身體護甲"
+				unequip_body_btn.disabled = not can_switch
+				unequip_body_btn.custom_minimum_size = Vector2(0, 36)
+				_style_button(unequip_body_btn, Color("#8a5a5a"))
+				unequip_body_btn.pressed.connect(func(): _equip_armor("", "body"))
+				arm_sec.add_child(unequip_body_btn)
+			if eq_head_id != "":
+				var unequip_head_btn := Button.new()
+				unequip_head_btn.text = "卸下頭部護甲"
+				unequip_head_btn.disabled = not can_switch
+				unequip_head_btn.custom_minimum_size = Vector2(0, 36)
+				_style_button(unequip_head_btn, Color("#8a5a5a"))
+				unequip_head_btn.pressed.connect(func(): _equip_armor("", "head"))
+				arm_sec.add_child(unequip_head_btn)
+
+		# items
+		var item_sec: VBoxContainer = _make_section.call("道具欄位（%d/%d）" % [items.size(), max_slots], Color("#b497d6"))
+		if items.is_empty():
+			_add_info.call(item_sec, "（空）", Color("#adb5bd"))
+		else:
+			for i in range(items.size()):
+				var iid := str(items[i])
+				var g := _get_gear(iid)
 				var row_i := HBoxContainer.new()
 				row_i.add_theme_constant_override("separation", 8)
-				comp_sec.add_child(row_i)
+				item_sec.add_child(row_i)
+				var idx_l := Label.new()
+				idx_l.text = "%d." % (i + 1)
+				idx_l.custom_minimum_size = Vector2(28, 0)
+				idx_l.add_theme_color_override("font_color", Color("#8fa3b5"))
+				row_i.add_child(idx_l)
 				var info_i := VBoxContainer.new()
 				info_i.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				info_i.add_theme_constant_override("separation", 1)
 				row_i.add_child(info_i)
 				var is_key_item := _is_key_progress_item(iid)
-				var iname := _item_display_name_any(iid)
-				if is_key_item: iname += "（關鍵物品）"
-				_add_info.call(info_i, iname, Color("#f4d35e") if is_key_item else Color("#dce6ef"), 14)
-				var takei := Button.new()
-				takei.text = "不可交換" if is_key_item else "給主角"
-				takei.disabled = is_key_item
-				takei.custom_minimum_size = Vector2(84, 32)
-				_style_button(takei, Color("#555555") if is_key_item else Color("#4f7899"))
+				if g.is_empty():
+					var iname := _gear_display_name(iid)
+					if is_key_item:
+						iname += "（關鍵物品）"
+					_add_info.call(info_i, iname, Color("#f4d35e") if is_key_item else Color("#dce6ef"), 14)
+				else:
+					var iname2 := str(g.get("name", iid))
+					if is_key_item:
+						iname2 += "（關鍵物品）"
+					_add_info.call(info_i, iname2, Color("#f4d35e") if is_key_item else Color("#dce6ef"), 14)
+					var meta := str(g.get("type",""))
+					var notes := str(g.get("notes",""))
+					if notes != "":
+						meta += "  ·  " + notes
+					_add_info.call(info_i, meta, Color("#8fa3b5"), 12)
+				if not companions.is_empty():
+					var can_give := not is_key_item
+					var give_btn := OptionButton.new()
+					give_btn.custom_minimum_size = Vector2(140, 34)
+					if is_key_item:
+						give_btn.add_item("關鍵不可給", 0)
+						give_btn.set_item_disabled(0, true)
+						give_btn.disabled = true
+						give_btn.selected = 0
+					else:
+						give_btn.add_item("給予隊友…", 0)
+						give_btn.set_item_metadata(0, "")
+						give_btn.set_item_disabled(0, true)
+						for ci in range(companions.size()):
+							var cd: Dictionary = companions[ci]
+							give_btn.add_item(str(cd.get("name", "隊友%d" % (ci+1))), ci + 1)
+							give_btn.set_item_metadata(ci + 1, str(cd.get("id", "")))
+						give_btn.selected = 0
+						give_btn.disabled = not can_give
+						give_btn.item_selected.connect(func(idx, id=iid, ob=give_btn):
+							if idx <= 0:
+								return
+							var cid := str(ob.get_item_metadata(idx))
+							ob.selected = 0
+							_transfer_item_player_to_companion_to_id(id, cid)
+						)
+					row_i.add_child(give_btn)
+				var discard_btn := Button.new()
+				discard_btn.text = "不可丟棄" if is_key_item else "丟棄"
+				discard_btn.disabled = is_key_item
+				discard_btn.custom_minimum_size = Vector2(84, 34)
+				_style_button(discard_btn, Color("#6b6b6b") if is_key_item else Color("#8a4a4a"))
 				if not is_key_item:
-					takei.pressed.connect(func(id=iid): _transfer_item_companion_to_player(id))
-				row_i.add_child(takei)
+					discard_btn.pressed.connect(func(idx=i): _warehouse_discard_body_item(idx))
+				row_i.add_child(discard_btn)
+
+	# companion
+	if equip_panel_tab != "player":
+		if companions.is_empty():
+			var no_sec: VBoxContainer = _make_section.call("同行者", Color("#a8dadc"))
+			_add_info.call(no_sec, "目前沒有同行者。")
+		else:
+			var tab_idx := -1
+			for i in range(companions.size()):
+				if str((companions[i] as Dictionary).get("id","")) == equip_panel_tab:
+					tab_idx = i
+					break
+			if tab_idx >= 0:
+				companion_selected_index = tab_idx
+			_sync_primary_companion()
+			_ensure_companion_inventory_state()
+			var cname := str(companion.get("name", "同行者"))
+			var citems: Array = companion.get("items", [])
+			var cws: Array = companion.get("weapons", [])
+			var cars: Array = companion.get("armors", [])
+			var ceq: Dictionary = companion.get("equipment", {})
+			var cmax := int(companion.get("max_item_slots", 8))
+			var ceqw := str(ceq.get("weapon", companion.get("equipped_weapon", "unarmed")))
+			var ceq_head := str(ceq.get("armor_head", ""))
+			var ceq_body := str(ceq.get("armor_body", ""))
+
+			var comp_sec: VBoxContainer = _make_section.call("同行者：%s" % cname, Color("#a8dadc"))
+			if companions.size() > 1:
+				var sel_row := HBoxContainer.new()
+				sel_row.add_theme_constant_override("separation", 8)
+				var sel_info := Label.new()
+				sel_info.text = "同行者管理（%d/%d）：%s" % [companion_selected_index + 1, companions.size(), cname]
+				sel_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				sel_info.add_theme_font_size_override("font_size", 14)
+				sel_info.add_theme_color_override("font_color", Color("#dce6ef"))
+				sel_row.add_child(sel_info)
+				var prev_btn := Button.new()
+				prev_btn.text = "上一位"
+				prev_btn.custom_minimum_size = Vector2(84, 34)
+				_style_button(prev_btn, Color("#4f7899"))
+				prev_btn.pressed.connect(func():
+					companion_selected_index = (companion_selected_index - 1 + companions.size()) % companions.size()
+					_sync_primary_companion()
+					_show_weapon_panel()
+				)
+				sel_row.add_child(prev_btn)
+				var next_btn := Button.new()
+				next_btn.text = "下一位"
+				next_btn.custom_minimum_size = Vector2(84, 34)
+				_style_button(next_btn, Color("#4f7899"))
+				next_btn.pressed.connect(func():
+					companion_selected_index = (companion_selected_index + 1) % companions.size()
+					_sync_primary_companion()
+					_show_weapon_panel()
+				)
+				sel_row.add_child(next_btn)
+				comp_sec.add_child(sel_row)
+			_add_info.call(comp_sec, "HP %d/%d  SAN %d/%d  物品欄 %d/%d" % [int(companion.get("hp",0)), int(companion.get("max_hp",0)), int(companion.get("san",0)), int(companion.get("max_san",0)), citems.size(), cmax], Color("#dce6ef"), 14)
+			var cwname := _weapon_display_name(ceqw)
+			_add_info.call(comp_sec, "武器：%s" % cwname)
+			if ceq_body == "":
+				_add_info.call(comp_sec, "身體護甲：（空）")
+			else:
+				var cab := _get_armor(ceq_body)
+				_add_info.call(comp_sec, "身體護甲：%s（護甲值 %d）" % [str(cab.get("name", ceq_body)), int(cab.get("armor",0))] if not cab.is_empty() else "身體護甲：%s" % ceq_body)
+			if ceq_head == "":
+				_add_info.call(comp_sec, "頭部護甲：（空）")
+			else:
+				var cah := _get_armor(ceq_head)
+				_add_info.call(comp_sec, "頭部護甲：%s（護甲值 %d）" % [str(cah.get("name", ceq_head)), int(cah.get("armor",0))] if not cah.is_empty() else "頭部護甲：%s" % ceq_head)
+
+			_add_info.call(comp_sec, "— 持有武器 —", Color("#7aa2b8"), 14)
+			for wid in cws:
+				var w := _get_weapon(str(wid))
+				if w.is_empty(): continue
+				var wid_s := str(wid)
+				var is_eq := wid_s == ceqw
+				var row := HBoxContainer.new()
+				row.add_theme_constant_override("separation", 8)
+				comp_sec.add_child(row)
+				var info_v := VBoxContainer.new()
+				info_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				row.add_child(info_v)
+				_add_info.call(info_v, "%s%s" % [str(w.get("name","")), "（已裝備）" if is_eq else ""], Color("#ffd166") if is_eq else Color("#dce6ef"), 14)
+				var eqb := Button.new()
+				eqb.text = "已裝備" if is_eq else "裝備"
+				eqb.disabled = is_eq or (not can_switch)
+				eqb.custom_minimum_size = Vector2(72, 32)
+				_style_button(eqb, Color("#5f8f5b") if not is_eq else Color("#555555"))
+				eqb.pressed.connect(func(id=wid_s): _companion_equip_weapon(id))
+				row.add_child(eqb)
+				var takeb := Button.new()
+				takeb.text = "給主角"
+				var can_take_w := (not is_eq) and (wid_s != "unarmed")
+				takeb.disabled = not can_take_w
+				takeb.custom_minimum_size = Vector2(72, 32)
+				_style_button(takeb, Color("#4f7899") if can_take_w else Color("#555555"))
+				takeb.pressed.connect(func(id=wid_s): _transfer_item_companion_to_player(id))
+				row.add_child(takeb)
+
+			_add_info.call(comp_sec, "— 持有防具 —", Color("#c9a86a"), 14)
+			if cars.is_empty():
+				_add_info.call(comp_sec, "（無）", Color("#adb5bd"), 13)
+			for aid in cars:
+				var a := _get_armor(str(aid))
+				if a.is_empty(): continue
+				var aid_s := str(aid)
+				var eq_slot := ""
+				if aid_s == ceq_head: eq_slot = "head"
+				elif aid_s == ceq_body: eq_slot = "body"
+				var is_eq_a := eq_slot != ""
+				var eq_label := ""
+				if eq_slot == "head": eq_label = "（已裝備-頭部）"
+				elif eq_slot == "body": eq_label = "（已裝備-身體）"
+				var row_a := HBoxContainer.new()
+				row_a.add_theme_constant_override("separation", 8)
+				comp_sec.add_child(row_a)
+				var info_a := VBoxContainer.new()
+				info_a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				row_a.add_child(info_a)
+				_add_info.call(info_a, "%s%s 護甲:%d" % [str(a.get("name","")), eq_label, int(a.get("armor",0))], Color("#ffd166") if is_eq_a else Color("#dce6ef"), 14)
+				var eqab := Button.new()
+				eqab.text = "已裝備" if is_eq_a else "裝備"
+				eqab.disabled = is_eq_a or (not can_switch)
+				eqab.custom_minimum_size = Vector2(72, 32)
+				_style_button(eqab, Color("#5f8f5b") if not is_eq_a else Color("#555555"))
+				eqab.pressed.connect(func(id=aid_s): _companion_equip_armor(id))
+				row_a.add_child(eqab)
+				var unb := Button.new()
+				unb.text = "卸下"
+				unb.disabled = (not is_eq_a) or (not can_switch)
+				unb.custom_minimum_size = Vector2(56, 32)
+				_style_button(unb, Color("#8a5a5a") if is_eq_a else Color("#555555"))
+				unb.pressed.connect(func(s=eq_slot): _companion_equip_armor("", s))
+				row_a.add_child(unb)
+				var takeab := Button.new()
+				takeab.text = "給主角"
+				takeab.disabled = is_eq_a
+				takeab.custom_minimum_size = Vector2(72, 32)
+				_style_button(takeab, Color("#4f7899") if not is_eq_a else Color("#555555"))
+				takeab.pressed.connect(func(id=aid_s): _transfer_item_companion_to_player(id))
+				row_a.add_child(takeab)
+
+			_add_info.call(comp_sec, "— 物品欄 —", Color("#b497d6"), 14)
+			if citems.is_empty():
+				_add_info.call(comp_sec, "（空）", Color("#adb5bd"), 13)
+			else:
+				for i in range(citems.size()):
+					var iid := str(citems[i])
+					var row_i := HBoxContainer.new()
+					row_i.add_theme_constant_override("separation", 8)
+					comp_sec.add_child(row_i)
+					var info_i := VBoxContainer.new()
+					info_i.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+					row_i.add_child(info_i)
+					var is_key_item := _is_key_progress_item(iid)
+					var iname := _item_display_name_any(iid)
+					if is_key_item: iname += "（關鍵物品）"
+					_add_info.call(info_i, iname, Color("#f4d35e") if is_key_item else Color("#dce6ef"), 14)
+					var takei := Button.new()
+					takei.text = "不可交換" if is_key_item else "給主角"
+					takei.disabled = is_key_item
+					takei.custom_minimum_size = Vector2(84, 32)
+					_style_button(takei, Color("#555555") if is_key_item else Color("#4f7899"))
+					if not is_key_item:
+						takei.pressed.connect(func(id=iid): _transfer_item_companion_to_player(id))
+					row_i.add_child(takei)
 
 	var close_btn := Button.new()
 	close_btn.text = "關閉視窗"
@@ -5066,6 +5517,10 @@ func _shop_profile_for_location(lm_id: String) -> Dictionary:
 		"convenience_store_24": {"name":"24小時便利店", "items":["lighter_matches","notebook_pencil","whiskey_flask","bandage","antiseptic","flashlight","smelling_salts"]},
 		"nightowl_black_market": {"name":"黑市暗巷", "items":["whiskey_flask","bandage","antiseptic","flashlight","smelling_salts","lockpicks","crowbar","knuckle_duster"]},
 		"old_oak_pharmacy": {"name":"老橡樹藥局", "items":["first_aid_kit","antiseptic","smelling_salts","bandage"]},
+		"test_weapon_shop": {"name":"免費武器商", "free": true, "items":["small_knife","scalpel","large_knife","large_club","police_baton","stun_gun","chainsaw","revolver_38_9mm","auto_pistol_45","rifle_30_06","shotgun_12_pump","tommy_gun","molotov","hand_grenade","dynamite","pistol_22_short","revolver_32","revolver_357_magnum","revolver_44_magnum","desert_eagle_50ae","rifle_22_bolt","winchester_m1894","lee_enfield_303","elephant_gun_585","m16a2","ak47","barrett_m82","shotgun_sawed_off_12","shotgun_20","shotgun_16","shotgun_10","benelli_m3","mp5","uzi","bar","browning_m1917a1","gatling_1882","bow","crossbow","throwing_knife","throwing_spear","flamethrower","law_rpg7","brass_knuckles","bullwhip","burning_torch","blackjack","hatchet_sickle","knife_medium","garrote","nunchaku","spear","thrown_rock","shuriken","derringer_25","luger_p08","revolver_45","martini_henry_45","moran_air_rifle","shotgun_12_2b","bergmann_mp18","bren_gun","lewis_gun","vickers_303"]},
+		"test_item_shop": {"name":"免費道具商", "free": true, "items":[
+			"first_aid_kit","antiseptic","smelling_salts","bandage","flashlight","kerosene_lamp","lighter_matches","crowbar","lockpick_set","camera","notebook_pencil","magnifying_glass","rope_grappling_hook","whiskey_flask","thick_winter_coat","ww1_helmet","leather_jacket","glass_cutter_suction","binoculars","disguise_kit","fishing_gear","climbing_gear","fake_id_documents","handcuffs","signal_mirror","chemistry_set","pocket_watch"
+		]},
 	}
 	var p: Dictionary = profiles.get(lm_id, {})
 	if p.is_empty():
@@ -5078,6 +5533,7 @@ func _current_shop_profile() -> Dictionary:
 func _shop_catalog() -> Array:
 	var prof := _current_shop_profile()
 	var ids: Array = prof.get("items", [])
+	var is_free := bool(prof.get("free", false))
 	var defaults := {
 		"flashlight":30,"kerosene_lamp":40,"lighter_matches":10,"crowbar":25,"lockpick_set":250,"camera":200,
 		"first_aid_kit":60,"notebook_pencil":5,"magnifying_glass":30,"rope_grappling_hook":40,"whiskey_flask":20,
@@ -5094,7 +5550,9 @@ func _shop_catalog() -> Array:
 				continue
 		if int(d.get("price", 0)) <= 0 and defaults.has(id):
 			d["price"] = int(defaults[id])
-		if int(d.get("price", 0)) <= 0:
+		if is_free:
+			d["price"] = 0
+		elif int(d.get("price", 0)) <= 0:
 			continue
 		out.append(d)
 	return out
@@ -5124,18 +5582,24 @@ func _show_shop_buy() -> void:
 		return
 	_ensure_investigator_finances()
 	_clear_choices()
-	_log("[b]%s - 購買物品[/b]（現金 $%d）" % [str(prof.get("name","商店")), _cash()])
+	var _is_free_shop := bool(prof.get("free", false))
+	if _is_free_shop:
+		_log("[b]%s - 免費補給（點選即可取得）[/b]" % str(prof.get("name","商店")))
+	else:
+		_log("[b]%s - 購買物品[/b]（現金 $%d）" % [str(prof.get("name","商店")), _cash()])
 	for item in _shop_catalog():
 		var id := str(item.get("id", ""))
 		var nm := str(item.get("name", id))
 		var price := int(item.get("price", 0))
 		var kind := str(item.get("kind", "gear"))
-		var label := "%s - $%d" % [nm, price]
-		var can_buy := _cash() >= price
-		_add_choice(label, func(iid=id, ip=price, ik=kind, inm=nm):
-			if not _spend_cash(ip, "購買 %s" % inm):
-				_show_shop_buy()
-				return
+		var is_free_shop := bool(prof.get("free", false))
+		var label := ("%s - 免費" % nm) if is_free_shop else ("%s - $%d" % [nm, price])
+		var can_buy := true if is_free_shop else _cash() >= price
+		_add_choice(label, func(iid=id, ip=price, ik=kind, inm=nm, free_shop=is_free_shop):
+			if not free_shop:
+				if not _spend_cash(ip, "購買 %s" % inm):
+					_show_shop_buy()
+					return
 			var ok := false
 			if ik == "weapon":
 				ok = _grant_weapon(iid)
@@ -5148,7 +5612,8 @@ func _show_shop_buy() -> void:
 					if ok:
 						_log("[color=#90be6d]獲得裝備/道具：%s[/color]" % _item_display_name_any(iid))
 			if not ok:
-				_add_cash(ip, "購買失敗退款（%s）" % inm)
+				if not free_shop:
+					_add_cash(ip, "購買失敗退款(%s)" % inm)
 			_show_shop_buy()
 		, not can_buy, -1, "", [], Color("#5f8f5b"))
 	_add_choice("返回商店", func(): _show_shop(current_shop_location_id), false, -1, "", [], Color("#6b7a4f"))
@@ -5459,6 +5924,8 @@ func _start_game_with_current_investigator() -> void:
 			eq["armor_body"] = "thick_winter_coat"
 			investigator["equipment"] = eq
 	_build_event_queue()
+	if selected_scenario_id == "combat_test_range":
+		_spawn_combat_test_companions()
 	_log_with_portrait(_get_investigator_portrait(), "[b]調查開始[/b]\n%s（%s）進入劇本《%s》。" % [str(investigator.get("name","")), str(investigator.get("occupation_name","")), str(_get_scenario().get("name",""))])
 	_update_status()
 	_next_event()
@@ -6893,6 +7360,9 @@ func _start_game() -> void:
 		_log_with_portrait(_get_investigator_portrait(), "[b]調查開始[/b]\n%s（%s）在夢境中墜入一座幽暗森林。四周被無形結界封鎖，遠方可見一座腐朽的古舊神社。尋找散落的神社信物，交給本殿的哆來咪·蘇伊特，才能從這場幽夢中逃離。" % [investigator["name"], investigator["occupation_name"]])
 	elif selected_scenario_id == "whispers_fogport_drug":
 		_log_with_portrait(_get_investigator_portrait(), "[b]調查開始[/b]\n%s（%s）抵達夜梟鎮。急診醫師艾琳·卡特委託你追查名為「蒼白之露」的異常藥物與靜謐之家教團。你必須在滿月儀式前取得樣本、保護關鍵證人，並阻止夢境侵蝕吞沒整座小鎮。" % [investigator["name"], investigator["occupation_name"]])
+	elif selected_scenario_id == "combat_test_range":
+		_log_with_portrait(_get_investigator_portrait(), "[b]測試劇本開始[/b]\n%s（%s）進入戰鬥測試場。這裡有 3 名測試隊友、可重複戰鬥的場地，以及免費武器商/道具商與恢復場所。" % [investigator["name"], investigator["occupation_name"]])
+		_spawn_combat_test_companions()
 	else:
 		_log_with_portrait(_get_investigator_portrait(), "[b]調查開始[/b]\n%s（%s）進入劇本《%s》。你必須調查異象，找出真相，並活著離開。" % [investigator["name"], investigator["occupation_name"], sc_name])
 	_update_status()
@@ -6980,10 +7450,52 @@ func _daily_recovery_tick() -> void:
 			companion["hp"] = mini(cmax, chp + 1)
 			_log("每日恢復：%s HP +1（%d/%d）。" % [str(companion.get("name","同行者")), int(companion.get("hp",0)), cmax])
 
+func _refresh_hud_party_status() -> void:
+	if hud_party_box == null:
+		return
+	for c in hud_party_box.get_children():
+		c.queue_free()
+	if investigator.is_empty():
+		return
+	var entries: Array = []
+	entries.append({"name":str(investigator.get("name","調查員")), "hp":int(investigator.get("hp",0)), "max_hp":maxi(1,int(investigator.get("max_hp",1))), "color":Color("#6ec6ff")})
+	for c0 in _combat_party_for_distance():
+		var cd: Dictionary = c0
+		entries.append({"name":str(cd.get("name","同行者")), "hp":int(cd.get("hp",0)), "max_hp":maxi(1,int(cd.get("max_hp",1))), "color":Color("#90be6d")})
+	for e0 in entries:
+		var e: Dictionary = e0
+		var card := VBoxContainer.new()
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.add_theme_constant_override("separation", 2)
+		hud_party_box.add_child(card)
+		var lbl := Label.new()
+		lbl.text = "%s  HP %d/%d" % [str(e.get("name","")), int(e.get("hp",0)), int(e.get("max_hp",1))]
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.add_theme_font_size_override("font_size", 13)
+		lbl.add_theme_color_override("font_color", e.get("color", Color("#dce6ef")))
+		card.add_child(lbl)
+		var bar := ProgressBar.new()
+		bar.custom_minimum_size = Vector2(0, 12)
+		bar.max_value = int(e.get("max_hp",1))
+		bar.value = clamp(int(e.get("hp",0)), 0, int(e.get("max_hp",1)))
+		bar.show_percentage = false
+		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var hp_bg := StyleBoxFlat.new()
+		hp_bg.bg_color = Color(0.0, 0.0, 0.0, 0.95)
+		hp_bg.set_corner_radius_all(2)
+		bar.add_theme_stylebox_override("background", hp_bg)
+		var hp_fill := StyleBoxFlat.new()
+		hp_fill.bg_color = _hp_bar_color(int(e.get("hp",0)), int(e.get("max_hp",1)))
+		hp_fill.set_corner_radius_all(2)
+		bar.add_theme_stylebox_override("fill", hp_fill)
+		card.add_child(bar)
+
 func _update_status() -> void:
 	if investigator.is_empty():
 		status_label.text = _format_game_time()
+		_refresh_hud_party_status()
 		return
+	_refresh_hud_party_status()
 	var body_armor_val := _current_armor_value("physical", "body")
 	var head_armor_val := _current_armor_value("physical", "head")
 	var armor_parts: Array[String] = []
@@ -7266,15 +7778,33 @@ func _normalize_companion(c: Dictionary) -> Dictionary:
 func _ensure_companion_complete() -> void:
 	if companion.is_empty():
 		return
+	var cid := str(companion.get("id", ""))
 	companion = _normalize_companion(companion)
-	if not companions.is_empty() and companion_selected_index >= 0 and companion_selected_index < companions.size():
+	var wrote := false
+	if cid != "":
+		for i in range(companions.size()):
+			if str((companions[i] as Dictionary).get("id", "")) == cid:
+				companions[i] = companion
+				companion_selected_index = i
+				wrote = true
+				break
+	if not wrote and not companions.is_empty() and companion_selected_index >= 0 and companion_selected_index < companions.size():
 		companions[companion_selected_index] = companion
 
 func _ensure_companion_inventory_state() -> void:
 	if companion.is_empty():
 		return
+	var cid := str(companion.get("id", ""))
 	companion = _normalize_companion(companion)
-	if not companions.is_empty() and companion_selected_index >= 0 and companion_selected_index < companions.size():
+	var wrote := false
+	if cid != "":
+		for i in range(companions.size()):
+			if str((companions[i] as Dictionary).get("id", "")) == cid:
+				companions[i] = companion
+				companion_selected_index = i
+				wrote = true
+				break
+	if not wrote and not companions.is_empty() and companion_selected_index >= 0 and companion_selected_index < companions.size():
 		companions[companion_selected_index] = companion
 
 func _companion_items() -> Array:
@@ -7381,6 +7911,26 @@ func _is_player_item_equipped(item_id: String) -> bool:
 		return true
 	var eq: Dictionary = investigator.get("equipment", {})
 	return str(eq.get("armor_head", "")) == item_id or str(eq.get("armor_body", "")) == item_id
+
+func _transfer_item_player_to_companion_to_id(item_id: String, cid: String) -> bool:
+	var target_idx := -1
+	for i in range(companions.size()):
+		if str((companions[i] as Dictionary).get("id", "")) == cid:
+			target_idx = i
+			break
+	if target_idx < 0:
+		return false
+	var prev_idx := companion_selected_index
+	companion_selected_index = target_idx
+	companion = companions[target_idx]
+	var ok := _transfer_item_player_to_companion(item_id)
+	# restore previous primary selection
+	if prev_idx >= 0 and prev_idx < companions.size():
+		companion_selected_index = prev_idx
+		companion = companions[prev_idx]
+	else:
+		_sync_primary_companion()
+	return ok
 
 func _transfer_item_player_to_companion(item_id: String) -> bool:
 	if companion.is_empty(): return false
@@ -7977,6 +8527,914 @@ func _companion_lose_hp(amount: int, reason: String, damage_type: String = "phys
 			_log("[color=#f4a261]%s 無法繼續戰鬥，只能暫時撤離。[/color]" % str(companion.get("name","同伴")))
 	_update_status()
 
+
+func _combat_scale() -> float:
+	return COMBAT_SCALE_BASE * clampf(_combat_zoom, COMBAT_MIN_ZOOM, COMBAT_MAX_ZOOM)
+
+func _combat_world_to_screen(p: Vector2) -> Vector2:
+	return _combat_pan + p * _combat_scale()
+
+func _combat_screen_to_world(p: Vector2) -> Vector2:
+	var sc := _combat_scale()
+	if sc <= 0.001:
+		return Vector2.ZERO
+	return (p - _combat_pan) / sc
+
+func _combat_clamp_to_field(p: Vector2, margin: float = 1.0) -> Vector2:
+	return Vector2(clampf(p.x, margin, COMBAT_FIELD_YARDS - margin), clampf(p.y, margin, COMBAT_FIELD_YARDS - margin))
+
+func _combat_unit_pos(key: String) -> Vector2:
+	var pos: Dictionary = combat_state.get("unit_pos", {})
+	var v = pos.get(key, null)
+	if v is Vector2:
+		return v
+	return Vector2(-1, -1)
+
+func _combat_set_unit_pos(key: String, p: Vector2) -> void:
+	var pos: Dictionary = combat_state.get("unit_pos", {})
+	pos[key] = _combat_clamp_to_field(p)
+	combat_state["unit_pos"] = pos
+
+func _combat_unit_cell(key: String) -> Vector2:
+	# compatibility name
+	return _combat_unit_pos(key)
+
+func _combat_set_unit_cell(key: String, cell) -> void:
+	if cell is Vector2:
+		_combat_set_unit_pos(key, cell)
+
+func _combat_cell_distance(a, b) -> float:
+	var va: Vector2 = a if a is Vector2 else _combat_unit_pos(str(a))
+	var vb: Vector2 = b if b is Vector2 else _combat_unit_pos(str(b))
+	if va.x < 0 or vb.x < 0:
+		return 9999.0
+	return va.distance_to(vb)
+
+func _combat_calc_mov(attrs: Dictionary, explicit_mov: int = 0, age: int = 0) -> int:
+	var mov := explicit_mov
+	if mov <= 0:
+		var str_v := int(attrs.get("STR", 50))
+		var dex_v := int(attrs.get("DEX", 50))
+		var siz_v := int(attrs.get("SIZ", 50))
+		if str_v < siz_v and dex_v < siz_v:
+			mov = 7
+		elif str_v >= siz_v and dex_v >= siz_v:
+			mov = 9
+		else:
+			mov = 8
+	if age >= 40:
+		mov -= 1 + int((age - 40) / 10)
+	return clampi(mov, 1, 20)
+
+func _combat_actor_mov_for_key(key: String) -> int:
+	var data: Dictionary = {}
+	if key == "player":
+		data = investigator
+	elif key.begins_with("ally:"):
+		data = _get_companion_by_id(key.trim_prefix("ally:"))
+	elif key.begins_with("enemy:"):
+		var idx := int(key.trim_prefix("enemy:"))
+		var enemies: Array = combat_state.get("enemies", [])
+		if idx >= 0 and idx < enemies.size() and enemies[idx] is Dictionary:
+			data = enemies[idx]
+	var attrs: Dictionary = data.get("attrs", {})
+	return _combat_calc_mov(attrs, int(data.get("mov", 0)), int(data.get("age", 0)))
+
+func _combat_actor_move_max(key: String) -> int:
+	return _combat_actor_mov_for_key(key)
+
+func _combat_actor_move_left(key: String) -> float:
+	var mv: Dictionary = combat_state.get("unit_move_left", {})
+	return maxf(0.0, float(mv.get(key, 0.0)))
+
+func _combat_set_actor_move_left(key: String, value: float) -> void:
+	var mv: Dictionary = combat_state.get("unit_move_left", {})
+	mv[key] = maxf(0.0, float(value))
+	combat_state["unit_move_left"] = mv
+
+func _combat_reset_move_for_actor(actor: Dictionary) -> void:
+	var key := _combat_unit_key_for_actor(actor)
+	if key == "":
+		return
+	_combat_set_actor_move_left(key, float(_combat_actor_move_max(key)))
+	var dis: Dictionary = combat_state.get("disengaged_keys", {})
+	dis.erase(key)
+	combat_state["disengaged_keys"] = dis
+
+
+func _combat_in_melee_range(key: String) -> bool:
+	var p := _combat_unit_pos(key)
+	if p.x < 0:
+		return false
+	if key.begins_with("enemy:"):
+		var targets: Array = ["player"]
+		for c in _combat_party_for_distance():
+			if c is Dictionary:
+				targets.append("ally:" + str((c as Dictionary).get("id","")))
+		for ak in targets:
+			var ak2 := str(ak)
+			if not _combat_unit_key_alive(ak2):
+				continue
+			var ap := _combat_unit_pos(ak2)
+			if ap.x >= 0 and p.distance_to(ap) <= 2.2:
+				return true
+		return false
+	# party member: threatened by any enemy
+	var enemies: Array = combat_state.get("enemies", [])
+	for i in range(enemies.size()):
+		var ek := "enemy:%d" % i
+		if not _combat_unit_key_alive(ek):
+			continue
+		var ep := _combat_unit_pos(ek)
+		if ep.x >= 0 and p.distance_to(ep) <= 2.2:
+			return true
+	return false
+
+func _combat_move_leaves_melee(key: String, dest: Vector2) -> bool:
+	var origin := _combat_unit_pos(key)
+	if origin.x < 0:
+		return false
+	if key.begins_with("enemy:"):
+		var targets: Array = ["player"]
+		for c in _combat_party_for_distance():
+			if c is Dictionary:
+				targets.append("ally:" + str((c as Dictionary).get("id","")))
+		for ak in targets:
+			var ak2 := str(ak)
+			if not _combat_unit_key_alive(ak2):
+				continue
+			var ap := _combat_unit_pos(ak2)
+			if ap.x < 0:
+				continue
+			if origin.distance_to(ap) <= 2.2 and dest.distance_to(ap) > 2.2:
+				return true
+		return false
+	var enemies: Array = combat_state.get("enemies", [])
+	for i in range(enemies.size()):
+		var ek := "enemy:%d" % i
+		if not _combat_unit_key_alive(ek):
+			continue
+		var ep := _combat_unit_pos(ek)
+		if ep.x < 0:
+			continue
+		if origin.distance_to(ep) <= 2.2 and dest.distance_to(ep) > 2.2:
+			return true
+	return false
+
+func _combat_try_disengage_for_move(key: String) -> bool:
+	var name_s := str(_combat_unit_info(key).get("name", "??"))
+	var dodge_skill := 30
+	if key == "player":
+		dodge_skill = _skill_value("??")
+	elif key.begins_with("ally:"):
+		dodge_skill = _companion_skill_value_from_data(_combat_actor_data_for_key(key), "閃避")
+	else:
+		dodge_skill = int(_combat_actor_data_for_key(key).get("dodge_skill", 30))
+	dodge_skill = clampi(dodge_skill, 1, 99)
+	var roll := rng.randi_range(1, 100)
+	if roll <= dodge_skill:
+		_log("[color=#90be6d]%s 脫離近戰（閃避 %d%%，擲骰 %d）成功。[/color]" % [name_s, dodge_skill, roll])
+		return true
+	_log("[color=#f4a261]%s 試圖脫離近戰（閃避 %d%%，擲骰 %d）失敗，被牽制。[/color]" % [name_s, dodge_skill, roll])
+	return false
+
+func _combat_pos_blocked(p: Vector2, ignore_key: String = "") -> bool:
+	if p.x < 0.0 or p.y < 0.0 or p.x > COMBAT_FIELD_YARDS or p.y > COMBAT_FIELD_YARDS:
+		return true
+	var pos: Dictionary = combat_state.get("unit_pos", {})
+	for k in pos.keys():
+		var ks := str(k)
+		if ks == ignore_key:
+			continue
+		if not _combat_unit_key_alive(ks):
+			continue
+		var op := _combat_unit_pos(ks)
+		if op.x >= 0 and op.distance_to(p) < COMBAT_TOKEN_COLLISION_YARDS * 2.0:
+			return true
+	return false
+
+func _combat_unit_at_pos(p: Vector2, radius: float) -> String:
+	var best := ""
+	var best_d := radius + 0.001
+	for k0 in _combat_all_unit_keys():
+		var k := str(k0)
+		if not _combat_unit_key_alive(k):
+			continue
+		var up := _combat_unit_pos(k)
+		if up.x < 0:
+			continue
+		var d := up.distance_to(p)
+		if d <= best_d:
+			best_d = d
+			best = k
+	return best
+
+func _combat_all_unit_keys() -> Array:
+	var keys: Array = ["player"]
+	for a0 in _combat_party_for_distance():
+		if a0 is Dictionary:
+			keys.append("ally:" + str((a0 as Dictionary).get("id", "")))
+	var enemies: Array = combat_state.get("enemies", [])
+	for i in range(enemies.size()):
+		keys.append("enemy:%d" % i)
+	return keys
+
+func _combat_unit_key_alive(key: String) -> bool:
+	if key == "player":
+		return int(investigator.get("hp", 0)) > 0
+	if key.begins_with("ally:"):
+		var c := _get_companion_by_id(key.trim_prefix("ally:"))
+		return not c.is_empty() and int(c.get("hp", 0)) > 0
+	if key.begins_with("enemy:"):
+		var idx := int(key.trim_prefix("enemy:"))
+		var enemies: Array = combat_state.get("enemies", [])
+		if idx >= 0 and idx < enemies.size() and enemies[idx] is Dictionary:
+			return int((enemies[idx] as Dictionary).get("hp", 0)) > 0
+	return false
+
+func _combat_unit_info(key: String) -> Dictionary:
+	if key == "player":
+		return {"name": str(investigator.get("name", "調查員")), "hp": int(investigator.get("hp", 0)), "max_hp": int(investigator.get("max_hp", 1)), "team": "player", "portrait": _portrait_for_character(investigator), "initial": str(investigator.get("name", "調")).substr(0,1)}
+	if key.begins_with("ally:"):
+		var c := _get_companion_by_id(key.trim_prefix("ally:"))
+		if c.is_empty():
+			return {}
+		return {"name": str(c.get("name", "同行者")), "hp": int(c.get("hp", 0)), "max_hp": int(c.get("max_hp", 1)), "team": "player", "portrait": str(c.get("portrait", "")), "initial": str(c.get("name", "同")).substr(0,1)}
+	if key.begins_with("enemy:"):
+		var idx := int(key.trim_prefix("enemy:"))
+		var enemies: Array = combat_state.get("enemies", [])
+		if idx >= 0 and idx < enemies.size() and enemies[idx] is Dictionary:
+			var e: Dictionary = enemies[idx]
+			return {"name": str(e.get("name", "??")), "hp": int(e.get("hp", 0)), "max_hp": int(e.get("max_hp", 1)), "team": "enemy", "portrait": str(e.get("portrait", "")), "initial": str(e.get("name", "?")).substr(0,1)}
+	return {}
+
+func _combat_weapon_range_yards_simple(weapon: Dictionary, actor: Dictionary = {}) -> float:
+	var r := str(weapon.get("base_range", "接觸")).strip_edges()
+	# touch/melee: adjacent (1 grid = 2 yards)
+	if r == "接觸" or r == "":
+		return 2.0
+	if r.find("STR/5") != -1:
+		var sstr := int(actor.get("attrs", {}).get("STR", investigator.get("attrs", {}).get("STR", 50)))
+		return maxf(1.0, float(sstr) / 5.0)
+	# take first number
+	var num := ""
+	var found := false
+	for ch in r:
+		if (ch >= "0" and ch <= "9") or (ch == "." and found):
+			num += ch
+			found = true
+		elif found:
+			break
+	if num != "":
+		return maxf(1.0, float(num))
+	return 10.0
+
+func _combat_range_band_info(weapon: Dictionary, actor: Dictionary, dist_yards: float) -> Dictionary:
+	var wcat := str(weapon.get("category", "melee"))
+	var r := str(weapon.get("base_range", "接觸")).strip_edges()
+	var is_thrown := (wcat == "throwing" or wcat == "explosive" or str(weapon.get("skill", "")) == "投擲" or r.find("STR/5") != -1)
+	var is_explosive := bool(weapon.get("explosive", false)) or wcat == "explosive"
+	var dmg_expr := str(weapon.get("damage", "1D3+DB"))
+	if r == "接觸" or r == "":
+		var in_reach := dist_yards <= 2.0
+		return {"in_range": in_reach, "required_level": 1, "band": "接觸" if in_reach else "過遠", "damage_expr": dmg_expr, "point_blank": false, "base_yards": 2.0, "max_yards": 2.0, "dist_yards": dist_yards, "is_thrown": is_thrown, "is_explosive": is_explosive}
+	if r.find("/") != -1:
+		var rparts := r.replace("碼", "").replace("m", "").split("/")
+		var b0 := float(int(rparts[0].strip_edges())) if rparts.size() > 0 else 10.0
+		var b1 := float(int(rparts[1].strip_edges())) if rparts.size() > 1 else b0 * 2.0
+		var b2 := float(int(rparts[2].strip_edges())) if rparts.size() > 2 else b0 * 4.0
+		var dp := dmg_expr.replace("碼","").split("/")
+		var d0 := str(dp[0]).strip_edges()
+		var d1 := str(dp[1]).strip_edges() if dp.size() > 1 else d0
+		var d2 := str(dp[2]).strip_edges() if dp.size() > 2 else d1
+		if dist_yards <= b0:
+			return {"in_range": true, "required_level": 1, "band": "基本射程（%s）" % r, "damage_expr": d0, "point_blank": false, "base_yards": b0, "max_yards": b2, "dist_yards": dist_yards, "is_thrown": is_thrown, "is_explosive": is_explosive}
+		if dist_yards <= b1:
+			return {"in_range": true, "required_level": 2, "band": "中距離（困難）", "damage_expr": d1, "point_blank": false, "base_yards": b0, "max_yards": b2, "dist_yards": dist_yards, "is_thrown": is_thrown, "is_explosive": is_explosive}
+		if dist_yards <= b2:
+			return {"in_range": true, "required_level": 3, "band": "遠距離（極限）", "damage_expr": d2, "point_blank": false, "base_yards": b0, "max_yards": b2, "dist_yards": dist_yards, "is_thrown": is_thrown, "is_explosive": is_explosive}
+		return {"in_range": false, "required_level": 0, "band": "超出射程", "damage_expr": d2, "point_blank": false, "base_yards": b0, "max_yards": b2, "dist_yards": dist_yards, "is_thrown": is_thrown, "is_explosive": is_explosive}
+	var base_yards := _combat_weapon_range_yards_simple(weapon, actor)
+	var max_yards := base_yards * 4.0
+	var pb := (not is_thrown and not is_explosive and dist_yards <= maxf(1.0, float(int(actor.get("attrs", {}).get("DEX", 50))) / 15.0))
+	if dist_yards <= base_yards:
+		return {"in_range": true, "required_level": 1, "band": "基本射程（%d 碼）" % int(base_yards), "damage_expr": dmg_expr, "point_blank": pb, "base_yards": base_yards, "max_yards": max_yards, "dist_yards": dist_yards, "is_thrown": is_thrown, "is_explosive": is_explosive}
+	if dist_yards <= base_yards * 2.0:
+		return {"in_range": true, "required_level": 2, "band": "長距離（困難）", "damage_expr": dmg_expr, "point_blank": false, "base_yards": base_yards, "max_yards": max_yards, "dist_yards": dist_yards, "is_thrown": is_thrown, "is_explosive": is_explosive}
+	if dist_yards <= base_yards * 4.0:
+		return {"in_range": true, "required_level": 3, "band": "極限射程（極限）", "damage_expr": dmg_expr, "point_blank": false, "base_yards": base_yards, "max_yards": max_yards, "dist_yards": dist_yards, "is_thrown": is_thrown, "is_explosive": is_explosive}
+	return {"in_range": false, "required_level": 0, "band": "超出射程", "damage_expr": dmg_expr, "point_blank": false, "base_yards": base_yards, "max_yards": max_yards, "dist_yards": dist_yards, "is_thrown": is_thrown, "is_explosive": is_explosive}
+
+
+func _combat_build_ui() -> void:
+	if combat_overlay != null:
+		return
+	combat_overlay = PanelContainer.new()
+	combat_overlay.name = "CombatOverlay"
+	combat_overlay.position = Vector2(10, 8)
+	combat_overlay.size = Vector2(926, 704)
+	combat_overlay.visible = false
+	combat_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	combat_overlay.add_theme_stylebox_override("panel", _panel_style(Color("#0b1219"), Color("#4a6580"), 12, 1, true))
+	add_child(combat_overlay)
+	var cm := MarginContainer.new()
+	cm.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	cm.add_theme_constant_override("margin_left", 10)
+	cm.add_theme_constant_override("margin_right", 10)
+	cm.add_theme_constant_override("margin_top", 8)
+	cm.add_theme_constant_override("margin_bottom", 8)
+	combat_overlay.add_child(cm)
+	var root_v := VBoxContainer.new()
+	root_v.add_theme_constant_override("separation", 8)
+	cm.add_child(root_v)
+	var banner_panel := PanelContainer.new()
+	banner_panel.custom_minimum_size = Vector2(0, 48)
+	banner_panel.add_theme_stylebox_override("panel", _panel_style(Color("#131d28"), Color("#3f5c78"), 8, 1, false))
+	root_v.add_child(banner_panel)
+	var bm := MarginContainer.new()
+	bm.add_theme_constant_override("margin_left", 12)
+	bm.add_theme_constant_override("margin_right", 12)
+	bm.add_theme_constant_override("margin_top", 4)
+	bm.add_theme_constant_override("margin_bottom", 4)
+	banner_panel.add_child(bm)
+	var bh := HBoxContainer.new()
+	bh.add_theme_constant_override("separation", 8)
+	bm.add_child(bh)
+	combat_turn_portrait = TextureRect.new()
+	combat_turn_portrait.custom_minimum_size = Vector2(52, 52)
+	combat_turn_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	combat_turn_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	combat_turn_portrait.visible = false
+	bh.add_child(combat_turn_portrait)
+	var bv := VBoxContainer.new()
+	bv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bh.add_child(bv)
+	combat_banner_label = Label.new()
+	combat_banner_label.text = "戰鬥"
+	combat_banner_label.add_theme_font_size_override("font_size", 19)
+	combat_banner_label.add_theme_color_override("font_color", Color("#f1dfb4"))
+	bv.add_child(combat_banner_label)
+	combat_sub_label = Label.new()
+	combat_sub_label.text = ""
+	combat_sub_label.add_theme_font_size_override("font_size", 12)
+	combat_sub_label.add_theme_color_override("font_color", Color("#9fb3c8"))
+	bv.add_child(combat_sub_label)
+
+	var mid := HBoxContainer.new()
+	mid.add_theme_constant_override("separation", 8)
+	root_v.add_child(mid)
+	var field_panel := PanelContainer.new()
+	field_panel.add_theme_stylebox_override("panel", _panel_style(Color("#0a1017"), Color("#35506a"), 8, 1, false))
+	mid.add_child(field_panel)
+	var fm := MarginContainer.new()
+	fm.add_theme_constant_override("margin_left", 8)
+	fm.add_theme_constant_override("margin_right", 8)
+	fm.add_theme_constant_override("margin_top", 8)
+	fm.add_theme_constant_override("margin_bottom", 8)
+	field_panel.add_child(fm)
+	combat_field = Control.new()
+	combat_field.custom_minimum_size = Vector2(620, 430)
+	combat_field.size = Vector2(620, 430)
+	combat_field.mouse_filter = Control.MOUSE_FILTER_STOP
+	combat_field.clip_contents = true
+	combat_field.draw.connect(_combat_field_draw)
+	combat_field.gui_input.connect(_on_combat_field_input)
+	combat_field.mouse_exited.connect(func(): _combat_hover_pos = Vector2(-1,-1); if combat_field: combat_field.queue_redraw())
+	fm.add_child(combat_field)
+
+	var side := PanelContainer.new()
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	side.add_theme_stylebox_override("panel", _panel_style(Color("#111a24"), Color("#35506a"), 8, 1, false))
+	mid.add_child(side)
+	var sm := MarginContainer.new()
+	sm.add_theme_constant_override("margin_left", 10)
+	sm.add_theme_constant_override("margin_right", 10)
+	sm.add_theme_constant_override("margin_top", 8)
+	sm.add_theme_constant_override("margin_bottom", 8)
+	side.add_child(sm)
+	var sv := VBoxContainer.new()
+	sv.add_theme_constant_override("separation", 6)
+	sm.add_child(sv)
+	var lt := Label.new()
+	lt.text = "戰鬥紀錄"
+	lt.add_theme_font_size_override("font_size", 15)
+	lt.add_theme_color_override("font_color", Color("#f4d35e"))
+	sv.add_child(lt)
+	combat_hint_label = null
+	combat_combat_log = RichTextLabel.new()
+	combat_combat_log.bbcode_enabled = true
+	combat_combat_log.scroll_following = true
+	combat_combat_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	combat_combat_log.add_theme_font_size_override("normal_font_size", 13)
+	combat_combat_log.add_theme_color_override("default_color", UI_TEXT)
+	sv.add_child(combat_combat_log)
+
+	# party status under battlefield
+	var party_panel := PanelContainer.new()
+	party_panel.add_theme_stylebox_override("panel", _panel_style(Color("#111a24"), Color("#35506a"), 8, 1, false))
+	root_v.add_child(party_panel)
+	var pm := MarginContainer.new()
+	pm.add_theme_constant_override("margin_left", 10)
+	pm.add_theme_constant_override("margin_right", 10)
+	pm.add_theme_constant_override("margin_top", 6)
+	pm.add_theme_constant_override("margin_bottom", 6)
+	party_panel.add_child(pm)
+	combat_party_status_box = HBoxContainer.new()
+	combat_party_status_box.add_theme_constant_override("separation", 14)
+	combat_party_status_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pm.add_child(combat_party_status_box)
+
+func _combat_ui_show() -> void:
+	_combat_build_ui()
+	if combat_overlay == null:
+		return
+	combat_overlay.visible = true
+	_combat_hover_pos = Vector2(-1, -1)
+	_combat_dragging = false
+	_combat_drag_moved = false
+	if _combat_zoom <= 0.01:
+		_combat_zoom = COMBAT_MAX_ZOOM
+	if combat_field != null:
+		# center on party midpoint (fallback to field center)
+		var focus := _combat_unit_pos("player")
+		var sum := Vector2.ZERO
+		var cnt := 0
+		for k in ["player"]:
+			var p := _combat_unit_pos(k)
+			if p.x >= 0:
+				sum += p; cnt += 1
+		for a0 in _combat_party_for_distance():
+			var c: Dictionary = a0
+			var ak := "ally:" + str(c.get("id",""))
+			var ap := _combat_unit_pos(ak)
+			if ap.x >= 0:
+				sum += ap; cnt += 1
+		if cnt > 0:
+			focus = sum / float(cnt)
+		if focus.x < 0:
+			var fw := COMBAT_FIELD_YARDS * _combat_scale()
+			var fh := COMBAT_FIELD_YARDS * _combat_scale()
+			_combat_pan = Vector2((combat_field.size.x - fw) * 0.5, (combat_field.size.y - fh) * 0.5)
+		else:
+			var sc := _combat_scale()
+			_combat_pan = Vector2(combat_field.size.x * 0.5 - focus.x * sc, combat_field.size.y * 0.5 - focus.y * sc)
+		_combat_clamp_pan()
+	_combat_ui_refresh()
+
+func _combat_ui_hide() -> void:
+	if combat_overlay != null:
+		combat_overlay.visible = false
+	_combat_hover_pos = Vector2(-1, -1)
+	_combat_dragging = false
+	_combat_drag_moved = false
+
+func _combat_refresh_party_status() -> void:
+	if combat_party_status_box == null:
+		return
+	for c in combat_party_status_box.get_children():
+		c.queue_free()
+
+	var entries: Array = []
+	var php := int(investigator.get("hp", 0))
+	var pmax := maxi(1, int(investigator.get("max_hp", 1)))
+	entries.append({"name":"調查員", "hp":php, "max_hp":pmax, "ally":false})
+	for c0 in _combat_party_for_distance():
+		var cd: Dictionary = c0
+		entries.append({"name":str(cd.get("name","同行者")), "hp":int(cd.get("hp",0)), "max_hp":maxi(1,int(cd.get("max_hp",1))), "ally":true})
+
+	for e0 in entries:
+		var e: Dictionary = e0
+		var nm := str(e.get("name",""))
+		var hp := int(e.get("hp",0))
+		var mx := maxi(1, int(e.get("max_hp",1)))
+		var ratio := clampf(float(hp) / float(mx), 0.0, 1.0)
+		var down := hp <= 0
+
+		var card := VBoxContainer.new()
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.add_theme_constant_override("separation", 2)
+		combat_party_status_box.add_child(card)
+
+		var lbl := Label.new()
+		lbl.text = "%s  HP %d/%d%s" % [nm, hp, mx, "（倒地）" if down else ""]
+		lbl.add_theme_font_size_override("font_size", 13)
+		lbl.add_theme_color_override("font_color", Color("#f4a261") if down else (Color("#dce6ef") if not bool(e.get("ally",false)) else Color("#90be6d")))
+		card.add_child(lbl)
+
+		var bar := ProgressBar.new()
+		bar.custom_minimum_size = Vector2(0, 12)
+		bar.max_value = mx
+		bar.value = clamp(hp, 0, mx)
+		bar.show_percentage = false
+		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var hp_bg := StyleBoxFlat.new()
+		hp_bg.bg_color = Color(0.0, 0.0, 0.0, 0.95)
+		hp_bg.set_corner_radius_all(2)
+		bar.add_theme_stylebox_override("background", hp_bg)
+		var hp_fill := StyleBoxFlat.new()
+		hp_fill.bg_color = _hp_bar_color(hp, mx)
+		hp_fill.set_corner_radius_all(2)
+		bar.add_theme_stylebox_override("fill", hp_fill)
+		card.add_child(bar)
+
+func _combat_ui_refresh() -> void:
+	if not bool(combat_state.get("active", false)):
+		_combat_ui_hide()
+		return
+	_combat_refresh_party_status()
+	if combat_field != null:
+		combat_field.queue_redraw()
+	if combat_banner_label != null:
+		var actor := _combat_current_actor()
+		if not actor.is_empty():
+			var ainfo := _combat_unit_info(_combat_unit_key_for_actor(actor))
+			combat_banner_label.text = "第 %d 回合" % int(combat_state.get("round", 1))
+			var nm := str(ainfo.get("name", ""))
+			if nm != "":
+				combat_sub_label.text = "行動中：%s" % nm
+			if combat_turn_portrait != null:
+				var ppath := str(ainfo.get("portrait", ""))
+				var tex := _combat_get_texture(ppath)
+				if tex != null:
+					combat_turn_portrait.texture = tex
+					combat_turn_portrait.visible = true
+				else:
+					combat_turn_portrait.texture = null
+					combat_turn_portrait.visible = false
+		else:
+			if combat_turn_portrait != null:
+				combat_turn_portrait.visible = false
+	if combat_combat_log == null:
+		pass
+
+func _combat_clamp_pan() -> void:
+	if combat_field == null:
+		return
+	var s := _combat_scale()
+	var fw := COMBAT_FIELD_YARDS * s
+	var fh := COMBAT_FIELD_YARDS * s
+	var vw := combat_field.size.x
+	var vh := combat_field.size.y
+	var margin := 80.0
+	if fw <= vw:
+		_combat_pan.x = (vw - fw) * 0.5
+	else:
+		_combat_pan.x = clampf(_combat_pan.x, vw - fw - margin, margin)
+	if fh <= vh:
+		_combat_pan.y = (vh - fh) * 0.5
+	else:
+		_combat_pan.y = clampf(_combat_pan.y, vh - fh - margin, margin)
+
+func _combat_zoom_at(factor: float, screen_pos: Vector2) -> void:
+	var old_zoom := _combat_zoom
+	_combat_zoom = clampf(_combat_zoom * factor, COMBAT_MIN_ZOOM, COMBAT_MAX_ZOOM)
+	if is_equal_approx(old_zoom, _combat_zoom):
+		return
+	var old_scale := COMBAT_SCALE_BASE * old_zoom
+	var new_scale := COMBAT_SCALE_BASE * _combat_zoom
+	if old_scale <= 0.001:
+		return
+	var world_before := (screen_pos - _combat_pan) / old_scale
+	_combat_pan = screen_pos - world_before * new_scale
+	_combat_clamp_pan()
+	if combat_field != null:
+		combat_field.queue_redraw()
+
+
+func _on_combat_field_input(event: InputEvent) -> void:
+	if not bool(combat_state.get("active", false)):
+		return
+	if event is InputEventMouseMotion:
+		var mm := event as InputEventMouseMotion
+		if _combat_dragging:
+			if not _combat_drag_moved and mm.global_position.distance_to(_combat_drag_press_global) > 4.0:
+				_combat_drag_moved = true
+			if _combat_drag_moved:
+				_combat_pan = _combat_drag_start_pan + (mm.global_position - _combat_drag_press_global)
+				_combat_clamp_pan()
+				if combat_field: combat_field.queue_redraw()
+			return
+		var wp := _combat_screen_to_world(mm.position)
+		_combat_hover_pos = wp if (wp.x >= 0 and wp.x <= COMBAT_FIELD_YARDS and wp.y >= 0 and wp.y <= COMBAT_FIELD_YARDS) else Vector2(-1,-1)
+		if combat_field: combat_field.queue_redraw()
+		return
+	if event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.pressed:
+			_combat_zoom_at(1.1, mb.position); get_viewport().set_input_as_handled(); return
+		if mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.pressed:
+			_combat_zoom_at(1.0/1.1, mb.position); get_viewport().set_input_as_handled(); return
+		if mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed:
+			combat_state["target_mode"] = ""
+			_log("[color=#adb5bd]已取消目標選擇。[/color]")
+			_combat_ui_refresh(); get_viewport().set_input_as_handled(); return
+		if mb.button_index == MOUSE_BUTTON_LEFT:
+			if mb.pressed:
+				_combat_dragging = true
+				_combat_drag_moved = false
+				_combat_drag_press_global = mb.global_position
+				_combat_drag_start_pan = _combat_pan
+				get_viewport().set_input_as_handled(); return
+			else:
+				var was_drag := _combat_drag_moved
+				_combat_dragging = false
+				_combat_drag_moved = false
+				if was_drag:
+					get_viewport().set_input_as_handled(); return
+				var wp := _combat_screen_to_world(mb.position)
+				if wp.x >= 0 and wp.x <= COMBAT_FIELD_YARDS and wp.y >= 0 and wp.y <= COMBAT_FIELD_YARDS:
+					_combat_field_click(wp)
+				get_viewport().set_input_as_handled(); return
+
+func _combat_field_click(wp: Vector2) -> void:
+	var actor := _combat_current_actor()
+	if actor.is_empty():
+		return
+	var t := str(actor.get("type",""))
+	if t != "player" and t != "companion":
+		return
+	var key := _combat_unit_key_for_actor(actor)
+	if key == "":
+		return
+	var clicked_key := _combat_unit_at_pos(wp, COMBAT_TOKEN_RADIUS_YARDS + 0.4)
+	if clicked_key.begins_with("enemy:"):
+		var idx := int(clicked_key.trim_prefix("enemy:"))
+		# auto-approach in 2D if out of range (same reach rule as attack)
+		var actor_data := _combat_actor_data_for_key(key)
+		var w := _combat_actor_weapon(key)
+		var reach := _combat_weapon_reach(w, actor_data)
+		var target_pos := _combat_unit_pos(clicked_key)
+		var my_pos := _combat_unit_pos(key)
+		var gap := my_pos.distance_to(target_pos)
+		if gap > reach + 0.05 and my_pos.x >= 0 and target_pos.x >= 0:
+			var move_left := _combat_actor_move_left(key)
+			if move_left > 0.01:
+				# move as close as needed to be in reach (toward target center), respecting collision
+				var need := maxf(0.0, gap - reach)
+				var step: float = minf(move_left, need)
+				var dir := (target_pos - my_pos).normalized()
+				var dest := _combat_clamp_to_field(my_pos + dir * step)
+				var moved := false
+				if not _combat_pos_blocked(dest, key):
+					_combat_set_unit_pos(key, dest)
+					_combat_set_actor_move_left(key, move_left - step)
+					moved = true
+					_log("[color=#8ecae6]%s 自動靠近目標 %.1f 碼。[/color]" % [str(_combat_unit_info(key).get("name","單位")), step])
+				else:
+					for ang in [0.4,-0.4,0.8,-0.8,1.2,-1.2,1.8,-1.8]:
+						var cand := _combat_clamp_to_field(my_pos + dir.rotated(ang) * step)
+						if not _combat_pos_blocked(cand, key):
+							_combat_set_unit_pos(key, cand)
+							_combat_set_actor_move_left(key, move_left - step)
+							_log("[color=#8ecae6]%s 自動靠近目標 %.1f 碼。[/color]" % [str(_combat_unit_info(key).get("name","單位")), step])
+							moved = true
+							break
+					if not moved:
+						for frac in [0.75,0.5,0.25]:
+							var cand2 := _combat_clamp_to_field(my_pos + dir * step * frac)
+							if not _combat_pos_blocked(cand2, key):
+								_combat_set_unit_pos(key, cand2)
+								_combat_set_actor_move_left(key, move_left - step * frac)
+								_log("[color=#8ecae6]%s 自動靠近目標 %.1f 碼。[/color]" % [str(_combat_unit_info(key).get("name","單位")), step*frac])
+								moved = true
+								break
+		# re-check range after auto-approach (2D source of truth)
+		var my_pos2 := _combat_unit_pos(key)
+		var target_pos2 := _combat_unit_pos(clicked_key)
+		var gap2 := my_pos2.distance_to(target_pos2) if my_pos2.x >= 0 and target_pos2.x >= 0 else gap
+		if gap2 > reach + 0.05:
+			_log("[color=#adb5bd]目標仍在射程外（距離 %.1f / 射程 %.1f）。已保留本回合，可繼續移動或結束回合。[/color]" % [gap2, reach])
+			_combat_ui_refresh()
+			return
+		var aim := str(combat_state.get("target_mode", "")) == "aim"
+		combat_state["target_mode"] = ""
+		if t == "player":
+			_combat_player_attack(aim, idx)
+		else:
+			_companion_combat_attack(aim, idx)
+			_after_player_combat_action()
+		return
+	if clicked_key != "":
+		return
+	# move toward click
+	var origin := _combat_unit_pos(key)
+	var move_left := _combat_actor_move_left(key)
+	if move_left <= 0.01 or origin.x < 0:
+		return
+	var to := _combat_clamp_to_field(wp)
+	var delta := to - origin
+	if delta.length() <= 0.05:
+		return
+	var step: float = minf(move_left, delta.length())
+	var dest := _combat_clamp_to_field(origin + delta.normalized() * step)
+	if _combat_pos_blocked(dest, key):
+		var found := false
+		for ang in [0.3,-0.3,0.6,-0.6,1.0,-1.0,1.5,-1.5]:
+			var cand := _combat_clamp_to_field(origin + delta.normalized().rotated(ang) * step)
+			if not _combat_pos_blocked(cand, key):
+				dest = cand; found = true; break
+		if not found:
+			return
+	if _combat_move_leaves_melee(key, dest):
+		if not _combat_try_disengage_for_move(key):
+			_combat_ui_refresh()
+			return
+	var moved := origin.distance_to(dest)
+	_combat_set_unit_pos(key, dest)
+	_combat_set_actor_move_left(key, move_left - moved)
+	_log("[color=#8ecae6]%s 移動 %.1f 碼（剩餘 %.1f 碼）。[/color]" % [str(_combat_unit_info(key).get("name","單位")), moved, _combat_actor_move_left(key)])
+	_combat_ui_refresh()
+
+func _combat_field_draw() -> void:
+	if combat_field == null:
+		return
+	var s := _combat_scale()
+	var fw := COMBAT_FIELD_YARDS * s
+	var fh := COMBAT_FIELD_YARDS * s
+	var ox := _combat_pan.x
+	var oy := _combat_pan.y
+	var font := get_theme_default_font()
+	combat_field.draw_rect(Rect2(0, 0, combat_field.size.x, combat_field.size.y), Color("#0b1118"))
+	combat_field.draw_rect(Rect2(ox, oy, fw, fh), Color("#121c27"))
+	combat_field.draw_rect(Rect2(ox, oy, fw * 0.35, fh), Color(0.25, 0.48, 0.72, 0.06))
+	combat_field.draw_rect(Rect2(ox + fw * 0.65, oy, fw * 0.35, fh), Color(0.72, 0.28, 0.22, 0.06))
+	for i in range(0, int(COMBAT_FIELD_YARDS) + 1):
+		var x := ox + float(i) * s
+		var y := oy + float(i) * s
+		var col := Color(0.62,0.75,0.88,0.16) if i % 5 == 0 else Color(0.62,0.75,0.88,0.06)
+		var w := 1.2 if i % 5 == 0 else 1.0
+		combat_field.draw_line(Vector2(x, oy), Vector2(x, oy + fh), col, w)
+		combat_field.draw_line(Vector2(ox, y), Vector2(ox + fw, y), col, w)
+	combat_field.draw_rect(Rect2(ox, oy, fw, fh), Color(0.62,0.75,0.88,0.35), false, 1.5)
+	combat_field.draw_string(font, Vector2(ox + 6, oy + 14), "我方區域", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.62,0.78,0.95,0.45))
+	combat_field.draw_string(font, Vector2(ox + fw - 54, oy + 14), "敵方區域", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.95,0.62,0.55,0.45))
+	var actor := _combat_current_actor()
+	var actor_key := _combat_unit_key_for_actor(actor) if not actor.is_empty() else ""
+	var actor_type := str(actor.get("type",""))
+	var is_party_turn := (actor_type == "player" or actor_type == "companion") and actor_key != ""
+	if is_party_turn:
+		var origin := _combat_unit_pos(actor_key)
+		if origin.x >= 0:
+			var move_left := _combat_actor_move_left(actor_key)
+			var max_move := float(_combat_actor_move_max(actor_key))
+			if max_move > 0.01:
+				var c := _combat_world_to_screen(origin)
+				combat_field.draw_circle(c, max_move * s, Color(0.30,0.74,0.64,0.06))
+				combat_field.draw_arc(c, max_move * s, 0, TAU, 72, Color(0.42,0.88,0.76,0.30), 1.5, true)
+			if move_left > 0.01:
+				var c2 := _combat_world_to_screen(origin)
+				combat_field.draw_circle(c2, move_left * s, Color(0.30,0.74,0.64,0.10))
+				combat_field.draw_arc(c2, move_left * s, 0, TAU, 72, Color(0.42,0.88,0.76,0.75), 2.0, true)
+			var w := _combat_actor_weapon(actor_key)
+			var rinfo := _combat_range_band_info(w, _combat_actor_data_for_key(actor_key), 0.0)
+			var br := float(rinfo.get("base_yards", 2.0))
+			var mr := float(rinfo.get("max_yards", br))
+			var c0 := _combat_world_to_screen(origin)
+			if mr > br:
+				combat_field.draw_arc(c0, mr * s, 0, TAU, 80, Color(1.0,0.70,0.30,0.18), 1.0, true)
+			combat_field.draw_arc(c0, br * s, 0, TAU, 80, Color(0.9,0.85,0.45,0.28), 1.5, true)
+	if _combat_hover_pos.x >= 0:
+		var hp := _combat_world_to_screen(_combat_hover_pos)
+		combat_field.draw_circle(hp, 3.0, Color(1,1,1,0.6))
+	for k0 in _combat_all_unit_keys():
+		var k := str(k0)
+		var info := _combat_unit_info(k)
+		if info.is_empty():
+			continue
+		var pos := _combat_unit_pos(k)
+		if pos.x < 0:
+			continue
+		var center := _combat_world_to_screen(pos)
+		var hpv := int(info.get("hp",0))
+		var mx := maxi(1, int(info.get("max_hp",1)))
+		var is_enemy := str(info.get("team","")) == "enemy"
+		if hpv <= 0:
+			combat_field.draw_line(center-Vector2(8,8), center+Vector2(8,8), Color(0.7,0.35,0.3,0.35), 2.0)
+			combat_field.draw_line(center+Vector2(8,-8), center-Vector2(8,8), Color(0.7,0.35,0.3,0.35), 2.0)
+			continue
+		var base_col := Color(0.0, 0.0, 0.0)
+		var border_col := Color(0.48,0.74,0.95) if not is_enemy else Color(0.92,0.48,0.40)
+		var radius := COMBAT_TOKEN_RADIUS_YARDS * s
+		combat_field.draw_circle(center, radius, base_col)
+		var tex := _combat_get_texture(str(info.get("portrait","")))
+		if tex != null:
+			# inscribe portrait inside circle so square corners don't cover the circle
+			var half := radius * 0.72
+			var tr := Rect2(center-Vector2(half, half), Vector2(half*2, half*2))
+			combat_field.draw_texture_rect(tex, tr, false, Color(1, 1, 1, 1))
+		else:
+			combat_field.draw_string(font, Vector2(center.x-radius, center.y+8), str(info.get("initial","?")), HORIZONTAL_ALIGNMENT_CENTER, radius*2, 28, Color("#f2e6cc"))
+		# draw border on top so it stays visible
+		combat_field.draw_arc(center, radius, 0, TAU, 32, border_col, 2.0, true)
+		if k == actor_key:
+			combat_field.draw_arc(center, radius+4.0, 0, TAU, 36, Color("#f4d35e"), 2.5, true)
+		var bw := maxf(28.0, radius*2.0)
+		var bx := center.x-bw*0.5
+		var by := center.y+radius+2.0
+		combat_field.draw_rect(Rect2(bx,by,bw,8), Color(0.0, 0.0, 0.0, 0.95))
+		var ratio := clampf(float(hpv)/float(mx),0.0,1.0)
+		if ratio > 0:
+			combat_field.draw_rect(Rect2(bx+1,by+1,(bw-2)*ratio,6), _hp_bar_color(hpv, mx))
+		var nm := str(info.get("name",""))
+		var name_lines: Array = []
+		if nm.length() <= 4:
+			name_lines.append(nm)
+		else:
+			name_lines.append(nm.substr(0, 4))
+			var rest := nm.substr(4, nm.length() - 4)
+			if rest.length() > 4:
+				rest = rest.substr(0, 4)
+			name_lines.append(rest)
+		for li in range(name_lines.size()):
+			combat_field.draw_string(font, Vector2(center.x-40, center.y+radius+20 + li * 18), str(name_lines[li]), HORIZONTAL_ALIGNMENT_CENTER, 80, 20, Color("#f2e6cc") if not is_enemy else Color("#f0c2b8"))
+
+
+func _combat_setup_unit_positions() -> void:
+	var pos: Dictionary = {}
+	var mv: Dictionary = {}
+	pos["player"] = Vector2(20.0, 25.0)
+	mv["player"] = float(_combat_actor_mov_for_key("player"))
+	var allies: Array = _combat_party_for_distance()
+	var ally_slots := [Vector2(18.0,20.0), Vector2(16.0,25.0), Vector2(18.0,30.0)]
+	for i in range(mini(allies.size(), ally_slots.size())):
+		var c: Dictionary = allies[i]
+		var k := "ally:" + str(c.get("id",""))
+		pos[k] = ally_slots[i]
+		mv[k] = float(_combat_actor_mov_for_key(k))
+	var enemies: Array = combat_state.get("enemies", [])
+	# 預設近戰遭遇：放在 6~10 碼距離，讓雙方可立即交戰；遠程敵人也可先行動
+	var enemy_slots := [Vector2(28.0,25.0), Vector2(30.0,20.0), Vector2(30.0,30.0), Vector2(32.0,25.0)]
+	for i in range(enemies.size()):
+		var ek := "enemy:%d" % i
+		pos[ek] = enemy_slots[i] if i < enemy_slots.size() else Vector2(32.0, 10.0 + float(i%8)*4.0)
+		mv[ek] = float(_combat_actor_mov_for_key(ek))
+	combat_state["unit_pos"] = pos
+	combat_state["unit_move_left"] = mv
+
+func _combat_unit_key_for_actor(actor: Dictionary) -> String:
+	var t := str(actor.get("type",""))
+	if t == "player":
+		return "player"
+	if t == "companion":
+		return "ally:" + str(actor.get("id",""))
+	if t == "enemy":
+		return "enemy:%d" % int(actor.get("enemy_index", combat_state.get("enemy_index", 0)))
+	# fallback for old shapes
+	if actor.has("enemy_index"):
+		return "enemy:%d" % int(actor.get("enemy_index", 0))
+	return ""
+
+func _combat_actor_data_for_key(key: String) -> Dictionary:
+	if key == "player":
+		return investigator
+	if key.begins_with("ally:"):
+		return _get_companion_by_id(key.trim_prefix("ally:"))
+	if key.begins_with("enemy:"):
+		var idx := int(key.trim_prefix("enemy:"))
+		var enemies: Array = combat_state.get("enemies", [])
+		if idx >= 0 and idx < enemies.size() and enemies[idx] is Dictionary:
+			return enemies[idx]
+	return {}
+
+func _combat_actor_weapon(key: String) -> Dictionary:
+	if key == "player":
+		_ensure_weapon_state()
+		return _equipped_weapon()
+	if key.begins_with("ally:"):
+		var c := _get_companion_by_id(key.trim_prefix("ally:"))
+		if c.is_empty():
+			return _get_weapon("unarmed")
+		var wid := str(c.get("equipped_weapon","unarmed"))
+		var w := _get_weapon(wid)
+		return w if not w.is_empty() else _get_weapon("unarmed")
+	return _get_weapon("unarmed")
+
+func _hp_bar_color(hp: int, max_hp: int) -> Color:
+	var mx := maxi(1, max_hp)
+	var ratio := float(clampi(hp, 0, mx)) / float(mx)
+	if ratio <= 0.25:
+		return Color(0.92, 0.28, 0.24, 1.0)
+	if ratio <= 0.5:
+		return Color(0.95, 0.80, 0.22, 1.0)
+	return Color(0.30, 0.82, 0.38, 1.0)
+
+func _combat_get_texture(path: String) -> Texture2D:
+	if path == "" or not ResourceLoader.exists(path):
+		return null
+	if _combat_tex_cache.has(path):
+		var cached = _combat_tex_cache[path]
+		if cached != null and cached is Texture2D:
+			return cached as Texture2D
+	var res = load(path)
+	if res is Texture2D:
+		_combat_tex_cache[path] = res
+		return res as Texture2D
+	return null
+
+func _combat_clamp_pan_and_show() -> void:
+	_combat_ui_show()
+
 func _combat_actor_dex(actor: Dictionary) -> int:
 	return int(actor.get("dex", actor.get("DEX", 50)))
 
@@ -8046,13 +9504,8 @@ func _combat_refresh_turn_order() -> void:
 		combat_state["turn_pos"] = 0
 
 func _combat_log_turn_order() -> void:
-	var order: Array = combat_state.get("turn_order", [])
-	var parts: Array[String] = []
-	for a0 in order:
-		var a: Dictionary = a0
-		parts.append("%s(DEX %d)" % [str(a.get("name","?")), int(a.get("dex",0))])
-	if not parts.is_empty():
-		_log("[color=#adb5bd]先攻順序：%s[/color]" % " > ".join(parts))
+	# UI 已不顯示先攻順序（依需求移除）
+	pass
 
 func _combat_current_actor() -> Dictionary:
 	var order: Array = combat_state.get("turn_order", [])
@@ -8081,6 +9534,9 @@ func _combat_advance_turn() -> void:
 			combat_state["turn_pos"] = pos
 			combat_state["round"] = int(combat_state.get("round", 1)) + 1
 			combat_state["reactions_used_this_round"] = 0
+			# reset 2D movement for all units
+			for k0 in _combat_all_unit_keys():
+				_combat_set_actor_move_left(str(k0), float(_combat_actor_move_max(str(k0))))
 			# round start upkeep
 			if bool(investigator.get("dying", false)) and not bool(investigator.get("temp_hp_stabilized", false)):
 				var con_val := int(investigator.get("attrs", {}).get("CON", 50))
@@ -8108,6 +9564,8 @@ func _combat_advance_turn() -> void:
 			continue
 		var t := str(actor.get("type", ""))
 		if t == "player":
+			# reset movement at turn start (2D source of truth)
+			_combat_set_actor_move_left("player", float(_combat_actor_move_max("player")))
 			if int(investigator.get("hp", 0)) <= 0 or bool(investigator.get("unconscious", false)):
 				# let player turn still be shown (shows unconscious handling)
 				_combat_round()
@@ -8132,6 +9590,9 @@ func _combat_advance_turn() -> void:
 			if _combat_living_enemies().is_empty():
 				_combat_win()
 				return
+			# reset movement at turn start (2D source of truth)
+			if cid != "":
+				_combat_set_actor_move_left("ally:" + cid, float(_combat_actor_move_max("ally:" + cid)))
 			_combat_companion_round()
 			return
 		elif t == "enemy":
@@ -8195,7 +9656,11 @@ func _combat_sync_enemy_to_top_level() -> void:
 	combat_state["armor"] = int(e.get("armor", 0))
 	combat_state["attacks"] = e.get("attacks", [])
 	combat_state["san_loss"] = str(e.get("san_loss", "0/1"))
-	combat_state["enemy_dist"] = int(e.get("dist", 2))
+	# legacy mirror: dist kept for compatibility, but 2D positions are source of truth
+	if _combat_has_positions():
+		combat_state["enemy_dist"] = int(round(_combat_distance_yards("player", "enemy:%d" % idx)))
+	else:
+		combat_state["enemy_dist"] = int(e.get("dist", 2))
 	combat_state["enemy_stunned"] = int(e.get("enemy_stunned", 0))
 	combat_state["enemy_revealed"] = bool(e.get("enemy_revealed", false))
 
@@ -8209,7 +9674,11 @@ func _combat_sync_top_level_to_enemy() -> void:
 	var e: Dictionary = enemies[idx]
 	e["hp"] = int(combat_state.get("hp", e.get("hp", 0)))
 	e["max_hp"] = int(combat_state.get("max_hp", e.get("max_hp", 1)))
-	e["dist"] = int(combat_state.get("enemy_dist", e.get("dist", 2)))
+	# legacy mirror: keep dist in sync with 2D source of truth when available
+	if _combat_has_positions():
+		e["dist"] = int(round(_combat_distance_yards("player", "enemy:%d" % idx)))
+	else:
+		e["dist"] = int(combat_state.get("enemy_dist", e.get("dist", 2)))
 	e["enemy_stunned"] = int(combat_state.get("enemy_stunned", e.get("enemy_stunned", 0)))
 	e["enemy_revealed"] = bool(combat_state.get("enemy_revealed", e.get("enemy_revealed", false)))
 	enemies[idx] = e
@@ -8229,45 +9698,264 @@ func _combat_ally_key(c: Dictionary) -> String:
 		return cid
 	return "name:" + str(c.get("name", "同伴"))
 
+func _combat_has_positions() -> bool:
+	var pos: Dictionary = combat_state.get("unit_pos", {})
+	return not pos.is_empty() and pos.has("player")
+
+func _combat_current_enemy_key() -> String:
+	return "enemy:%d" % int(combat_state.get("enemy_index", 0))
+
+func _combat_distance_yards(actor_key: String, target_key: String) -> float:
+	var ap := _combat_unit_pos(actor_key)
+	var ep := _combat_unit_pos(target_key)
+	if ap.x >= 0 and ep.x >= 0:
+		return ap.distance_to(ep)
+	# legacy fallback (abstract dist tracks)
+	if actor_key == "player":
+		var tidx := -1
+		if target_key.begins_with("enemy:"):
+			tidx = int(target_key.trim_prefix("enemy:"))
+		var ed := _combat_enemy_distance_at(tidx) if tidx >= 0 else int(combat_state.get("enemy_dist", 2))
+		return float(maxi(0, int(combat_state.get("player_dist", 2)) + ed))
+	return float(maxi(0, int(combat_state.get("player_dist", 2)) + int(combat_state.get("enemy_dist", 2))))
+
 func _combat_ally_distance(c: Dictionary) -> int:
+	# 2D source of truth: distance from ally to current enemy
+	if _combat_has_positions():
+		var cid := str(c.get("id", "")).strip_edges()
+		var akey := "ally:" + cid
+		var ek := _combat_current_enemy_key()
+		if _combat_unit_pos(akey).x >= 0 and _combat_unit_pos(ek).x >= 0:
+			return int(round(_combat_distance_yards(akey, ek)))
 	var dists: Dictionary = combat_state.get("ally_distances", {})
 	return clampi(int(dists.get(_combat_ally_key(c), 2)), 0, 30)
 
 func _combat_set_ally_distance(c: Dictionary, d: int) -> void:
+	# Legacy mirror only; 2D positions are the source of truth.
 	var dists: Dictionary = combat_state.get("ally_distances", {})
 	dists[_combat_ally_key(c)] = clampi(d, 0, 30)
 	combat_state["ally_distances"] = dists
 
 func _combat_player_distance() -> int:
+	if _combat_has_positions():
+		return int(round(_combat_distance_yards("player", _combat_current_enemy_key())))
 	return clampi(int(combat_state.get("player_dist", 2)), 0, 30)
 
 func _combat_enemy_distance() -> int:
+	if _combat_has_positions():
+		return int(round(_combat_distance_yards("player", _combat_current_enemy_key())))
 	return clampi(int(combat_state.get("enemy_dist", 2)), 0, 30)
 
 func _combat_enemy_distance_at(idx: int) -> int:
+	if _combat_has_positions():
+		return int(round(_combat_distance_yards("player", "enemy:%d" % idx)))
 	var enemies: Array = combat_state.get("enemies", [])
 	if idx < 0 or idx >= enemies.size():
 		return 2
 	return clampi(int((enemies[idx] as Dictionary).get("dist", 2)), 0, 30)
 
 func _combat_gap(a: int, b: int) -> int:
+	# 2D source of truth: real distance between player and current enemy.
+	if _combat_has_positions():
+		return int(round(_combat_distance_yards("player", _combat_current_enemy_key())))
 	return maxi(0, a + b)
 
-func _combat_weapon_reach(weapon: Dictionary, actor: Dictionary = {}) -> int:
-	# 近身武器（接觸）以雙方距離 2 內視為可交手，其餘依基本射程
-	var wr := _weapon_range_yards(weapon, actor)
-	var r := str(weapon.get("base_range", "接觸")).strip_edges()
-	if r == "接觸" or r == "":
-		return maxi(2, wr)
-	return wr
+func _combat_gap_between(actor_key: String, enemy_key: String) -> float:
+	return _combat_distance_yards(actor_key, enemy_key)
+
+func _combat_weapon_reach(weapon: Dictionary, actor: Dictionary = {}) -> float:
+	var wr := _combat_weapon_range_yards_simple(weapon, actor)
+	return maxf(1.0, wr)
+
+func _combat_is_thrown_weapon(weapon: Dictionary) -> bool:
+	var wcat := str(weapon.get("category", "melee"))
+	var skill := str(weapon.get("skill", ""))
+	var r := str(weapon.get("base_range", ""))
+	return wcat == "throwing" or wcat == "explosive" or skill == "投擲" or r.find("STR/5") != -1
+
+func _combat_is_explosive_weapon(weapon: Dictionary) -> bool:
+	var wcat := str(weapon.get("category", "melee"))
+	return bool(weapon.get("explosive", false)) or wcat == "explosive"
+
+func _combat_weapon_impales(weapon: Dictionary) -> bool:
+	if weapon.has("impaling"):
+		return bool(weapon.get("impaling", false))
+	return bool(weapon.get("penetration", false))
+
+func _combat_thrown_is_recoverable(weapon: Dictionary) -> bool:
+	var wid := str(weapon.get("id", ""))
+	return wid in ["throwing_knife", "throwing_spear", "thrown_rock", "javelin"]
+
+func _combat_thrown_is_one_use(weapon: Dictionary) -> bool:
+	# All thrown weapons/items are one-time consumables per use.
+	return _combat_is_thrown_weapon(weapon)
+
+func _combat_consume_thrown_weapon(weapon: Dictionary, actor: Dictionary = {}) -> void:
+	var wid := str(weapon.get("id", ""))
+	if wid == "unarmed" or wid == "":
+		return
+	if not _combat_is_thrown_weapon(weapon):
+		return
+	var owner: Dictionary = actor if not actor.is_empty() else investigator
+	var removed := false
+	# inventory dict stack
+	if owner.get("inventory", null) is Dictionary:
+		var inv: Dictionary = owner.get("inventory", {})
+		if inv.has(wid):
+			inv[wid] = maxi(0, int(inv.get(wid, 0)) - 1)
+			if int(inv[wid]) <= 0:
+				inv.erase(wid)
+			owner["inventory"] = inv
+			removed = true
+	# items array
+	if owner.get("items", null) is Array:
+		var items: Array = owner.get("items", [])
+		if items.has(wid):
+			items.erase(wid)
+			owner["items"] = items
+			removed = true
+	# weapons list (throwing weapons like knife/spear/molotov can be stored as weapons)
+	if owner.get("weapons", null) is Array:
+		var ws: Array = owner.get("weapons", [])
+		if ws.has(wid):
+			ws.erase(wid)
+			owner["weapons"] = ws
+			removed = true
+	# unequip if currently equipped
+	if str(owner.get("equipped_weapon", "unarmed")) == wid:
+		owner["equipped_weapon"] = "unarmed"
+		if owner.get("equipment", null) is Dictionary:
+			var eq: Dictionary = owner.get("equipment", {})
+			eq["weapon"] = "unarmed"
+			owner["equipment"] = eq
+		removed = true
+	# also remove from legacy/simple arrays if present
+	if owner.has(wid) and owner.get(wid) is int:
+		owner[wid] = maxi(0, int(owner[wid]) - 1)
+		removed = true
+	# keep companion selection/index consistent when mutating companion dict
+	if not actor.is_empty() and owner != investigator:
+		_ensure_companion_inventory_state()
+	if removed:
+		_log("[color=#adb5bd]%s 已消耗（一次性投擲）。[/color]" % str(weapon.get("name","投擲物")))
+	else:
+		# even if not found in inventory structures, still unequip to prevent infinite reuse
+		if str(owner.get("equipped_weapon", "unarmed")) == wid:
+			owner["equipped_weapon"] = "unarmed"
+		_log("[color=#adb5bd]%s 已作一次性投擲處理。[/color]" % str(weapon.get("name","投擲物")))
+
+func _combat_apply_explosive_damage(center_key: String, weapon: Dictionary, base_damage: int) -> void:
+	var radius := int(weapon.get("radius_yards", 0))
+	if radius <= 0:
+		# just damage center target
+		if center_key.begins_with("enemy:"):
+			var idx := int(center_key.trim_prefix("enemy:"))
+			var enemies: Array = combat_state.get("enemies", [])
+			if idx >= 0 and idx < enemies.size():
+				(enemies[idx] as Dictionary)["hp"] = int((enemies[idx] as Dictionary).get("hp",0)) - base_damage
+				_log("[color=#f4a261]爆炸造成 %d 傷害。[/color]" % base_damage)
+		return
+	var center_pos := _combat_unit_pos(center_key)
+	var hits: Array = []
+	for k0 in _combat_all_unit_keys():
+		var k := str(k0)
+		if not _combat_unit_key_alive(k):
+			continue
+		var p := _combat_unit_pos(k)
+		if p.x < 0 or center_pos.x < 0:
+			continue
+		var d := p.distance_to(center_pos)
+		var mult := 0.0
+		if d <= float(radius):
+			mult = 1.0
+		elif d <= float(radius) * 2.0:
+			mult = 0.5
+		elif d <= float(radius) * 3.0:
+			mult = 0.25
+		if mult > 0.0:
+			hits.append({"key": k, "mult": mult, "dist": d})
+	for h0 in hits:
+		var h: Dictionary = h0
+		var k := str(h.get("key", ""))
+		var mult := float(h.get("mult", 0.0))
+		var dmg := maxi(1, int(round(float(base_damage) * mult)))
+		if k == "player":
+			var armor := 0
+			dmg = maxi(1, dmg - armor)
+			investigator["hp"] = int(investigator.get("hp", 0)) - dmg
+			_log("[color=#f4a261]爆炸波及你（%.0f%%），造成 %d 傷害（HP %d/%d）。[/color]" % [mult*100.0, dmg, int(investigator.get("hp",0)), int(investigator.get("max_hp",1))])
+			if int(investigator.get("hp", 0)) <= 0:
+				investigator["unconscious"] = true
+		elif k.begins_with("ally:"):
+			var cd := _get_companion_by_id(k.trim_prefix("ally:"))
+			if not cd.is_empty():
+				var armor2 := int(cd.get("armor", 0))
+				dmg = maxi(1, dmg - armor2)
+				cd["hp"] = maxi(0, int(cd.get("hp",0)) - dmg)
+				_log("[color=#f4a261]爆炸波及%s（%.0f%%），造成 %d 傷害（HP %d/%d）。[/color]" % [str(cd.get("name","同伴")), mult*100.0, dmg, int(cd.get("hp",0)), int(cd.get("max_hp",1))])
+		elif k.begins_with("enemy:"):
+			var idx := int(k.trim_prefix("enemy:"))
+			var enemies: Array = combat_state.get("enemies", [])
+			if idx >= 0 and idx < enemies.size() and enemies[idx] is Dictionary:
+				var e: Dictionary = enemies[idx]
+				var armor3 := int(e.get("armor", 0))
+				dmg = maxi(1, dmg - armor3)
+				e["hp"] = int(e.get("hp",0)) - dmg
+				_log("[color=#90be6d]爆炸波及%s（%.0f%%），造成 %d 傷害。[/color]" % [str(e.get("name","敵人")), mult*100.0, dmg])
+	# molotov burn
+	if bool(weapon.get("burn", false)) and center_key.begins_with("enemy:"):
+		var eidx := int(center_key.trim_prefix("enemy:"))
+		var luck := int(investigator.get("attrs", {}).get("LUCK", 50))
+		var luck_roll := rng.randi_range(1, 100)
+		# target luck check: if fails, catches fire (simplified: use fixed 50 if enemy no luck)
+		var target_luck := 50
+		var enemies2: Array = combat_state.get("enemies", [])
+		if eidx >= 0 and eidx < enemies2.size() and enemies2[eidx] is Dictionary:
+			var te: Dictionary = enemies2[eidx]
+			target_luck = int(te.get("attrs", {}).get("LUCK", 50))
+		var t_roll := rng.randi_range(1,100)
+		if t_roll > target_luck:
+			var burning: Dictionary = combat_state.get("burning", {})
+			burning[center_key] = {"dmg": 1, "rounds": 0}
+			combat_state["burning"] = burning
+			_log("[color=#f4a261]%s 未通過幸運檢定（%d/%d），被燃燒瓶點燃！[/color]" % [str(_combat_unit_info(center_key).get("name","目標")), t_roll, target_luck])
+		else:
+			_log("[color=#adb5bd]%s 通過幸運檢定（%d/%d），未被點燃。[/color]" % [str(_combat_unit_info(center_key).get("name","目標")), t_roll, target_luck])
 
 func _combat_distance_text(actor_dist: int, enemy_dist: int, reach: int) -> String:
+	# 2D: actor_dist is treated as the actual gap (yards) from acting unit to target.
+	if _combat_has_positions():
+		var gap := maxi(0, actor_dist)
+		if gap <= reach:
+			return "距離 %d 碼／射程 %d 碼，可攻擊" % [gap, reach]
+		return "距離 %d 碼／射程 %d 碼，超出射程" % [gap, reach]
 	var gap := _combat_gap(actor_dist, enemy_dist)
 	if gap <= reach:
 		return "距離 %d（%d＋%d）／射程 %d，可攻擊" % [gap, actor_dist, enemy_dist, reach]
 	return "距離 %d（%d＋%d）／射程 %d，超出射程" % [gap, actor_dist, enemy_dist, reach]
 
 func _combat_distance_line() -> String:
+	var enemies: Array = combat_state.get("enemies", [])
+	if _combat_has_positions():
+		var mine: Array[String] = []
+		mine.append("你")
+		for c0 in _combat_party_for_distance():
+			if not (c0 is Dictionary):
+				continue
+			var c: Dictionary = c0
+			if int(c.get("hp", 0)) <= 0:
+				continue
+			var d := _combat_ally_distance(c)
+			mine.append("%s(距當前敵%d碼)" % [str(c.get("name", "同伴")), d])
+		var foes: Array[String] = []
+		for i in range(enemies.size()):
+			var e: Dictionary = enemies[i]
+			var dead := int(e.get("hp", 0)) <= 0
+			var d := _combat_enemy_distance_at(i)
+			var mark := "（倒下）" if dead else ""
+			var cur := "←目標" if i == int(combat_state.get("enemy_index", 0)) and not dead else ""
+			foes.append("%s %d碼%s%s" % [str(e.get("name", "敵人")), d, mark, cur])
+		return "2D距離(與你) 我方:%s  敵方:%s" % [" / ".join(mine), " , ".join(foes)]
 	var mine: Array[String] = []
 	mine.append("你 %d" % _combat_player_distance())
 	for c0 in _combat_party_for_distance():
@@ -8278,12 +9966,11 @@ func _combat_distance_line() -> String:
 			continue
 		mine.append("%s %d" % [str(c.get("name", "同伴")), _combat_ally_distance(c)])
 	var foes: Array[String] = []
-	var enemies: Array = combat_state.get("enemies", [])
 	for i in range(enemies.size()):
 		var e: Dictionary = enemies[i]
 		var dead := int(e.get("hp", 0)) <= 0
 		foes.append("%s %d%s" % [str(e.get("name", "敵人")), _combat_enemy_distance_at(i), "（倒下）" if dead else ""])
-	return "距離位置　我方：%s　敵方：%s" % ["｜".join(mine), "、".join(foes)]
+	return "距離位置　我方：%s　敵方：%s" % ["／".join(mine), "、".join(foes)]
 
 func _combat_living_enemies() -> Array:
 	var out: Array = []
@@ -8435,18 +10122,30 @@ func _start_combat(monster_id, intro_text: String, can_flee: bool = true, next_e
 		"next_event_on_win": next_event_on_win,
 		"round": 1,
 		"player_dodging": false,
-		"player_dist": 2,
-		"enemy_dist": 2,
-		"ally_distances": {},
+		"player_dist": 2, # legacy mirror; 2D unit_pos is source of truth
+		"enemy_dist": 2, # legacy mirror; 2D unit_pos is source of truth
+		"ally_distances": {}, # legacy mirror; 2D unit_pos is source of truth
 		"enemies": enemies,
 		"enemy_index": 0,
 		"turn_pos": -1,
-		"reactions_used_this_round": 0
+		"reactions_used_this_round": 0,
+		"unit_pos": {},
+		"unit_move_left": {},
+		"target_mode": ""
 	}
 	for c0 in _combat_party_for_distance():
 		if c0 is Dictionary:
 			_combat_set_ally_distance(c0, 2)
 	_combat_sync_enemy_to_top_level()
+	_combat_setup_unit_positions()
+	# sync legacy mirrors from 2D source of truth
+	combat_state["enemy_dist"] = _combat_enemy_distance()
+	for c0 in _combat_party_for_distance():
+		if c0 is Dictionary:
+			_combat_set_ally_distance(c0, _combat_ally_distance(c0))
+	_combat_ui_show()
+	if combat_combat_log != null:
+		combat_combat_log.clear()
 	_log(intro_text)
 	_combat_show_enemy_portraits()
 	var names: Array[String] = []
@@ -8454,8 +10153,6 @@ func _start_combat(monster_id, intro_text: String, can_flee: bool = true, next_e
 		var e: Dictionary = e0
 		names.append("%s(HP %d/%d)" % [str(e.get("name","敵人")), int(e.get("hp",0)), int(e.get("max_hp",0))])
 	_log("[b]戰鬥開始！[/b] 敵人：%s" % "、".join(names))
-	_log("[color=#8ecae6]%s[/color]" % _combat_distance_line())
-	_log("[color=#adb5bd]每人初始距離 2：靠近 -2、後退 +2（最小 0）。攻擊時「我方距離＋敵方距離」為雙方實際距離，超過武器射程就打不到。[/color]")
 	_combat_refresh_turn_order()
 	_combat_log_turn_order()
 	if auto_round:
@@ -8468,6 +10165,7 @@ func _combat_round() -> void:
 		combat_state["active"] = false
 		return
 	_combat_sync_enemy_to_top_level()
+	_combat_ui_refresh()
 	if int(combat_state.get("hp", 0)) <= 0:
 		if _combat_advance_to_next_living_enemy():
 			_log("[b]下一個敵人上前：%s（HP %d/%d）[/b]" % [str(combat_state.get("name","敵人")), int(combat_state.get("hp",0)), int(combat_state.get("max_hp",0))])
@@ -8494,9 +10192,6 @@ func _combat_round() -> void:
 		p_hp, p_max, p_san, p_smax,
 		str(w.get("name","徒手")), wr
 	])
-	_log("[color=#8ecae6]%s[/color]" % _combat_distance_line())
-	_log("[color=#adb5bd]目前目標：%s　%s[/color]" % [cname, _combat_distance_text(_combat_player_distance(), _combat_enemy_distance(), wr)])
-
 	if bool(investigator.get("unconscious", false)) or p_hp <= 0:
 		if bool(investigator.get("dying", false)):
 			if bool(investigator.get("temp_hp_stabilized", false)):
@@ -8508,21 +10203,16 @@ func _combat_round() -> void:
 		_add_choice("昏迷中，跳過回合（由同伴行動）", _after_player_combat_action)
 		return
 
-	if living.size() > 1:
-		_add_choice("【距離】" + _combat_distance_line(), func(): pass, true, 0, "", [], Color("#3f5a6b"))
-		_add_choice("攻擊（%s）→ 選擇目標" % str(w.get("skill","格鬥(鬥毆)")), func(): _combat_player_choose_attack_target(false))
-		_add_choice("瞄準要害攻擊（%s，-20）→ 選擇目標" % str(w.get("skill","格鬥(鬥毆)")), func(): _combat_player_choose_attack_target(true))
-	else:
-		_add_choice("【距離】" + _combat_distance_line(), func(): pass, true, 0, "", [], Color("#3f5a6b"))
-		_add_choice("攻擊（%s）" % str(w.get("skill","格鬥(鬥毆)")), func(): _combat_player_attack(false))
-		_add_choice("瞄準要害攻擊（%s，-20）" % str(w.get("skill","格鬥(鬥毆)")), func(): _combat_player_attack(true))
+	var _atk_skill := str(w.get("skill","格鬥(鬥毆)"))
+	var _atk_val := clampi(_skill_value(_atk_skill), 1, 99)
+	_add_choice("攻擊（%s / %s 檢定%d%%）→ 點擊敵人" % [str(w.get("name","徒手")), _atk_skill, _atk_val], func(): _combat_player_choose_attack_target(false))
+	_add_choice("瞄準要害攻擊（%s / %s 檢定%d%%）→ 點擊敵人" % [str(w.get("name","徒手")), _atk_skill, clampi(_atk_val - 20, 1, 99)], func(): _combat_player_choose_attack_target(true))
 	if not _known_spells().is_empty():
 		_add_choice("施放法術", func(): _show_spell_cast_menu(true))
-	_add_choice("靠近（距離 -2：你 %d → %d）" % [_combat_player_distance(), maxi(0, _combat_player_distance() - 2)], _combat_player_move_closer, false, -1, "", [], Color("#5f8f5b"))
-	_add_choice("後退（距離 +2：你 %d → %d）" % [_combat_player_distance(), mini(30, _combat_player_distance() + 2)], _combat_player_move_away, false, -1, "", [], Color("#5f8f5b"))
 	_add_choice("閃避（本回合優先嘗試閃避敵人攻擊）", _combat_player_dodge)
 	if _skill_value("急救") >= 30 and int(investigator.get("hp",0)) < int(investigator.get("max_hp",0)):
 		_add_choice("急救（檢定回復少量HP）", _combat_player_first_aid, false, -1, "急救")
+	_add_choice("結束回合（可先點戰場空地移動）", _after_player_combat_action, false, -1, "", [], Color("#6c757d"))
 	if bool(combat_state.get("can_flee", true)):
 		_add_choice("逃跑（DEX）", _combat_player_flee, false, -1, "DEX")
 
@@ -8551,46 +10241,74 @@ func _combat_roll_damage(dmg: String) -> int:
 
 func _combat_player_move_closer() -> void:
 	if not bool(combat_state.get("active", false)): return
+	var ek := "enemy:%d" % int(combat_state.get("enemy_index", 0))
+	var pp := _combat_unit_pos("player")
+	var ep := _combat_unit_pos(ek)
+	if pp.x >= 0 and ep.x >= 0:
+		var move_left := _combat_actor_move_left("player")
+		if move_left <= 0.01:
+			_log("[color=#adb5bd]本回合移動力已用完。[/color]"); _combat_ui_refresh(); return
+		var delta := ep - pp
+		var dist := delta.length()
+		if dist <= 2.0:
+			_log("[color=#adb5bd]你已經在近戰距離內。[/color]"); _combat_ui_refresh(); return
+		var step: float = minf(move_left, minf(maxf(0.0, dist - 2.0), 4.0))
+		var dest := _combat_clamp_to_field(pp + delta.normalized() * step)
+		if _combat_pos_blocked(dest, "player"):
+			_log("[color=#adb5bd]前方被佔據，無法靠近。[/color]"); _combat_ui_refresh(); return
+		_combat_set_unit_pos("player", dest)
+		_combat_set_actor_move_left("player", move_left - step)
+		_log("[color=#8ecae6]你向%s靠近 %.1f 碼（距離 %.1f 碼，剩餘移動 %.1f）。[/color]" % [str(combat_state.get("name","敵人")), step, _combat_unit_pos("player").distance_to(ep), _combat_actor_move_left("player")])
+		_combat_ui_refresh(); return
+	# fallback (legacy mapless mode): keep legacy dist mirror only
 	var before := _combat_player_distance()
 	var dist := maxi(0, before - 2)
 	combat_state["player_dist"] = dist
-	var cname := str(combat_state.get("name","敵人"))
-	_log("你向%s靠近：你的距離 %d → %d，與%s的實際距離 %d。" % [cname, before, dist, cname, _combat_gap(dist, _combat_enemy_distance())])
-	_after_player_combat_action()
+	_log("你向敵人靠近（剩餘移動由2D戰場為準）。")
+	_combat_ui_refresh()
 
 func _combat_player_move_away() -> void:
 	if not bool(combat_state.get("active", false)): return
+	var ek := "enemy:%d" % int(combat_state.get("enemy_index", 0))
+	var pp := _combat_unit_pos("player")
+	var ep := _combat_unit_pos(ek)
+	if pp.x >= 0 and ep.x >= 0:
+		var move_left := _combat_actor_move_left("player")
+		if move_left <= 0.01:
+			_log("[color=#adb5bd]本回合移動力已用完。[/color]"); _combat_ui_refresh(); return
+		var delta := pp - ep
+		if delta.length() <= 0.01:
+			delta = Vector2(-1,0)
+		var step: float = minf(move_left, 4.0)
+		var dest := _combat_clamp_to_field(pp + delta.normalized() * step)
+		if _combat_pos_blocked(dest, "player"):
+			_log("[color=#adb5bd]後方受阻，無法拉開。[/color]"); _combat_ui_refresh(); return
+		if _combat_move_leaves_melee("player", dest):
+			if not _combat_try_disengage_for_move("player"):
+				_combat_ui_refresh(); return
+		_combat_set_unit_pos("player", dest)
+		_combat_set_actor_move_left("player", move_left - step)
+		_log("[color=#8ecae6]你拉開距離 %.1f 碼（距離 %.1f 碼，剩餘移動 %.1f）。[/color]" % [step, _combat_unit_pos("player").distance_to(ep), _combat_actor_move_left("player")])
+		_combat_ui_refresh(); return
+	# fallback (legacy mapless mode): keep legacy dist mirror only
 	var before := _combat_player_distance()
 	var dist := mini(30, before + 2)
 	combat_state["player_dist"] = dist
-	var cname := str(combat_state.get("name","敵人"))
-	_log("你拉開與%s的距離：你的距離 %d → %d，雙方實際距離 %d。" % [cname, before, dist, _combat_gap(dist, _combat_enemy_distance())])
-	_after_player_combat_action()
+	_log("你拉開距離（剩餘移動由2D戰場為準）。")
+	_combat_ui_refresh()
 
 func _combat_player_choose_attack_target(aim_head: bool) -> void:
 	if not bool(combat_state.get("active", false)): return
 	_ensure_weapon_state()
 	var w := _equipped_weapon()
-	var reach := _combat_weapon_reach(w)
-	var adist := _combat_player_distance()
+	combat_state["target_mode"] = "aim" if aim_head else "attack"
 	_clear_choices()
-	_log("[b]選擇攻擊目標[/b]（你目前距離 %d，武器：%s，射程 %d）" % [adist, str(w.get("name","徒手")), reach])
-	var enemies: Array = combat_state.get("enemies", [])
-	var any := false
-	for i in range(enemies.size()):
-		var e: Dictionary = enemies[i]
-		if int(e.get("hp", 0)) <= 0:
-			continue
-		any = true
-		var idx := i
-		var gap := _combat_gap(adist, _combat_enemy_distance_at(idx))
-		var reach_txt := "可攻擊" if gap <= reach else "超出射程"
-		_add_choice("%s（距離 %d／射程 %d，%s）" % [str(e.get("name","敵人")), gap, reach, reach_txt], func(): _combat_player_attack(aim_head, idx), false, -1, "", [], Color("#c77d3b") if gap <= reach else Color("#777777"))
-	if not any:
-		_log("沒有可攻擊的目標。")
+	_log("[color=#f4d35e]已選擇%s。請在地圖上點擊敵人目標（會自動靠近並進行攻擊）。[/color]" % ("瞄準要害攻擊" if aim_head else "攻擊"))
+	_log("[color=#adb5bd]右鍵可取消目標選擇。[/color]")
+	_add_choice("取消，回到戰鬥指令", func():
+		combat_state["target_mode"] = ""
 		_combat_round()
-		return
-	_add_choice("取消，回到戰鬥指令", _combat_round, false, -1, "", [], Color("#adb5bd"))
+	, false, -1, "", [], Color("#adb5bd"))
 
 func _combat_player_attack(aim_head: bool = false, target_index: int = -1) -> void:
 	if not bool(combat_state.get("active", false)): return
@@ -8605,9 +10323,11 @@ func _combat_player_attack(aim_head: bool = false, target_index: int = -1) -> vo
 	var wname := str(w.get("name", "徒手"))
 	var wsk := str(w.get("skill", "格鬥(鬥毆)"))
 	var reach := _combat_weapon_reach(w)
-	var gap := _combat_gap(_combat_player_distance(), _combat_enemy_distance())
-	if gap > reach:
-		_log("雙方距離 %d（你 %d ＋ %s %d）超出%s的射程（%d），攻擊無法命中。你需要先接近。" % [gap, _combat_player_distance(), str(combat_state.get("name","敵人")), _combat_enemy_distance(), wname, reach])
+	var target_key := "enemy:%d" % int(combat_state.get("enemy_index", 0))
+	var gapf := _combat_distance_yards("player", target_key)
+	var gap := int(round(gapf))
+	if gapf > float(reach) + 0.05:
+		_log("目標距離 %d 碼（%s 射程 %d 碼），超出射程無法攻擊。請先移動。" % [gap, wname, reach])
 		_after_player_combat_action()
 		return
 	var aim_penalty := -20 if aim_head else 0
@@ -8619,12 +10339,32 @@ func _combat_player_attack(aim_head: bool = false, target_index: int = -1) -> vo
 		if str(r.get("result","")) == "失敗" or str(r.get("result","")) == "大失敗":
 			r["result"] = "成功"
 	if r.success:
-		var dmg := _roll_damage_expr(str(w.get("damage", "1D3+DB")))
+		var _dexpr := str(w.get("damage", "1D3+DB"))
+		var _is_thrown := _combat_is_thrown_weapon(w)
+		var _is_explosive := _combat_is_explosive_weapon(w)
+		var _db_info: Dictionary = _damage_bonus(investigator)
+		var _db_val := int(_db_info.get("value", 0))
+		var _base_expr := _dexpr
+		var _used_half_db := false
+		if _is_thrown and _dexpr.find("DB") != -1:
+			_base_expr = _dexpr.replace("+DB", "").replace("+ DB", "").strip_edges()
+			_used_half_db = true
+		var dmg := 0
+		if _used_half_db:
+			dmg = _roll_damage_expr(_base_expr) + int(floor(float(_db_val) / 2.0))
+		else:
+			dmg = _roll_damage_expr(_dexpr)
+		if str(w.get("id","")) == "thrown_rock":
+			dmg = _roll_damage_expr("1D4") + int(floor(float(_db_val) / 2.0))
 		var extreme := str(r.get("result","")) == "極限成功" or str(r.get("result","")) == "大成功"
 		if extreme:
-			# 7e 貫穿/極限成功：加劇傷害（簡化為額外一組傷害骰）
-			dmg += _roll_damage_expr(str(w.get("damage", "1D3+DB")))
-			_log("[color=#90be6d]極限成功/貫穿！傷害加劇。[/color]")
+			if _combat_weapon_impales(w) and not _is_explosive:
+				var extra := _roll_damage_expr(_base_expr) if _used_half_db else _roll_damage_expr(_dexpr)
+				dmg += extra
+				_log("[color=#90be6d]極限成功/貫穿！傷害加劇。[/color]")
+			else:
+				dmg = maxi(dmg, dmg + 2)
+				_log("[color=#90be6d]極限成功！非貫穿/爆裂物以最大傷害計算（簡化）。[/color]")
 		var imbue_turns := int(investigator.get("weapon_imbue_turns", 0))
 		if imbue_turns > 0:
 			dmg += rng.randi_range(1, 4)
@@ -8632,23 +10372,38 @@ func _combat_player_attack(aim_head: bool = false, target_index: int = -1) -> vo
 			_log("[color=#90be6d]武器附靈發動，額外造成傷害（剩餘 %d 次）。[/color]" % int(investigator.get("weapon_imbue_turns",0)))
 		if bool(combat_state.get("enemy_revealed", false)):
 			dmg += 1
-		var enemy_armor := int(combat_state.get("armor", 0))
-		if aim_head:
-			# 可選規則：瞄準無防護頭部/要害，命中則可無視護甲並造成額外傷害
-			enemy_armor = 0
-			dmg += rng.randi_range(1, 4)
-			_log("[color=#90be6d]瞄準要害命中要害，無視目標護甲。[/color]")
-		dmg = maxi(1, dmg - enemy_armor)
-		combat_state["hp"] = int(combat_state.get("hp",0)) - dmg
-		if aim_head:
-			_log("[color=#90be6d]你瞄準要害使用%s命中%s，造成 %d 傷害。[/color]" % [wname, combat_state["name"], dmg])
+		if _is_explosive:
+			# 爆裂/燃燒投擲物：以目標位置為中心套用半徑傷害
+			_log("[color=#90be6d]你使用%s命中%s附近區域！[/color]" % [wname, combat_state["name"]])
+			_combat_apply_explosive_damage(target_key, w, dmg)
+			_combat_consume_thrown_weapon(w)
+			_combat_sync_top_level_to_enemy()
 		else:
-			_log("[color=#90be6d]你使用%s命中%s，造成 %d 傷害。[/color]" % [wname, combat_state["name"], dmg])
+			var enemy_armor := int(combat_state.get("armor", 0))
+			if aim_head:
+				enemy_armor = 0
+				dmg += rng.randi_range(1, 4)
+				_log("[color=#90be6d]瞄準要害命中要害，無視目標護甲。[/color]")
+			dmg = maxi(1, dmg - enemy_armor)
+			combat_state["hp"] = int(combat_state.get("hp",0)) - dmg
+			if aim_head:
+				_log("[color=#90be6d]你瞄準要害使用%s命中%s，造成 %d 傷害。[/color]" % [wname, combat_state["name"], dmg])
+			else:
+				_log("[color=#90be6d]你使用%s命中%s，造成 %d 傷害。[/color]" % [wname, combat_state["name"], dmg])
+			if _is_thrown:
+				_combat_consume_thrown_weapon(w)
 	else:
+		var _is_thrown2 := _combat_is_thrown_weapon(w)
+		var _is_explosive2 := _combat_is_explosive_weapon(w)
 		if aim_head:
 			_log("你瞄準%s頭部使用%s攻擊，但沒有命中。" % [combat_state["name"], wname])
 		else:
 			_log("你使用%s攻擊%s，但沒有命中。" % [wname, combat_state["name"]])
+		# 投擲物：失手也會消耗；爆裂物失手可偏離（簡化：落在目標附近半徑外不造成傷害）
+		if _is_thrown2:
+			_combat_consume_thrown_weapon(w)
+			if _is_explosive2:
+				_log("[color=#adb5bd]%s 落空偏離，未造成有效爆炸傷害（簡化處理）。[/color]" % str(w.get("name","爆裂物")))
 	_after_player_combat_action()
 
 func _combat_player_dodge() -> void:
@@ -8767,12 +10522,19 @@ func _combat_player_flee() -> void:
 		_log("你無法逃離。")
 		_combat_round()
 		return
+	# 2D: if engaged in melee, must disengage first (consistent with movement)
+	if _combat_has_positions() and _combat_in_melee_range("player"):
+		if not _combat_try_disengage_for_move("player"):
+			_log("你被敵人纏住，這回合未能脫身。")
+			_after_player_combat_action()
+			return
 	var r := _check_with_companion("DEX")
 	if r.success:
 		_advance_game_time(1, "戰鬥脫離")
 		_log("你成功脫離戰鬥，暫時甩開%s。" % combat_state["name"])
 		var injured := bool(combat_state.get("someone_injured", false))
 		combat_state["active"] = false
+		_combat_ui_hide()
 		combat_state.clear()
 		var next_callable := Callable(self, "_show_house_map") if not house_map_state.is_empty() else Callable(self, "_next_event")
 		if next_callable.is_valid():
@@ -8900,25 +10662,37 @@ func _companion_combat_attack(aim_head: bool = false, target_index: int = -1) ->
 		w = _get_weapon("unarmed")
 		cw_id = "unarmed"
 	var reach := _combat_weapon_reach(w, companion)
-	var adist := _combat_ally_distance(companion)
-	var gap := _combat_gap(adist, _combat_enemy_distance())
+	var akey := "ally:" + str(companion.get("id", ""))
+	var ekey := "enemy:%d" % int(combat_state.get("enemy_index", 0))
+	var gapf := _combat_gap_between(akey, ekey) if _combat_unit_pos(akey).x >= 0 else float(_combat_gap(_combat_ally_distance(companion), _combat_enemy_distance()))
+	var gap := int(round(gapf))
 	var skill_name := str(w.get("skill", "格鬥(鬥毆)"))
 	var skill_val := _companion_skill_value(skill_name)
 	# if companion has better combat skill matching weapon type, allow fallback? keep simple: use weapon skill
-	if gap > reach:
-		_log("[color=#90be6d]%s 執行攻擊指令：雙方距離 %d（%s %d ＋ %s %d）超出%s射程（%d），無法出手（請先靠近）。[/color]" % [cname, gap, cname, adist, str(combat_state.get("name","敵人")), _combat_enemy_distance(), str(w.get("name","徒手")), reach])
+	if gapf > float(reach) + 0.05:
+		_log("[color=#90be6d]%s 距離 %d，超出%s的近戰（%d），需要先接近。[/color]" % [cname, gap, str(w.get("name","徒手")), int(round(reach))])
 		return
 	var aim_penalty := -20 if aim_head else 0
 	var roll := _roll_d100()
 	var success := roll <= clampi(skill_val + aim_penalty, 1, 99)
 	_log("[color=#90be6d]%s%s（%s/%s）[/color]：擲出 %d / 目標 %d → %s" % [cname, " 瞄準要害攻擊" if aim_head else " 攻擊", str(w.get("name","徒手")), skill_name, roll, clampi(skill_val + aim_penalty,1,99), "命中" if success else "失敗"])
+	var _is_thrown := _combat_is_thrown_weapon(w)
+	var _is_explosive := _combat_is_explosive_weapon(w)
 	if success:
 		var dmg := _roll_damage_expr(str(w.get("damage", "1D3+DB")), companion)
 		if roll <= maxi(1, int(clampi(skill_val,1,99) / 5)):
 			dmg += _roll_damage_expr(str(w.get("damage", "1D3+DB")), companion)
-		dmg = maxi(1, dmg - int(combat_state.get("armor", 0)))
-		combat_state["hp"] = int(combat_state.get("hp", 0)) - dmg
-		_log("[color=#90be6d]%s 對%s造成 %d 傷害。[/color]" % [cname, str(combat_state.get("name","敵人")), dmg])
+		if _is_explosive:
+			_combat_apply_explosive_damage(ekey, w, dmg)
+		else:
+			dmg = maxi(1, dmg - int(combat_state.get("armor", 0)))
+			combat_state["hp"] = int(combat_state.get("hp", 0)) - dmg
+			_log("[color=#90be6d]%s 對%s造成 %d 傷害。[/color]" % [cname, str(combat_state.get("name","敵人")), dmg])
+	else:
+		if _is_explosive:
+			_log("[color=#adb5bd]%s 投擲的%s偏離目標，未造成有效爆炸傷害（簡化處理）。[/color]" % [cname, str(w.get("name","爆裂物"))])
+	if _is_thrown:
+		_combat_consume_thrown_weapon(w, companion)
 
 func _mark_companion_injured(comp: Dictionary) -> void:
 	if comp.is_empty():
@@ -8973,33 +10747,14 @@ func _after_player_combat_action() -> void:
 
 func _combat_companion_choose_attack_target(aim_head: bool) -> void:
 	if not bool(combat_state.get("active", false)): return
-	var cname := str(companion.get("name", "同伴"))
-	var w := _get_weapon(str(companion.get("equipped_weapon", companion.get("equipment", {}).get("weapon", "unarmed"))))
-	if w.is_empty():
-		w = _get_weapon("unarmed")
-	var reach := _combat_weapon_reach(w, companion)
-	var adist := _combat_ally_distance(companion)
+	var cname := str(companion.get("name", "同行者"))
+	combat_state["target_mode"] = "aim" if aim_head else "attack"
 	_clear_choices()
-	_log("[b]%s 選擇攻擊目標[/b]（%s 目前距離 %d，武器：%s，射程 %d）" % [cname, cname, adist, str(w.get("name","徒手")), reach])
-	var enemies: Array = combat_state.get("enemies", [])
-	var any := false
-	for i in range(enemies.size()):
-		var e: Dictionary = enemies[i]
-		if int(e.get("hp", 0)) <= 0:
-			continue
-		any = true
-		var idx := i
-		var gap := _combat_gap(adist, _combat_enemy_distance_at(idx))
-		var reach_txt := "可攻擊" if gap <= reach else "超出射程"
-		_add_choice("%s（距離 %d／射程 %d，%s）" % [str(e.get("name","敵人")), gap, reach, reach_txt], func():
-			_companion_combat_attack(aim_head, idx)
-			_after_player_combat_action()
-		, false, -1, "", [], Color("#c77d3b") if gap <= reach else Color("#777777"))
-	if not any:
-		_log("沒有可攻擊的目標。")
-		_after_player_combat_action()
-		return
-	_add_choice("取消，回到戰鬥指令", _combat_companion_round, false, -1, "", [], Color("#adb5bd"))
+	_log("[color=#f4d35e]%s：已選擇%s。請在地圖上點擊敵人目標（會自動靠近並進行攻擊）。[/color]" % [cname, ("瞄準要害攻擊" if aim_head else "攻擊")])
+	_add_choice("取消，回到戰鬥指令", func():
+		combat_state["target_mode"] = ""
+		_combat_companion_round()
+	, false, -1, "", [], Color("#adb5bd"))
 
 func _combat_companion_round() -> void:
 	if not bool(combat_state.get("active", false)):
@@ -9008,6 +10763,7 @@ func _combat_companion_round() -> void:
 		combat_state["active"] = false
 		return
 	_combat_sync_enemy_to_top_level()
+	_combat_ui_refresh()
 	if int(combat_state.get("hp", 0)) <= 0:
 		if _combat_advance_to_next_living_enemy():
 			_log("[b]下一個敵人上前：%s（HP %d/%d）[/b]" % [str(combat_state.get("name","敵人")), int(combat_state.get("hp",0)), int(combat_state.get("max_hp",0))])
@@ -9037,8 +10793,7 @@ func _combat_companion_round() -> void:
 		cname, c_hp, c_max,
 		str(w.get("name","徒手")), wr
 	])
-	_log("[color=#8ecae6]%s[/color]" % _combat_distance_line())
-	_log("[color=#adb5bd]目前目標：%s　%s[/color]" % [str(combat_state.get("name","敵人")), _combat_distance_text(adist, _combat_enemy_distance(), wr)])
+
 
 	if not _companion_can_act():
 		_add_choice("%s 無法行動，跳過" % cname, _after_player_combat_action)
@@ -9054,49 +10809,25 @@ func _combat_companion_round() -> void:
 			_after_player_combat_action()
 		, false, -1, "", [], Color("#90be6d"))
 
-	if living.size() > 1:
-		_add_choice("【距離】" + _combat_distance_line(), func(): pass, true, 0, "", [], Color("#3f5a6b"))
-		_add_choice("攻擊（%s）→ 選擇目標" % str(w.get("skill","格鬥(鬥毆)")), func():
-			_combat_companion_choose_attack_target(false)
-		)
-		_add_choice("瞄準要害攻擊（%s，-20）→ 選擇目標" % str(w.get("skill","格鬥(鬥毆)")), func():
-			_combat_companion_choose_attack_target(true)
-		)
-	else:
-		_add_choice("【距離】" + _combat_distance_line(), func(): pass, true, 0, "", [], Color("#3f5a6b"))
-		_add_choice("攻擊（%s）" % str(w.get("skill","格鬥(鬥毆)")), func():
-			_companion_combat_attack()
-			_after_player_combat_action()
-		)
-		_add_choice("瞄準要害攻擊（%s，-20）" % str(w.get("skill","格鬥(鬥毆)")), func():
-			_companion_combat_attack(true)
-			_after_player_combat_action()
-		)
-	_add_choice("靠近（距離 -2：%s %d → %d）" % [cname, adist, maxi(0, adist - 2)], func():
-		var before := _combat_ally_distance(companion)
-		var d := maxi(0, before - 2)
-		_combat_set_ally_distance(companion, d)
-		_log("%s 向%s靠近：%s 的距離 %d → %d，雙方實際距離 %d。" % [cname, str(combat_state.get("name","敵人")), cname, before, d, _combat_gap(d, _combat_enemy_distance())])
-		_after_player_combat_action()
-	, false, -1, "", [], Color("#5f8f5b"))
-	_add_choice("後退（距離 +2：%s %d → %d）" % [cname, adist, mini(30, adist + 2)], func():
-		var before := _combat_ally_distance(companion)
-		var d := mini(30, before + 2)
-		_combat_set_ally_distance(companion, d)
-		_log("%s 拉開與%s的距離：%s 的距離 %d → %d，雙方實際距離 %d。" % [cname, str(combat_state.get("name","敵人")), cname, before, d, _combat_gap(d, _combat_enemy_distance())])
-		_after_player_combat_action()
-	, false, -1, "", [], Color("#5f8f5b"))
+	var _atk_skill_c := str(w.get("skill","格鬥(鬥毆)"))
+	var _atk_val_c := clampi(_companion_skill_value_from_data(companion, _atk_skill_c), 1, 99)
+	_add_choice("攻擊（%s / %s 檢定%d%%）→ 點擊敵人" % [str(w.get("name","徒手")), _atk_skill_c, _atk_val_c], func():
+		_combat_companion_choose_attack_target(false)
+	)
+	_add_choice("瞄準要害攻擊（%s / %s 檢定%d%%）→ 點擊敵人" % [str(w.get("name","徒手")), _atk_skill_c, clampi(_atk_val_c - 20, 1, 99)], func():
+		_combat_companion_choose_attack_target(true)
+	)
 	_add_choice("閃避（預備）", func():
 		combat_state["companion_dodging"] = true
 		combat_state["companion_dodging_id"] = str(companion.get("id", ""))
 		_log("%s 專注觀察敵人動作，準備閃避。" % cname)
 		_after_player_combat_action()
 	, false, -1, "", [], Color("#6c8ebf"))
-	if _companion_skill_value("急救") >= 30:
-		_add_choice("急救（優先治療 HP 損失最多者）", func():
-			_companion_do_first_aid()
-			_after_player_combat_action()
-		, false, -1, "", [], Color("#90be6d"))
+	# 讓有需要時可嘗試急救（低技能也可嘗試，成功率較低）
+	_add_choice("急救（優先治療 HP 損失最多者）", func():
+		_companion_do_first_aid()
+		_after_player_combat_action()
+	, false, -1, "", [], Color("#90be6d"))
 	_add_choice("跳過行動", func():
 		_log("%s 選擇觀察局勢，暫不行動。" % cname)
 		_after_player_combat_action()
@@ -9204,8 +10935,15 @@ func _combat_enemy_turn() -> void:
 	if stunned > 0:
 		combat_state["enemy_stunned"] = stunned - 1
 		_combat_sync_top_level_to_enemy()
-		_log("[color=#90be6d]%s 仍處於震懾/束縛，本回合無法有效行動。[/color]" % cname)
+		_log("[color=#90be6d]%s 眩暈/受創，無法行動，本回合跳過。[/color]" % cname)
+		_combat_ui_refresh()
 		return
+	var eidx := int(combat_state.get("enemy_index", 0))
+	var ekey := "enemy:%d" % eidx
+	# reset move for this enemy turn (2D)
+	var move_max := float(_combat_actor_move_max(ekey))
+	if _combat_actor_move_left(ekey) <= 0.01:
+		_combat_set_actor_move_left(ekey, move_max)
 	var attacks: Array = combat_state.get("attacks", [])
 	if attacks.is_empty():
 		attacks = [{"name":"攻擊","skill":40,"damage":"1d4","desc":"攻擊"}]
@@ -9214,59 +10952,102 @@ func _combat_enemy_turn() -> void:
 	var atk_skill_name := str(atk.get("skill_name", atk.get("skill_type", "")))
 	var atk_cat := str(atk.get("category", ""))
 	var is_ranged_atk := false
-	var atk_range := 1
-	if atk.has("base_range") or atk.has("range") or atk_cat in ["firearm", "ranged", "gun"] or str(atk.get("skill", "")).begins_with("槍械") or atk_skill_name.begins_with("槍械"):
+	var atk_range := 2.0
+	if atk.has("base_range") or atk.has("range") or atk_cat in ["firearm", "ranged", "gun"] or str(atk.get("skill", "")).begins_with("射擊") or atk_skill_name.begins_with("射擊"):
 		is_ranged_atk = true
 		var rr := str(atk.get("base_range", atk.get("range", "10 碼"))).strip_edges()
-		atk_range = _weapon_range_yards({"base_range": rr, "category":"firearm", "name": atk_name})
+		atk_range = maxf(1.0, _combat_weapon_range_yards_simple({"base_range": rr, "category":"firearm", "name": atk_name}, combat_state))
 	else:
 		var rr2 := str(atk.get("base_range", atk.get("range", "接觸"))).strip_edges()
-		atk_range = _combat_weapon_reach({"base_range": rr2, "category":"melee", "name": atk_name})
-	var enemy_dist := _combat_enemy_distance()
-	var player_dist := _combat_player_distance()
-	var gap := _combat_gap(enemy_dist, player_dist)
-	if gap > atk_range:
-		var moved_text := ""
-		var old_ed := enemy_dist
-		var old_pd := player_dist
-		if enemy_dist > 0:
-			enemy_dist = maxi(0, enemy_dist - 2)
-			combat_state["enemy_dist"] = enemy_dist
-			_combat_sync_top_level_to_enemy()
-			moved_text = "%s 的距離 %d → %d" % [cname, old_ed, enemy_dist]
-		elif player_dist > 0:
-			player_dist = maxi(0, player_dist - 2)
-			combat_state["player_dist"] = player_dist
-			moved_text = "你的距離 %d → %d（被逼退）" % [old_pd, player_dist]
+		var r2 := rr2
+		if r2 == "接觸" or r2 == "":
+			atk_range = 2.0
 		else:
-			moved_text = "雙方已貼身"
-		_log("[color=#f4a261]%s 向你逼近[/color]（準備%s，射程 %d）：%s，雙方實際距離 %d。" % [cname, atk_name, atk_range, moved_text, _combat_gap(enemy_dist, player_dist)])
+			atk_range = maxf(2.0, _combat_weapon_range_yards_simple({"base_range": rr2, "category":"melee", "name": atk_name}, combat_state))
+	# pick nearest living target (player or companion)
+	var target_keys: Array = ["player"]
+	for c0 in _combat_party_for_distance():
+		if c0 is Dictionary:
+			var cid := str((c0 as Dictionary).get("id", ""))
+			if cid != "":
+				target_keys.append("ally:" + cid)
+	var best_key := ""
+	var best_dist := 99999.0
+	var epos := _combat_unit_pos(ekey)
+	for tk in target_keys:
+		if not _combat_unit_key_alive(str(tk)):
+			continue
+		var tp := _combat_unit_pos(str(tk))
+		if tp.x < 0 or epos.x < 0:
+			continue
+		var d := epos.distance_to(tp)
+		if d < best_dist:
+			best_dist = d
+			best_key = str(tk)
+	if best_key == "":
+		_combat_ui_refresh()
 		return
+	var tpos := _combat_unit_pos(best_key)
+	var tinfo := _combat_unit_info(best_key)
+	var tname := str(tinfo.get("name", "目標"))
+	var gap := epos.distance_to(tpos)
+	if gap > atk_range + 0.05:
+		var move_left := _combat_actor_move_left(ekey)
+		if move_left > 0.01 and epos.x >= 0 and tpos.x >= 0:
+			var need := maxf(0.0, gap - atk_range)
+			var step: float = minf(move_left, need)
+			if step > 0.01:
+				var dir := (tpos - epos).normalized()
+				var dest := _combat_clamp_to_field(epos + dir * step)
+				var moved := false
+				if _combat_pos_blocked(dest, ekey):
+					for ang in [0.4,-0.4,0.8,-0.8,1.2,-1.2,1.8,-1.8]:
+						var cand := _combat_clamp_to_field(epos + dir.rotated(ang) * step)
+						if not _combat_pos_blocked(cand, ekey):
+							dest = cand; moved = true; break
+					if not moved:
+						for frac in [0.75,0.5,0.25]:
+							var cand2 := _combat_clamp_to_field(epos + dir * step * frac)
+							if not _combat_pos_blocked(cand2, ekey):
+								dest = cand2; step = step * frac; moved = true; break
+					if not moved:
+						_log("[color=#adb5bd]%s 想接近 %s，但路線被阻擋。[/color]" % [cname, tname])
+				else:
+					moved = true
+				if moved:
+					_combat_set_unit_pos(ekey, dest)
+					_combat_set_actor_move_left(ekey, move_left - step)
+					epos = dest
+					gap = epos.distance_to(tpos)
+					_log("[color=#f4a261]%s 向 %s 逼近[/color]（%s，射程 %.0f 碼）移動 %.1f 碼，距離 %.1f 碼。" % [cname, tname, atk_name, atk_range, step, gap])
+		if gap > atk_range + 0.05:
+			_log("[color=#adb5bd]%s 試圖接近%s但仍在射程外（距離 %.1f / 射程 %.0f）。[/color]" % [cname, tname, gap, atk_range])
+			_combat_sync_top_level_to_enemy()
+			_combat_ui_refresh()
+			return
+	# Attack target (only player gets reaction flow for now; companions take direct damage)
 	var atk_skill := int(atk.get("skill", 40))
 	var roll := _roll_d100()
 	var surprise_head := bool(atk.get("surprise_head", false)) or bool(combat_state.get("enemy_surprise_head", false))
 	var aimed_head := bool(atk.get("aim_head", false))
 	var atk_level := _combat_success_level(roll, atk_skill)
-	# surprise keeps hit pressure but still uses rolled level for opposed comparison
 	if surprise_head and atk_level <= 0:
 		atk_level = 1
 	var extreme_hit := atk_level >= 3
 	var hit_loc := "head" if (aimed_head or extreme_hit) else "body"
 	var hit_text := _combat_success_level_name(atk_level)
-	_log("[color=#f4a261]%s 使用%s[/color]：擲出 %d / 目標 %d → %s" % [cname, atk_name, roll, atk_skill, hit_text])
-
+	_log("[color=#f4a261]%s 對 %s 使用%s[/color]：擲骰 %d / 目標 %d → %s" % [cname, tname, atk_name, roll, atk_skill, hit_text])
 	if atk_level <= 0:
 		_combat_sync_top_level_to_enemy()
+		_combat_ui_refresh()
 		return
-
-	# build pending attack
 	var dmg_expr := str(atk.get("damage", "1d4"))
 	var dmg := _combat_roll_damage(dmg_expr)
 	if extreme_hit:
 		dmg += _combat_roll_damage(dmg_expr)
-		_log("[color=#f4a261]敵人極限/貫穿等級！若最終命中，傷害加倍。[/color]")
+		_log("[color=#f4a261]極限命中：造成額外傷害。[/color]")
 	if surprise_head:
-		_log("[color=#f4a261]突襲命中頭部！[/color]")
+		_log("[color=#f4a261]目標猝不及防（突襲）。[/color]")
 	var dtype := str(atk.get("damage_type", "physical"))
 	if dtype == "physical":
 		var aname := atk_name.to_lower()
@@ -9279,20 +11060,35 @@ func _combat_enemy_turn() -> void:
 		"damage_type": dtype,
 		"hit_loc": hit_loc,
 		"is_ranged": _combat_enemy_attack_is_ranged(atk),
-		"enemy_index": int(combat_state.get("enemy_index", 0)),
+		"enemy_index": eidx,
 		"attacker_level": atk_level,
 		"attacker_roll": roll,
-		"attacker_target": atk_skill
+		"attacker_target": atk_skill,
+		"target_key": best_key
 	}
-
-	var can_react := (not bool(investigator.get("unconscious", false))) and int(investigator.get("hp", 0)) > 0
-	if not can_react:
-		_combat_resolve_enemy_attack(pending, "none")
+	if best_key == "player":
+		var can_react := (not bool(investigator.get("unconscious", false))) and int(investigator.get("hp", 0)) > 0
+		if not can_react:
+			_combat_resolve_enemy_attack(pending, "none", false)
+			return
+		combat_state["pending_enemy_attack"] = pending
+		combat_state["awaiting_reaction"] = true
+		_combat_prompt_enemy_attack_reaction(pending)
 		return
-
-	combat_state["pending_enemy_attack"] = pending
-	combat_state["awaiting_reaction"] = true
-	_combat_prompt_enemy_attack_reaction(pending)
+	# Companion target: apply damage directly (simple)
+	var cd := _get_companion_by_id(best_key.trim_prefix("ally:"))
+	if cd.is_empty():
+		_combat_ui_refresh()
+		return
+	var armor := int(cd.get("armor", 0))
+	var final_dmg := maxi(1, dmg - armor)
+	cd["hp"] = maxi(0, int(cd.get("hp", 0)) - final_dmg)
+	_log("[color=#f4a261]%s 對 %s 造成 %d 傷害（護甲減免 %d，HP %d/%d）。[/color]" % [cname, tname, final_dmg, armor, int(cd.get("hp",0)), int(cd.get("max_hp",1))])
+	if int(cd.get("hp", 0)) <= 0:
+		_log("[color=#ff6b6b]%s 倒下了。[/color]" % tname)
+	_combat_sync_top_level_to_enemy()
+	_combat_ui_refresh()
+	return
 
 func _combat_prompt_enemy_attack_reaction(pending: Dictionary) -> void:
 	_clear_choices()
@@ -9403,7 +11199,7 @@ func _combat_reaction_counter() -> void:
 	combat_state.erase("pending_enemy_attack")
 	_combat_resolve_enemy_attack(pending, "none")
 
-func _combat_resolve_enemy_attack(pending: Dictionary, _reaction: String) -> void:
+func _combat_resolve_enemy_attack(pending: Dictionary, _reaction: String, advance_turn: bool = true) -> void:
 	var cname := str(pending.get("attacker_name","敵人"))
 	var atk_name := str(pending.get("attack_name","攻擊"))
 	var dmg := int(pending.get("damage", 1))
@@ -9412,21 +11208,23 @@ func _combat_resolve_enemy_attack(pending: Dictionary, _reaction: String) -> voi
 	_lose_hp(dmg, "%s的%s" % [cname, atk_name], dtype, hit_loc)
 	if _companion_can_act() and rng.randf() < 0.35:
 		_companion_lose_hp(rng.randi_range(1, 3), "掩護你時被%s波及" % cname)
-	_combat_finish_enemy_attack_after_reaction()
+	_combat_finish_enemy_attack_after_reaction(advance_turn)
 
-func _combat_finish_enemy_attack_after_reaction() -> void:
+func _combat_finish_enemy_attack_after_reaction(advance_turn: bool = true) -> void:
 	if _check_end():
 		combat_state["active"] = false
 		return
 	_combat_sync_top_level_to_enemy()
 	# if attacker died from counterattack, sync/advance handled later by scheduler checks
-	_combat_advance_turn()
+	if advance_turn:
+		_combat_advance_turn()
 
 func _combat_advance_round() -> void:
 	# 相容舊呼叫：改由先攻排程推進
 	_combat_advance_turn()
 
 func _combat_win() -> void:
+	_combat_ui_hide()
 	var cname := str(combat_state.get("name", "敵人"))
 	var mid := str(combat_state.get("monster_id", ""))
 	_log("[b]你擊敗了%s！[/b]" % cname)
@@ -10648,6 +12446,11 @@ func _show_house_map(event_pending: bool = false) -> void:
 					[null,null,null,null,null,null,null,null,null,null,null,null,null,null],
 					[null,null,null,null,null,null,null,null,null,null,null,null,null,null]
 				])
+		elif selected_scenario_id == "combat_test_range":
+			_render_grid.call([
+				[["test_weapon_shop","武器商"], ["test_arena","戰鬥場"], ["test_item_shop","道具商"]],
+				[null, ["test_entry","入口/休息區"], null]
+			])
 		elif selected_scenario_id == "ancient_shrine_dream":
 			_render_grid.call([
 				[null, null, null, null, null, null, null, null, null, null],
@@ -10964,7 +12767,7 @@ func _trigger_doremy_honden_intro(lm_id: String) -> void:
 	]
 	_doremy_honden_intro_step(lines, 0, lm_id)
 
-func _doremy_honden_intro_step(lines: Array, idx: int, lm_id: String) -> void:
+func _doremy_honden_intro_step(lines: Array, idx: int, lm_id: String, sub_idx: int = 0) -> void:
 	if _check_end():
 		return
 	if idx >= lines.size():
@@ -10972,12 +12775,20 @@ func _doremy_honden_intro_step(lines: Array, idx: int, lm_id: String) -> void:
 		_show_house_map()
 		return
 	var line := str(lines[idx])
-	_log_with_portrait("res://assets/portraits/doremy_sweet.jpg", "[color=#cdb4db]%s[/color]" % line)
+	var pieces: Array[String] = _split_text_on_closing_quotes(line)
+	if sub_idx >= pieces.size():
+		_doremy_honden_intro_step(lines, idx + 1, lm_id, 0)
+		return
+	_log_with_portrait("res://assets/portraits/doremy_sweet.jpg", "[color=#cdb4db]%s[/color]" % pieces[sub_idx])
 	_clear_choices()
-	var next_label := "繼續" if idx < lines.size() - 1 else "結束"
-	_add_choice(next_label, func():
-		_advance_game_time(1, "與NPC對話")
-		_doremy_honden_intro_step(lines, idx + 1, lm_id)
+	var has_more_piece := sub_idx < pieces.size() - 1
+	var next_label := "繼續" if (has_more_piece or idx < lines.size() - 1) else "結束"
+	_add_choice(next_label, func(_more=has_more_piece, _si=sub_idx):
+		if _more:
+			_doremy_honden_intro_step(lines, idx, lm_id, _si + 1)
+		else:
+			_advance_game_time(1, "與NPC對話")
+			_doremy_honden_intro_step(lines, idx + 1, lm_id, 0)
 	)
 
 
@@ -11511,6 +13322,7 @@ func _show_ancient_shrine_outro() -> void:
 	}
 	intro_image_index = 0
 	intro_segment_index = 0
+	intro_segments_quote_split = false
 	intro_segments = [
 		{"text": "當你把最後一件信物交到哆來咪手上時，哆來咪的四周開始浮現出色彩鮮活的夢境泡影，你看見她的身影不再虛無飄渺，輪廓逐漸變得明顯。", "image": 1},
 		{"text": "「你做到了呢，夢境的旅人。」「屬於這座神社的『記憶』與『夢想』，已經十分足夠了。」", "image": 1},
@@ -11556,6 +13368,7 @@ func _show_ancient_shrine_intro() -> void:
 	}
 	intro_image_index = 0
 	intro_segment_index = 0
+	intro_segments_quote_split = false
 	intro_segments = [
 		{"text": "不知是夢還是現實，你一個人意識矇矓的走在夜晚濃霧籠罩的森林小徑上。", "image": 1},
 		{"text": "四周的老樹高聳入雲，枝葉交錯遮蔽了大部分的月光，腳下踩著鬆軟潮濕的落葉與泥土，奇異地聽不見半點蟲鳴鳥叫，彷彿整座森林都陷入了永恆的沉睡。", "image": 1},
@@ -11599,6 +13412,7 @@ func _show_whispers_fogport_drug_intro() -> void:
 	}
 	intro_image_index = 0
 	intro_segment_index = 0
+	intro_segments_quote_split = false
 	intro_segments = [
 		{"text": "十一月的冷風捲著枯黃的落葉，拍打著夜梟鎮斑駁的柏油街道。時間明明是早上，天色卻已陰沉得像是傍晚，鎮上的老鐘樓傳來幾聲低沉的報時鐘響，在空蕩的街區裡迴盪出幾分孤寂。", "image": 1},
 		{"text": "昨天深夜，你接到學生時代的老友艾琳·卡特醫生的來電。", "image": 1},
@@ -11636,6 +13450,7 @@ func _show_wf_black_market_ina_scene() -> void:
 	}
 	intro_image_index = 0
 	intro_segment_index = 0
+	intro_segments_quote_split = false
 	intro_segments = [
 		{"text": "　你們穿梭在城中區的黑市，伊娜帶領你轉進一處不起眼的狹小巷弄，顯然這裡是只有少數人知道的秘密交易地點。\n你有些疑惑一個女大學生怎麼會知道這種地方，伊娜明白你的心思，說道「我們所要找的人叫『泰妮』，她是這裡的黑市商人，事實上，我之所以被警察逮捕，就是泰妮去通風報信的。」", "image": 1},
 		{"text": "伊娜看你一臉錯愕的表情，繼續解釋道：「我之所以認識泰妮，是因為她也曾加入『靜謐之家』，跟我一樣算是新人，聚會時經常碰面，那時候她表現得非常友善，我們很快就變熟了。」\n「她總是表現的非常虔誠，每次集體試藥都表現得比誰都狂熱。但其實，我無意間撞見過她把發下來的藥水偷偷吐進袖口的暗袋裡，不像我，她根本沒中毒。」", "image": 1},
@@ -11673,6 +13488,7 @@ func _show_wf_black_market_tiny_meeting_scene() -> void:
 	}
 	intro_image_index = 0
 	intro_segment_index = 0
+	intro_segments_quote_split = false
 	intro_segments = [
 		{"text": "櫃台前，一名身材嬌小的年輕女性正忙著招攬客人。在看到你們走進店裡時，她的動作突然僵住了。\n她先是打量了你一會，然後再看向伊娜，嘴角勾起一抹耐人尋味的冷笑：「哇哦……我還以為這時候妳已經在工廠的地下室裡流著口水唱聖歌了呢，伊娜。莫非世上真的有神蹟？」", "image": 1},
 		{"text": "伊娜的身體明顯僵硬了一瞬：「泰妮……我不是為了綁架的事來找妳的，開門見山地說，我需要你的幫忙。」\n泰妮聳了聳肩，順手從桌上拿起一罐冰汽水拉開拉環，說道：\n「幫忙？我已經『幫』過妳一次忙了，我實在不覺得還能幫妳什麼。」", "image": 1},
@@ -11709,6 +13525,7 @@ func _show_wf_hospital_first_meeting() -> void:
 	}
 	intro_image_index = 0
 	intro_segment_index = 0
+	intro_segments_quote_split = false
 	intro_segments = [
 		{"text": "「你來了，說實在的若非萬不得已，我真不想一開口就讓你捲進這種麻煩事裡。」\n艾琳揉了揉眉心，聲音壓得極低。", "image": 1},
 		{"text": "「但聽說你曾經接觸過一些奇特的事件，況且我也找不到比你更適合而且能信任的人了。」", "image": 1},
@@ -11755,7 +13572,56 @@ func _set_intro_image(idx: int) -> void:
 	else:
 		intro_image.texture = null
 
+func _split_text_on_closing_quotes(text: String) -> Array[String]:
+	var pieces: Array[String] = []
+	var start_i := 0
+	var i := 0
+	var n := text.length()
+	while i < n:
+		var ch := text[i]
+		if ch == "」" or ch == "”":
+			var end_i := i + 1
+			while end_i < n and "，。！？；：、）)".contains(text[end_i]):
+				end_i += 1
+			var piece := text.substr(start_i, end_i - start_i).strip_edges()
+			if piece != "":
+				pieces.append(piece)
+			start_i = end_i
+			i = end_i
+			continue
+		i += 1
+	var tail := text.substr(start_i).strip_edges()
+	if tail != "":
+		pieces.append(tail)
+	if pieces.is_empty():
+		pieces.append(text)
+	return pieces
+
+func _split_intro_segments_on_quotes(segments: Array) -> Array:
+	var out: Array = []
+	for raw in segments:
+		if not (raw is Dictionary):
+			out.append(raw)
+			continue
+		var seg: Dictionary = raw
+		var pieces: Array[String] = _split_text_on_closing_quotes(str(seg.get("text", "")))
+		if pieces.size() <= 1:
+			out.append(seg)
+			continue
+		for pi in range(pieces.size()):
+			var sub: Dictionary = seg.duplicate(true)
+			sub["text"] = pieces[pi]
+			if pi < pieces.size() - 1:
+				sub.erase("end_after")
+				sub.erase("whiteout_after")
+				sub.erase("switch_after")
+			out.append(sub)
+	return out
+
 func _show_intro_segment(idx: int) -> void:
+	if idx == 0 and not intro_segments_quote_split:
+		intro_segments_quote_split = true
+		intro_segments = _split_intro_segments_on_quotes(intro_segments)
 	if idx < 0 or idx >= intro_segments.size():
 		_finish_intro_overlay()
 		return
@@ -11826,6 +13692,7 @@ func _finish_intro_overlay() -> void:
 	intro_busy = false
 	intro_segments = []
 	intro_segment_index = 0
+	intro_segments_quote_split = false
 	intro_finish_mode = ""
 	intro_image_paths = {}
 	if mode == "ancient_shrine_outro":
@@ -11871,6 +13738,10 @@ func _build_event_queue() -> void:
 	if selected_scenario_id == "whispers_fogport_drug":
 		house_map_state = {}
 		event_queue = ["whispers_fogport_drug_intro"]
+		return
+	if selected_scenario_id == "combat_test_range":
+		_init_combat_test_range_map()
+		event_queue = ["house_map_explore"]
 		return
 	# fallback: map exploration
 	_init_fog_house_map()
@@ -14234,18 +16105,26 @@ func _wf_evelyn_hospital_chat(topic: String) -> void:
 			steps = ["[b]艾琳·卡特[/b]\n『如果你要問我，我只能說：別在這座鎮上太相信安靜。』"]
 	_wf_evelyn_chat_step(steps, 0)
 
-func _wf_evelyn_chat_step(steps: Array[String], idx: int) -> void:
+func _wf_evelyn_chat_step(steps: Array[String], idx: int, sub_idx: int = 0) -> void:
 	if _check_end():
 		return
 	if idx >= steps.size():
 		_show_house_map()
 		return
-	_log_with_portrait("res://assets/portraits/evelyn_carter.jpg", steps[idx])
+	var pieces: Array[String] = _split_text_on_closing_quotes(str(steps[idx]))
+	if sub_idx >= pieces.size():
+		_wf_evelyn_chat_step(steps, idx + 1, 0)
+		return
+	_log_with_portrait("res://assets/portraits/evelyn_carter.jpg", pieces[sub_idx])
 	_clear_choices()
-	var next_label := "繼續" if idx < steps.size() - 1 else "結束"
-	_add_choice(next_label, func():
-		_advance_game_time(1, "與隊友交談")
-		_wf_evelyn_chat_step(steps, idx + 1)
+	var has_more_piece := sub_idx < pieces.size() - 1
+	var next_label := "繼續" if (has_more_piece or idx < steps.size() - 1) else "結束"
+	_add_choice(next_label, func(_more=has_more_piece, _si=sub_idx):
+		if _more:
+			_wf_evelyn_chat_step(steps, idx, _si + 1)
+		else:
+			_advance_game_time(1, "與隊友交談")
+			_wf_evelyn_chat_step(steps, idx + 1, 0)
 	, false, -1, "", [], Color("#4f7899"))
 func _wf_evelyn_treat_player() -> void:
 	if bool(house_map_state.get("wf_evelyn_dead", false)):
@@ -14413,7 +16292,7 @@ func _wf_trigger_location_entry(lm_id: String) -> void:
 		return
 	_wf_location_entry_step(lm_id, lines, 0)
 
-func _wf_location_entry_step(lm_id: String, lines: Array, idx: int) -> void:
+func _wf_location_entry_step(lm_id: String, lines: Array, idx: int, sub_idx: int = 0) -> void:
 	if _check_end():
 		return
 	if idx >= lines.size():
@@ -14427,15 +16306,24 @@ func _wf_location_entry_step(lm_id: String, lines: Array, idx: int) -> void:
 	var entry: Dictionary = lines[idx] if lines[idx] is Dictionary else {"text": str(lines[idx])}
 	var text := str(entry.get("text", ""))
 	var portrait := str(entry.get("portrait", ""))
+	var pieces: Array[String] = _split_text_on_closing_quotes(text)
+	if sub_idx >= pieces.size():
+		_wf_location_entry_step(lm_id, lines, idx + 1, 0)
+		return
+	var piece_text := pieces[sub_idx]
 	if portrait != "":
-		_log_with_portrait(portrait, text)
+		_log_with_portrait(portrait, piece_text)
 	else:
-		_log(text)
+		_log(piece_text)
 	_clear_choices()
-	var next_label := "繼續" if idx < lines.size() - 1 else "結束"
-	_add_choice(next_label, func():
-		_advance_game_time(1, "觀察/對話")
-		_wf_location_entry_step(lm_id, lines, idx + 1)
+	var has_more_piece := sub_idx < pieces.size() - 1
+	var next_label := "繼續" if (has_more_piece or idx < lines.size() - 1) else "結束"
+	_add_choice(next_label, func(_more=has_more_piece, _si=sub_idx):
+		if _more:
+			_wf_location_entry_step(lm_id, lines, idx, _si + 1)
+		else:
+			_advance_game_time(1, "觀察/對話")
+			_wf_location_entry_step(lm_id, lines, idx + 1, 0)
 	)
 
 func _wf_location_entry_scenes() -> Dictionary:
@@ -14713,21 +16601,29 @@ func _wf_complete_ina_rescue(msg: String) -> void:
 	]
 	_wf_ina_rescue_aftermath_step(steps, 0)
 
-func _wf_ina_rescue_aftermath_step(steps: Array[String], idx: int) -> void:
+func _wf_ina_rescue_aftermath_step(steps: Array[String], idx: int, sub_idx: int = 0) -> void:
 	if _check_end():
 		return
 	if idx >= steps.size():
 		_show_house_map()
 		return
-	_log_with_portrait("res://assets/portraits/ina_lane.jpg", steps[idx])
+	var pieces: Array[String] = _split_text_on_closing_quotes(str(steps[idx]))
+	if sub_idx >= pieces.size():
+		_wf_ina_rescue_aftermath_step(steps, idx + 1, 0)
+		return
+	_log_with_portrait("res://assets/portraits/ina_lane.jpg", pieces[sub_idx])
 	_clear_choices()
-	var next_label := "繼續" if idx < steps.size() - 1 else "結束"
-	_add_choice(next_label, func():
-		_advance_game_time(1, "與隊友交談")
-		_wf_ina_rescue_aftermath_step(steps, idx + 1)
+	var has_more_piece := sub_idx < pieces.size() - 1
+	var next_label := "繼續" if (has_more_piece or idx < steps.size() - 1) else "結束"
+	_add_choice(next_label, func(_more=has_more_piece, _si=sub_idx):
+		if _more:
+			_wf_ina_rescue_aftermath_step(steps, idx, _si + 1)
+		else:
+			_advance_game_time(1, "與隊友交談")
+			_wf_ina_rescue_aftermath_step(steps, idx + 1, 0)
 	, false, -1, "", [], Color("#4f7899"))
 
-func _play_dialogue_steps(steps: Array[Dictionary], idx: int, on_done: Callable, advance_minutes: int = 0, advance_reason: String = "") -> void:
+func _play_dialogue_steps(steps: Array[Dictionary], idx: int, on_done: Callable, advance_minutes: int = 0, advance_reason: String = "", sub_idx: int = 0) -> void:
 	if _check_end():
 		return
 	if idx >= steps.size():
@@ -14737,13 +16633,21 @@ func _play_dialogue_steps(steps: Array[Dictionary], idx: int, on_done: Callable,
 			_show_house_map()
 		return
 	var step: Dictionary = steps[idx]
-	_log_with_portrait(str(step.get("portrait", "")), str(step.get("text", "")))
+	var pieces: Array[String] = _split_text_on_closing_quotes(str(step.get("text", "")))
+	if sub_idx >= pieces.size():
+		_play_dialogue_steps(steps, idx + 1, on_done, advance_minutes, advance_reason, 0)
+		return
+	_log_with_portrait(str(step.get("portrait", "")), pieces[sub_idx])
 	_clear_choices()
-	var next_label := "繼續" if idx < steps.size() - 1 else "結束"
-	_add_choice(next_label, func():
-		if advance_minutes > 0:
-			_advance_game_time(advance_minutes, advance_reason)
-		_play_dialogue_steps(steps, idx + 1, on_done, advance_minutes, advance_reason)
+	var has_more_piece := sub_idx < pieces.size() - 1
+	var next_label := "繼續" if (has_more_piece or idx < steps.size() - 1) else "結束"
+	_add_choice(next_label, func(_more=has_more_piece, _si=sub_idx):
+		if _more:
+			_play_dialogue_steps(steps, idx, on_done, advance_minutes, advance_reason, _si + 1)
+		else:
+			if advance_minutes > 0:
+				_advance_game_time(advance_minutes, advance_reason)
+			_play_dialogue_steps(steps, idx + 1, on_done, advance_minutes, advance_reason, 0)
 	, false, -1, "", [], Color("#4f7899"))
 
 func _wf_ina_post_antidote_dialogue() -> void:
@@ -14757,19 +16661,27 @@ func _wf_ina_post_antidote_dialogue() -> void:
 	]
 	_wf_ina_post_antidote_step(steps, 0)
 
-func _wf_ina_post_antidote_step(steps: Array[String], idx: int) -> void:
+func _wf_ina_post_antidote_step(steps: Array[String], idx: int, sub_idx: int = 0) -> void:
 	if _check_end():
 		return
 	if idx >= steps.size():
 		house_map_state["wf_ina_ritual_hint"] = true
 		_show_house_map()
 		return
-	_log_with_portrait("res://assets/portraits/ina_lane.jpg", steps[idx])
+	var pieces: Array[String] = _split_text_on_closing_quotes(str(steps[idx]))
+	if sub_idx >= pieces.size():
+		_wf_ina_post_antidote_step(steps, idx + 1, 0)
+		return
+	_log_with_portrait("res://assets/portraits/ina_lane.jpg", pieces[sub_idx])
 	_clear_choices()
-	var next_label := "繼續" if idx < steps.size() - 1 else "結束"
-	_add_choice(next_label, func():
-		_advance_game_time(1, "與隊友交談")
-		_wf_ina_post_antidote_step(steps, idx + 1)
+	var has_more_piece := sub_idx < pieces.size() - 1
+	var next_label := "繼續" if (has_more_piece or idx < steps.size() - 1) else "結束"
+	_add_choice(next_label, func(_more=has_more_piece, _si=sub_idx):
+		if _more:
+			_wf_ina_post_antidote_step(steps, idx, _si + 1)
+		else:
+			_advance_game_time(1, "與隊友交談")
+			_wf_ina_post_antidote_step(steps, idx + 1, 0)
 	, false, -1, "", [], Color("#4f7899"))
 
 func _wf_police_learn_ina_detained(msg: String) -> void:
@@ -15932,6 +17844,138 @@ func _init_ancient_shrine_dream_map() -> void:
 	}
 	investigator["dream_found_barrier"] = true
 	_log("[b][color=#d8c3a5]你在夢境中踏上佈滿青苔的歪斜石階。霧氣低垂，四周樹影扭曲，無形結界封鎖了去路。石階上方通往破敗鳥居與腐朽的古舊神社。尋找神社信物並交給本殿的哆來咪·蘇伊特，才能恢復結界離開夢境。[/color][/b]")
+
+func _spawn_combat_test_companions() -> void:
+	companions = []
+	companion = {}
+	companion_selected_index = 0
+	var defs := [
+		{
+			"id":"test_ally_1", "name":"測試隊友A", "role":"近戰型", "portrait":"res://assets/portraits/default_male_silhouette.png", "gender":"male",
+			"hp":12, "max_hp":12, "san":60, "max_san":60, "mp":10, "max_mp":10, "luck":50,
+			"attrs":{"STR":70,"CON":60,"SIZ":65,"DEX":60,"APP":50,"INT":60,"POW":50,"EDU":50,"LUCK":50},
+			"skills":{"格鬥(鬥毆)":60,"閃避":40,"急救":40,"偵查":40,"聆聽":40,"投擲":40}
+		},
+		{
+			"id":"test_ally_2", "name":"測試隊友B", "role":"射擊型", "portrait":"res://assets/portraits/default_female_silhouette.png", "gender":"female",
+			"hp":11, "max_hp":11, "san":55, "max_san":55, "mp":10, "max_mp":10, "luck":50,
+			"attrs":{"STR":55,"CON":55,"SIZ":60,"DEX":70,"APP":50,"INT":65,"POW":50,"EDU":55,"LUCK":50},
+			"skills":{"手槍":65,"格鬥(鬥毆)":40,"閃避":35,"急救":50,"偵查":55,"聆聽":45}
+		},
+		{
+			"id":"test_ally_3", "name":"測試隊友C", "role":"支援型", "portrait":"res://assets/portraits/default_male_silhouette.png", "gender":"male",
+			"hp":10, "max_hp":10, "san":70, "max_san":70, "mp":14, "max_mp":14, "luck":55,
+			"attrs":{"STR":45,"CON":50,"SIZ":55,"DEX":55,"APP":60,"INT":75,"POW":70,"EDU":70,"LUCK":55},
+			"skills":{"急救":70,"醫學":50,"心理學":50,"閃避":30,"格鬥(鬥毆)":30,"偵查":45,"聆聽":50,"神祕學見聞":40}
+		}
+	]
+	for d in defs:
+		_add_companion_member(d)
+	_log("[color=#90be6d]測試隊友已加入：測試隊友A、測試隊友B、測試隊友C[/color]")
+
+func _init_combat_test_range_map() -> void:
+	house_map_state = {
+		"floor": "測試場",
+		"current": "test_entry",
+		"triggered": {},
+		"landmarks": _combat_test_range_landmarks(),
+		"escaped": false,
+		"needs_center": true
+	}
+	_log("[b][color=#f4a261]戰鬥測試場已準備完成。可在此重複戰鬥、免費拿取武器/道具、並進行恢復。[/color][/b]")
+
+func _combat_test_range_landmarks() -> Dictionary:
+	return {
+		"test_weapon_shop": {
+			"name":"武器商", "floor":"測試場",
+			"desc":"免費武器補給站，各類武器任你拿取測試。",
+			"lines":[{"text":"[b]武器商[/b]\n牆上掛滿各式武器，測試用補給完全免費。"}],
+			"neighbors":["test_arena"],
+			"events":[]
+		},
+		"test_arena": {
+			"name":"戰鬥場", "floor":"測試場",
+			"desc":"可重複進行戰鬥測試的場地。",
+			"lines":[{"text":"[b]戰鬥場[/b]\n一片開闊的測試場地，隨時可以召喚敵人進行戰鬥。"}],
+			"neighbors":["test_weapon_shop","test_item_shop","test_entry"],
+			"events":[
+				{"id":"test_arena_fight","title":"重複戰鬥測試","text":"你可以在此召喚敵人進行戰鬥測試（可重複）。","repeat_until":func(): return false,"options":[
+					{"text":"戰鬥：1 名狂熱信徒","result_text":"你召喚了測試敵人。","effect":func():
+						_start_combat(["cultist_zealot"], "測試戰鬥：1 名狂熱信徒出現。", true, false, true)},
+					{"text":"戰鬥：2 名狂熱信徒","result_text":"你召喚了測試敵人。","effect":func():
+						_start_combat(["cultist_zealot","cultist_zealot"], "測試戰鬥：2 名狂熱信徒出現。", true, false, true)},
+					{"text":"戰鬥：1 名墓穴食屍鬼","result_text":"你召喚了測試敵人。","effect":func():
+						_start_combat(["grave_ghoul"], "測試戰鬥：墓穴食屍鬼出現。", true, false, true)},
+					{"text":"先離開","result_text":"你暫時離開戰鬥場。","effect":func(): pass}
+				]}
+			]
+		},
+		"test_item_shop": {
+			"name":"道具商", "floor":"測試場",
+			"desc":"免費道具補給站，各類道具任你拿取測試。",
+			"lines":[{"text":"[b]道具商[/b]\n貨架上擺滿調查與生存用品，測試用補給完全免費。"}],
+			"neighbors":["test_arena"],
+			"events":[]
+		},
+		"test_entry": {
+			"name":"入口/休息區", "floor":"測試場",
+			"desc":"測試場入口，也是安全的恢復場所。",
+			"lines":[{"text":"[b]入口/休息區[/b]\n這裡很安全，可以整理狀態、恢復體力後再去測試。"}],
+			"neighbors":["test_arena"],
+			"events":[
+				{"id":"test_rest","title":"恢復場所","text":"你可以在這裡恢復 HP / SAN / MP（測試用，可重複）。","repeat_until":func(): return false,"options":[
+					{"text":"完全恢復（HP/SAN/MP）","result_text":"你稍作休息，狀態完全恢復。","effect":func():
+						_test_restore_party_full()},
+					{"text":"只恢復 HP","result_text":"你處理傷勢。","effect":func():
+						_test_restore_party_hp()},
+					{"text":"先離開","result_text":"你準備繼續測試。","effect":func(): pass}
+				]}
+			]
+		}
+	}
+
+func _test_restore_party_full() -> void:
+	if not investigator.is_empty():
+		investigator["hp"] = int(investigator.get("max_hp", investigator.get("hp", 1)))
+		investigator["san"] = int(investigator.get("max_san", investigator.get("san", 0)))
+		if investigator.has("max_mp"):
+			investigator["mp"] = int(investigator.get("max_mp", investigator.get("mp", 0)))
+		investigator["major_wound"] = false
+		investigator["dying"] = false
+		investigator["unconscious"] = false
+	_log("[color=#90be6d]調查員狀態已完全恢復。[/color]")
+	for i in range(companions.size()):
+		var c = companions[i]
+		if c is Dictionary:
+			c["hp"] = int(c.get("max_hp", c.get("hp", 1)))
+			c["san"] = int(c.get("max_san", c.get("san", 0)))
+			if c.has("max_mp"):
+				c["mp"] = int(c.get("max_mp", c.get("mp", 0)))
+			c["major_wound"] = false
+			c["dying"] = false
+			c["unconscious"] = false
+			companions[i] = c
+	if companions.size() > 0:
+		_log("[color=#90be6d]隊友狀態也已恢復。[/color]")
+	_update_status()
+
+func _test_restore_party_hp() -> void:
+	if not investigator.is_empty():
+		investigator["hp"] = int(investigator.get("max_hp", investigator.get("hp", 1)))
+		investigator["major_wound"] = false
+		investigator["dying"] = false
+		investigator["unconscious"] = false
+	for i in range(companions.size()):
+		var c = companions[i]
+		if c is Dictionary:
+			c["hp"] = int(c.get("max_hp", c.get("hp", 1)))
+			c["major_wound"] = false
+			c["dying"] = false
+			c["unconscious"] = false
+			companions[i] = c
+	_log("[color=#90be6d]HP 已恢復。[/color]")
+	_update_status()
+
 
 func _ancient_shrine_dream_landmarks() -> Dictionary:
 	return {
